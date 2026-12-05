@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>El proyecto en un minuto</title>
+<style>
+/* Lienzo 1080x1920 (vertical, para WhatsApp, Reels y LinkedIn). render.py llama pintar(t) cuadro por cuadro. */
+:root{--oscuro:#0b2a1d;--verde:#0f5a3a;--verde2:#1d7b51;--oro:#e2ad1f;--oro2:#f7da82;--tinta:#141714;--gris:#5a635c;--linea:#e1e6e2;--claro:#f4f6f3}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+body{font-family:Inter,sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+.esc{position:absolute;inset:0;display:none;overflow:hidden}
+.d{font-family:"Inter Display",Inter,sans-serif;font-weight:900;letter-spacing:-.02em;line-height:1}
+.abs{position:absolute}
+.c{left:0;right:0;text-align:center}
+.src{font-size:30px;color:rgba(255,255,255,.66);line-height:1.3}
+/* A */
+#A{background:var(--oscuro)}
+#A .lbl{top:200px;left:90px;font-size:40px;font-weight:600;color:var(--oro2)}
+#A .num{top:300px;left:84px;font-size:300px;color:var(--oro)}
+#A .txt{top:640px;left:90px;width:900px;font-size:66px;font-weight:600;line-height:1.15}
+#waf{top:1000px;left:90px;width:640px;display:grid;grid-template-columns:repeat(10,1fr);gap:10px}
+#waf i{display:block;aspect-ratio:1;border-radius:8px;background:rgba(255,255,255,.12)}
+#waf i.on{background:var(--oro)}
+#A .srcA{top:1700px;left:90px;width:900px}
+/* B */
+#B{background:var(--oscuro)}
+#colB{top:0;bottom:0;left:90px;width:900px;display:flex;flex-direction:column;justify-content:center;gap:44px}
+#B .tit{font-size:90px;line-height:1.02}
+.card{border-radius:40px;background:rgba(255,255,255,.07);padding:40px 46px}
+.card .n{font-size:170px;color:var(--oro)}
+.card p{font-size:50px;font-weight:600;line-height:1.15;margin-top:16px}
+.card .src{margin-top:16px;font-size:30px}
+#B .pie{font-size:48px;line-height:1.2;color:#fff}
+#B .pie span{display:block;margin-top:14px;font-size:30px;color:rgba(255,255,255,.66)}
+/* C */
+#C{background:var(--verde)}
+#logoC{top:330px;left:340px;width:400px;height:400px}
+#C .marca{top:790px;left:60px;right:60px;font-size:80px;line-height:1.06}
+#C .eslogan{top:1060px;left:110px;width:860px;font-size:62px;font-weight:600;line-height:1.18;text-align:center}
+#C .sub{top:1330px;font-size:44px;font-weight:600;color:var(--oro2)}
+/* D */
+#D{background:#fff;color:var(--tinta)}
+.paso{top:150px;left:90px;width:900px;height:220px}
+.paso .bola{position:absolute;left:0;top:10px;width:110px;height:110px;border-radius:50%;background:var(--verde);color:#fff;font-size:64px;display:grid;place-items:center}
+.paso .pt{position:absolute;left:140px;top:0;width:760px;font-size:68px;line-height:1.05}
+#tel{top:410px;left:120px;width:840px;height:1410px;border-radius:92px;background:var(--tinta);padding:24px}
+#pan{position:relative;width:100%;height:100%;border-radius:70px;background:var(--claro);overflow:hidden}
+#cab{height:170px;background:var(--verde);display:flex;align-items:center;gap:24px;padding:44px 40px 0}
+#cab .av{width:96px;height:96px;border-radius:50%;background:var(--oro);color:var(--tinta);font-weight:800;font-size:34px;display:grid;place-items:center}
+#cab b{display:block;color:#fff;font-size:42px}
+#cab span{display:block;color:rgba(255,255,255,.8);font-size:30px}
+.cont{position:absolute;left:0;right:0;top:170px;bottom:0;padding:38px 36px}
+.msg{max-width:86%;padding:26px 30px;border-radius:32px;font-size:42px;line-height:1.3;margin-bottom:22px;background:#fff;border:2px solid var(--linea);border-top-left-radius:8px;width:fit-content}
+.msg.yo{margin-left:auto;background:#d9eee1;border:0;border-top-left-radius:30px;border-top-right-radius:8px}
+.tarj{background:#fff;border:2px solid var(--linea);border-radius:30px;padding:16px 28px}
+.fila{display:flex;align-items:center;gap:22px;padding:18px 0;border-top:2px solid var(--linea);font-size:40px}
+.fila:first-child{border-top:0}
+.ok{width:54px;height:54px;border-radius:50%;background:var(--claro);color:var(--gris);display:grid;place-items:center;font-weight:800;font-size:28px;flex:none}
+.ok.si{background:#d9eee1;color:var(--verde)}
+.mini{font-size:36px;color:var(--gris)}
+.grande{font-size:140px;color:var(--tinta)}
+.barra{display:flex;height:44px;border-radius:22px;overflow:hidden;background:var(--linea);margin:26px 0 14px}
+.barra span{height:100%}
+.ley li{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;border-top:2px solid var(--linea);font-size:39px}
+.ley li:first-child{border-top:0}
+.ley i{display:inline-block;width:26px;height:26px;border-radius:7px;margin-right:16px;vertical-align:-3px}
+.sello{display:inline-block;margin-top:30px;padding:14px 32px;border-radius:999px;background:var(--verde);color:#fff;font-size:40px;font-weight:700}
+.meses{display:flex;align-items:flex-end;gap:18px;height:260px;margin-top:20px}
+.meses div{flex:1;background:var(--oro);border-radius:12px 12px 4px 4px}
+.nota{top:1846px;font-size:30px;color:var(--gris)}
+/* E */
+#E{background:var(--oscuro)}
+#E .tit{top:300px;left:90px;width:900px;font-size:100px}
+.gana{left:90px;width:900px;display:flex;gap:34px;align-items:flex-start}
+.gana .pt{flex:none;width:34px;height:34px;border-radius:50%;background:var(--oro);margin-top:16px}
+.gana b{display:block;font-size:60px;color:var(--oro2);font-weight:800}
+.gana span{display:block;font-size:52px;line-height:1.18;margin-top:8px}
+#E .g1{top:640px}#E .g2{top:960px}#E .g3{top:1280px}
+/* F */
+#F{background:var(--verde)}
+#logoF{top:300px;left:420px;width:240px;height:240px}
+#F .marca{top:585px;left:60px;right:60px;font-size:80px;line-height:1.06}
+#F .piloto{top:820px;left:110px;width:860px;font-size:64px;font-weight:600;line-height:1.18;text-align:center}
+#F .cta{top:1100px;left:140px;width:800px;height:170px;border-radius:85px;background:var(--oro);color:var(--tinta);display:grid;place-items:center;font-size:62px;font-weight:800}
+#F .quien{top:1330px;left:110px;width:860px;font-size:44px;line-height:1.25;text-align:center;color:rgba(255,255,255,.88)}
+#F .fuentes{top:1660px;left:110px;width:860px;font-size:28px;line-height:1.35;text-align:center;color:rgba(255,255,255,.7)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<g id="logo">
+<path d="M6 26h20l-4-10H10z" fill="#e2ad1f"/><path d="M10 16h12l.9 2.3H9.1z" fill="#f7da82"/>
+<g class="brote"><path d="M16 16V9.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M16 11.5c0-3.4 2.3-5.6 6-5.6 0 3.4-2.3 5.6-6 5.6z" fill="#fff"/><path d="M16 13c0-2.6-1.7-4.3-4.6-4.3 0 2.6 1.7 4.3 4.6 4.3z" fill="#fff" opacity=".8"/></g>
+</g></defs></svg>
+
+<section class="esc" id="A">
+<div class="abs lbl" id="aL">Colombia · oro de aluvión</div>
+<div class="abs num d" id="aN">0 %</div>
+<div class="abs txt" id="aT">de las hectáreas con explotación de oro de aluvión no tiene permiso</div>
+<div class="abs" id="waf"></div>
+<div class="abs src srcA" id="aS">MinEnergía y UNODC, 2025 · de 118.410 hectáreas detectadas</div>
+</section>
+
+<section class="esc" id="B">
+<div class="abs" id="colB">
+<div class="tit d" id="bT">Y el minero legal tampoco es bancable</div>
+<div class="card" id="b1"><div class="n d" id="b1n">0 %</div><p>de los mineros de subsistencia tenía algún crédito</p><div class="src">Banca de las Oportunidades, 2021</div></div>
+<div class="card" id="b2"><div class="n d" id="b2n">−0 %</div><p>cayó el oro que pasa por canales formales entre 2023 y 2025</p><div class="src">Portafolio, 2025</div></div>
+<div class="pie" id="bP">Por el riesgo de lavado, muchos bancos prefieren no tener clientes mineros.<span>Estudio de EAFIT</span></div>
+</div>
+</section>
+
+<section class="esc" id="C">
+<svg class="abs" id="logoC" viewBox="0 0 32 32"><use href="#logo"/></svg>
+<div class="abs c marca d" id="cM">Proyecto fintech<br>para la industria minera</div>
+<div class="abs eslogan" id="cE">Bancarizamos a los mineros para regenerar sus territorios</div>
+<div class="abs c sub" id="cS">Enfocado en la pequeña minería de oro</div>
+</section>
+
+<section class="esc" id="D">
+<div class="abs paso" id="p1"><div class="bola d">1</div><div class="pt d">Te registras por WhatsApp</div></div>
+<div class="abs paso" id="p2"><div class="bola d">2</div><div class="pt d">Vendes a un comprador verificado</div></div>
+<div class="abs paso" id="p3"><div class="bola d">3</div><div class="pt d">Cobras al instante, ya repartido</div></div>
+<div class="abs paso" id="p4"><div class="bola d">4</div><div class="pt d">Tu historial te abre el crédito</div></div>
+<div class="abs" id="tel"><div id="pan">
+<div id="cab"><div class="av" style="background:#0f5a3a"><svg width="62" height="62" viewBox="0 0 32 32"><use href="#logo"/></svg></div><div><b>Asistente virtual</b><span>piloto en Tolima</span></div></div>
+<div class="cont" id="s1">
+<div class="msg" id="m1">Hola. ¿Te inscribo al piloto?</div>
+<div class="msg yo" id="m2">Sí, de una</div>
+<div class="tarj" id="m3">
+<div class="fila"><span class="ok" id="k1">…</span>Identidad y RUT</div>
+<div class="fila"><span class="ok" id="k2">…</span>Título minero vigente</div>
+<div class="fila"><span class="ok" id="k3">…</span>Mina dentro del título</div>
+<div class="fila"><span class="ok" id="k4">…</span>Listas restrictivas</div>
+</div>
+<div class="msg" id="m4" style="margin-top:22px">Listo: quedaste verificado.</div>
+</div>
+<div class="cont" id="s2">
+<div class="mini">Venta · Lote 0007</div>
+<div class="grande d" style="margin:14px 0 30px">28 g</div>
+<div class="tarj">
+<div class="fila" id="v1"><span class="ok si">✓</span>Comprador con RUCOM vigente</div>
+<div class="fila" id="v2"><span class="ok si">✓</span>Certificado de origen</div>
+<div class="fila" id="v3"><span class="ok si">✓</span>Código de trazabilidad de la ANM</div>
+</div>
+<div class="sello" id="v4">Venta trazada</div>
+<div class="tarj" id="v5" style="margin-top:34px"><div class="fila"><span class="ok si">✓</span>Pago al minero por Bre‑B, al instante</div></div>
+</div>
+<div class="cont" id="s3">
+<div class="mini">Te llega por Bre‑B</div>
+<div class="grande d" id="neto" style="font-size:118px;margin-top:10px">$ 0</div>
+<div class="barra" id="bar"><span style="background:#5a635c"></span><span style="background:#0f5a3a"></span><span style="background:#7a4b2a"></span><span style="background:#e2ad1f"></span></div>
+<ul class="ley" id="ley">
+<li><span><i style="background:#5a635c"></i>Regalías</span><b>$ 448.000</b></li>
+<li><span><i style="background:#0f5a3a"></i>Fondo de cierre</span><b>$ 336.000</b></li>
+<li><span><i style="background:#7a4b2a"></i>Cuota del crédito</span><b>$ 1.344.000</b></li>
+<li><span><i style="background:#e2ad1f"></i>Neto al minero</span><b>$ 9.072.000</b></li>
+</ul>
+<div class="tarj" id="sub" style="margin-top:26px;background:#d9eee1;border:0"><div class="fila" style="font-size:37px">$ 252.000 quedan en tu subcuenta para cerrar la mina</div></div>
+</div>
+<div class="cont" id="s4">
+<div class="mini">Puntaje del expediente</div>
+<div class="grande d" id="pun" style="margin-top:10px">0<span style="font-size:56px;color:#5a635c">/100</span></div>
+<div class="barra" style="height:30px;margin:22px 0"><span id="pbar" style="background:#0f5a3a;width:0"></span></div>
+<div class="sello" id="apto" style="margin-top:0">Apto para crédito</div>
+<div class="mini" style="margin-top:34px">Gramos vendidos por mes</div>
+<div class="meses" id="meses"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+<div class="tarj" id="cupo" style="margin-top:34px"><div class="mini">Cupo sugerido</div><div class="d" style="font-size:72px;margin:8px 0 6px">$ 18.000.000</div></div>
+</div>
+</div></div>
+<div class="abs c nota" id="dN">Montos de ejemplo</div>
+</section>
+
+<section class="esc" id="E">
+<div class="abs tit d" id="eT">Gana todo el territorio</div>
+<div class="abs gana g1" id="e1"><span class="pt"></span><div><b>El minero</b><span>cobra al instante y construye su crédito</span></div></div>
+<div class="abs gana g2" id="e2"><span class="pt"></span><div><b>El banco y el comprador</b><span>reciben clientes y oro con origen verificado</span></div></div>
+<div class="abs gana g3" id="e3"><span class="pt"></span><div><b>El territorio</b><span>ahorra para cerrar y restaurar cada mina</span></div></div>
+</section>
+
+<section class="esc" id="F">
+<svg class="abs" id="logoF" viewBox="0 0 32 32"><use href="#logo"/></svg>
+<div class="abs c marca d" id="fM">Proyecto fintech<br>para la industria minera</div>
+<div class="abs piloto" id="fP">Estamos armando el primer piloto en Tolima</div>
+<div class="abs cta" id="fC">Inscríbete por WhatsApp</div>
+<div class="abs quien" id="fQ">Mineros, compradores de oro, bancos, cooperativas e inversionistas<span style="display:block;margin-top:34px;color:var(--oro2);font-weight:600">Juan David Pachón Moya, fundador</span></div>
+<div class="abs fuentes" id="fF">Cifras: MinEnergía y UNODC (2025), Banca de las Oportunidades (2021), Portafolio (2025) y EAFIT. Los montos del ejemplo son ilustrativos.</div>
+</section>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const ESCENAS = [['A', 7.5], ['B', 7.5], ['C', 6], ['D', 24], ['E', 7], ['F', 8]];
+window.ESCENAS = ESCENAS;
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = x => 1 - Math.pow(1 - cl(x), 3);
+const pr = (t, a, b) => ease((t - a) / (b - a));
+const vis = (t, dur, entra = 0.45, sale = 0.45) => Math.min(pr(t, 0, entra), 1 - pr(t, dur - sale, dur));
+const aparece = (el, v, dy = 50) => { el.style.opacity = v; el.style.transform = `translateY(${(1 - v) * dy}px)`; };
+const pesos = n => '$ ' + Math.round(n).toLocaleString('es-CO');
+
+const waf = $('waf');
+for (let i = 0; i < 100; i++) waf.appendChild(document.createElement('i'));
+const cuadros = [...waf.children];
+
+function A(t, dur) {
+  $('A').style.opacity = vis(t, dur, 0.3);
+  aparece($('aL'), pr(t, 0.1, 0.6));
+  const n = Math.round(75 * pr(t, 0.3, 1.9));
+  $('aN').textContent = n + ' %';
+  aparece($('aN'), pr(t, 0.2, 0.7), 30);
+  aparece($('aT'), pr(t, 1.0, 1.6));
+  const llenos = Math.round(75 * pr(t, 1.2, 3.4));
+  cuadros.forEach((c, i) => { c.className = i < llenos ? 'on' : ''; c.style.opacity = pr(t, 1.0 + i * 0.004, 1.4 + i * 0.004); });
+  aparece($('aS'), pr(t, 2.8, 3.4), 20);
+}
+function B(t, dur) {
+  $('B').style.opacity = vis(t, dur);
+  aparece($('bT'), pr(t, 0.15, 0.8));
+  aparece($('b1'), pr(t, 1.1, 1.8), 80);
+  $('b1n').textContent = Math.round(21 * pr(t, 1.2, 2.2)) + ' %';
+  aparece($('b2'), pr(t, 2.5, 3.2), 80);
+  $('b2n').textContent = '−' + Math.round(17 * pr(t, 2.6, 3.6)) + ' %';
+  aparece($('bP'), pr(t, 4.2, 4.9));
+}
+function C(t, dur) {
+  $('C').style.opacity = vis(t, dur);
+  const l = pr(t, 0.2, 0.9);
+  $('logoC').style.opacity = l;
+  $('logoC').style.transform = `scale(${0.85 + 0.15 * l})`;
+  const b = pr(t, 0.6, 1.5);
+  document.querySelectorAll('.brote').forEach(g => { g.style.transformOrigin = '16px 16px'; g.style.transform = `scale(${b})`; });
+  aparece($('cM'), pr(t, 1.0, 1.6));
+  aparece($('cE'), pr(t, 1.7, 2.3));
+  aparece($('cS'), pr(t, 2.5, 3.1), 20);
+}
+function D(t, dur) {
+  $('D').style.opacity = vis(t, dur);
+  const k = Math.min(3, Math.floor(t / 6)), u = t - k * 6;
+  [1, 2, 3, 4].forEach(i => {
+    const v = i - 1 === k ? Math.min(pr(u, 0, 0.45), k === 3 ? 1 : 1 - pr(u, 5.55, 6)) : 0;
+    aparece($('p' + i), v, 30);
+    $('s' + i).style.opacity = v;
+  });
+  $('dN').style.opacity = k === 0 ? 0 : pr(t, 6, 6.5);
+  if (k === 0) {
+    aparece($('m1'), pr(u, 0.3, 0.8), 20);
+    aparece($('m2'), pr(u, 1.1, 1.5), 20);
+    aparece($('m3'), pr(u, 1.7, 2.1), 20);
+    [1, 2, 3, 4].forEach(i => { const on = u > 2.2 + i * 0.45; $('k' + i).className = 'ok' + (on ? ' si' : ''); $('k' + i).textContent = on ? '✓' : '…'; });
+    aparece($('m4'), pr(u, 4.3, 4.7), 20);
+  } else if (k === 1) {
+    [1, 2, 3].forEach(i => aparece($('v' + i), pr(u, 0.6 + i * 0.5, 1.0 + i * 0.5), 16));
+    const s = pr(u, 3.0, 3.4);
+    $('v4').style.opacity = s;
+    $('v4').style.transform = `scale(${1.3 - 0.3 * s})`;
+    aparece($('v5'), pr(u, 3.8, 4.3), 20);
+  } else if (k === 2) {
+    const p = pr(u, 0.5, 2.2);
+    $('neto').textContent = pesos(9072000 * p);
+    const w = [4, 3, 12, 81];
+    [...$('bar').children].forEach((s, i) => { s.style.width = (w[i] * p) + '%'; });
+    [...$('ley').children].forEach((li, i) => aparece(li, pr(u, 1.4 + i * 0.35, 1.8 + i * 0.35), 16));
+    aparece($('sub'), pr(u, 3.2, 3.7), 20);
+  } else {
+    const p = pr(u, 0.4, 2.0);
+    $('pun').firstChild.textContent = Math.round(92 * p);
+    $('pbar').style.width = (92 * p) + '%';
+    const a = pr(u, 2.0, 2.4);
+    $('apto').style.opacity = a;
+    $('apto').style.transform = `scale(${1.2 - 0.2 * a})`;
+    const g = [84, 92, 78, 101, 95, 58];
+    [...$('meses').children].forEach((d, i) => { d.style.height = (g[i] / 101 * 100 * pr(u, 2.4 + i * 0.15, 3.0 + i * 0.15)) + '%'; });
+    aparece($('cupo'), pr(u, 3.6, 4.1), 20);
+  }
+}
+function E(t, dur) {
+  $('E').style.opacity = vis(t, dur);
+  aparece($('eT'), pr(t, 0.15, 0.8));
+  ['e1', 'e2', 'e3'].forEach((id, i) => aparece($(id), pr(t, 1.0 + i * 1.0, 1.6 + i * 1.0), 60));
+}
+function F(t, dur) {
+  $('F').style.opacity = Math.min(pr(t, 0, 0.45), 1 - pr(t, dur - 0.5, dur));
+  const l = pr(t, 0.1, 0.7);
+  $('logoF').style.opacity = l;
+  document.querySelectorAll('.brote').forEach(g => { g.style.transform = 'scale(1)'; });
+  aparece($('fM'), pr(t, 0.3, 0.9));
+  aparece($('fP'), pr(t, 0.9, 1.5));
+  const c = pr(t, 1.6, 2.2);
+  $('fC').style.opacity = c;
+  $('fC').style.transform = `scale(${0.9 + 0.1 * c})`;
+  aparece($('fQ'), pr(t, 2.3, 2.9), 20);
+  aparece($('fF'), pr(t, 2.9, 3.5), 10);
+}
+const FUN = {A, B, C, D, E, F};
+window.pintar = T => {
+  let inicio = 0;
+  for (const [id, dur] of ESCENAS) {
+    const dentro = T >= inicio && T < inicio + dur;
+    $(id).style.display = dentro ? 'block' : 'none';
+    if (dentro) FUN[id](T - inicio, dur);
+    inicio += dur;
+  }
+};
+window.pintar(0);
+}
+</script>
+</body>
+</html>

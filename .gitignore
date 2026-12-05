@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.env
+*.json
+video/escenas/
+video/cuadros/
+video/cuadros_mont.png
+video/musica.wav

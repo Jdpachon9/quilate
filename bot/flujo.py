@@ -4,13 +4,14 @@ Qué puede hacer la persona
 - Inscribirse al piloto: autorización de datos, perfil, nombre, municipio y unas preguntas cortas según el perfil.
   Esas respuestas son la tracción del proyecto: cuántos cobran en efectivo, a cuántos les negaron crédito, etc.
 - Simular una venta: cuánto le llega por cierta cantidad de gramos, con las cifras puestas por código.
-- Ver cómo funciona (con el video de un minuto), leer las preguntas frecuentes o dejarle un mensaje al equipo.
+- Saber más del proyecto: el enlace al video de un minuto y quién está detrás.
+- Ver cómo funciona, leer las preguntas frecuentes o dejarle un mensaje al equipo.
 - Preguntar lo que quiera sobre el proyecto: responde la IA con la ficha del proyecto o, si no hay IA o la respuesta
   trae una cifra que no está en la ficha, la pregunta frecuente que corresponda.
 - Escribir «borrar mis datos» en cualquier momento.
 
-Cada salida es un diccionario: {"tipo": "texto"|"botones"|"lista"|"video", ...}. El canal (whatsapp.py) las
-convierte en mensajes de la API de Meta.
+La asistente se llama Mary. Cada salida es un diccionario: {"tipo": "texto"|"botones"|"lista", ...}. El canal
+(whatsapp.py) las convierte en mensajes de la API de Meta.
 """
 import hashlib
 import os
@@ -57,8 +58,14 @@ ATAJOS.update({"inscribirme": "inscribirme", "inscribir": "inscribirme", "regist
                "registro": "inscribirme", "inscripcion": "inscribirme", "quiero inscribirme": "inscribirme",
                "simular": "simular", "simulacion": "simular", "simular venta": "simular",
                "como funciona": "como", "preguntas": "preguntas", "equipo": "equipo",
-               "hablar con alguien": "equipo", "hablar con una persona": "equipo", "asesor": "equipo"})
-GLOBALES = {"menu", "inscribirme", "simular", "como", "preguntas", "equipo"} | set(T.FAQ)
+               "hablar con alguien": "equipo", "hablar con una persona": "equipo", "asesor": "equipo",
+               "nosotros": "nosotros", "saber mas": "nosotros", "saber mas de ustedes": "nosotros",
+               "quienes son": "nosotros", "quienes son ustedes": "nosotros", "video": "nosotros",
+               "el video": "nosotros", "ver video": "nosotros", "ver el video": "nosotros", "pitch": "nosotros",
+               "video pitch": "nosotros", "conocer el proyecto": "nosotros", "quiero conocer el proyecto": "nosotros"})
+GLOBALES = {"menu", "nosotros", "inscribirme", "simular", "como", "preguntas", "equipo"} | set(T.FAQ)
+# Sin IA, estas preguntas libres reciben «Saber más de nosotros»
+SOBRE_NOSOTROS = r"quienes son|saber mas de (ustedes|ti|este proyecto|el proyecto)|de que se trata|que es esto|video|pitch"
 CONECTORES = {"de", "del", "la", "las", "los", "y", "e"}
 
 
@@ -72,10 +79,6 @@ def salida_botones(t, botones):
 
 def salida_lista(t, boton, filas, seccion=T.SECCION):
     return {"tipo": "lista", "texto": t[:MAX_CUERPO], "boton": boton, "filas": list(filas)[:10], "seccion": seccion}
-
-
-def salida_video(url, t=""):
-    return {"tipo": "video", "url": url, "texto": t}
 
 
 def opciones_de(salida):
@@ -136,11 +139,12 @@ class Asistente:
     la conversación en curso (30 minutos sin mensajes) y, por 7 días, si ya la saludó, si autorizó sus datos y
     su perfil. Lo que debe durar (inscritos, mensajes, solicitudes) va al registro: la hoja de Google."""
 
-    def __init__(self, registro=None, ia=None, reloj=time.time, politica_url="", video_url="", precio=PRECIO_GRAMO,
-                 admins=(), sal=None, max_por_persona=MAX_POR_PERSONA, max_ia_al_dia=MAX_IA_AL_DIA):
+    def __init__(self, registro=None, ia=None, reloj=time.time, politica_url="", pitch_url=T.VIDEO_PITCH,
+                 precio=PRECIO_GRAMO, admins=(), sal=None, max_por_persona=MAX_POR_PERSONA,
+                 max_ia_al_dia=MAX_IA_AL_DIA):
         self.registro = registro or RegistroEnMemoria()
         self.ia, self.reloj = ia, reloj
-        self.politica_url, self.video_url, self.precio = politica_url, video_url, precio
+        self.politica_url, self.pitch_url, self.precio = politica_url, pitch_url or T.VIDEO_PITCH, precio
         self.admins = {re.sub(r"\D", "", a) for a in admins if re.sub(r"\D", "", a)}
         self.max_por_persona, self.max_ia_al_dia = max_por_persona, max_ia_al_dia
         self.sal = sal or os.urandom(16).hex()
@@ -276,7 +280,7 @@ class Asistente:
             return self._menu()
         if not rid and corto in SALUDOS:
             self._reiniciar(est)
-            return [salida_texto(T.OTRA_VEZ)] + self._menu()
+            return [salida_lista(T.OTRA_VEZ, T.MENU_BOTON, T.MENU)]
         if not rid and corto in GRACIAS and not est["flujo"]:
             return [salida_texto(T.DE_NADA)]
         if not rid:
@@ -301,10 +305,9 @@ class Asistente:
         return False
 
     # ------------------------------------------------ menú, acciones y preguntas frecuentes
-    def _bienvenida(self):
-        cuerpo = T.BIENVENIDA + ("\n\n" + T.AVISO_IA if self.ia else "")
-        salidas = [salida_video(self.video_url, T.CAPTION_VIDEO)] if self.video_url else []
-        return salidas + [salida_lista(cuerpo, T.MENU_BOTON, T.MENU)]
+    @staticmethod
+    def _bienvenida():
+        return [salida_lista(T.BIENVENIDA, T.MENU_BOTON, T.MENU)]
 
     @staticmethod
     def _menu():
@@ -312,13 +315,14 @@ class Asistente:
 
     def _accion(self, est, clave, rid):
         self._reiniciar(est)
+        if rid == "nosotros":
+            return self._nosotros()
         if rid == "inscribirme":
             return self._iniciar_inscripcion(est, clave)
         if rid == "simular":
             return self._iniciar_simulacion(est, clave)
         if rid == "como":
-            video = [salida_video(self.video_url, T.CAPTION_VIDEO)] if self.video_url else []
-            return video + [salida_botones(T.COMO, T.BOTONES_DESPUES_COMO)]
+            return [salida_botones(T.COMO, T.BOTONES_DESPUES_COMO)]
         if rid == "preguntas":
             return [salida_lista(T.FAQ_TEXTO, T.FAQ_BOTON, T.FAQ_LISTA, "Preguntas")]
         if rid == "equipo":
@@ -326,6 +330,11 @@ class Asistente:
         if rid in T.FAQ:
             return self._faq(rid)
         return self._menu()
+
+    def _nosotros(self):
+        """El enlace al video de un minuto (con vista previa) y luego quiénes somos, con botones para seguir."""
+        return [salida_texto(T.NOSOTROS_VIDEO.format(url=self.pitch_url)),
+                salida_botones(T.NOSOTROS, T.BOTONES_DESPUES_NOSOTROS)]
 
     @staticmethod
     def _faq(rid):
@@ -599,16 +608,28 @@ class Asistente:
         est["hist"] = (est["hist"] + [("persona", pregunta), ("asistente", respuesta)])[-8:]
         return respuesta
 
+    @staticmethod
+    def _con_aviso(est, respuesta, espacio=MAX_CUERPO):
+        """La primera respuesta de la IA en cada conversación lleva el aviso de que la redactó una IA."""
+        if est.get("aviso_ia"):
+            return respuesta
+        est["aviso_ia"] = True
+        return respuesta[:espacio - len(T.AVISO_IA) - 2] + "\n\n" + T.AVISO_IA
+
     def _pregunta_libre(self, est, crudo, en_flujo=False):
         respuesta = self._con_ia(crudo, est)
         if respuesta:
-            return [salida_texto(respuesta)] if en_flujo else [salida_botones(respuesta, T.BOTONES_DESPUES)]
+            if en_flujo:
+                return [salida_texto(self._con_aviso(est, respuesta, 4096))]
+            return [salida_botones(self._con_aviso(est, respuesta), T.BOTONES_DESPUES)]
         corto = normal(crudo)
         for rid, patron in T.CLAVES_FAQ:
             if re.search(patron, corto):
                 return [salida_texto(T.FAQ[rid])] if en_flujo else self._faq(rid)
         if en_flujo:
             return []
+        if re.search(SOBRE_NOSOTROS, corto):
+            return self._nosotros()
         return [salida_botones(T.NO_SE, T.BOTONES_NO_SE)]
 
     # ------------------------------------------------ administrador

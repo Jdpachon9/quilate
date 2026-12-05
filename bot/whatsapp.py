@@ -1,4 +1,4 @@
-"""El asistente en WhatsApp: el servidor que recibe los mensajes de Meta y contesta. Lista para Cloud Run.
+"""Mary, la asistente en WhatsApp: el servidor que recibe los mensajes de Meta y contesta. Listo para Cloud Run.
 
 Cómo funciona
 1. Meta llama a este servidor (webhook) cada vez que alguien le escribe al número del proyecto.
@@ -10,7 +10,6 @@ Cómo funciona
 Rutas
 - /webhook: lo que llama Meta (GET para verificar, POST con los mensajes).
 - /privacidad: la política de datos, que Meta exige para publicar la app y el chat enlaza al pedir autorización.
-- /video.mp4: el video de un minuto, que el chat manda al saludar y en «Cómo funciona».
 - /: «El asistente está en línea», para comprobar que el servicio corre.
 
 Variables de entorno (en Cloud Run)
@@ -24,7 +23,9 @@ Variables de entorno (en Cloud Run)
 - PRECIO_GRAMO (opcional): precio de referencia del gramo en pesos para la simulación (400000 por defecto).
 - MAX_MENSAJES_DIA (opcional): respuestas con IA al día entre todas las personas (300 por defecto).
 - SAL_TELEFONOS (opcional): una frase al azar para disfrazar los teléfonos en la memoria del servidor.
-- URL_PUBLICA, POLITICA_URL y VIDEO_URL (opcionales): el servidor las deduce de su propia dirección.
+- VIDEO_PITCH (opcional): el enlace del video de un minuto que manda «Saber más de nosotros». Por defecto, la
+  página del video en GitHub Pages (https://jdpachon9.github.io/fintech-minera/video/).
+- URL_PUBLICA y POLITICA_URL (opcionales): el servidor las deduce de su propia dirección.
 
 Uso local: python3 -m bot.whatsapp
 """
@@ -48,7 +49,6 @@ from .reparto import PRECIO_GRAMO
 
 RAIZ = Path(__file__).resolve().parents[1]
 API = "https://graph.facebook.com/v25.0"
-VIDEO = RAIZ / "docs" / "video-1min.mp4"
 PRIVACIDAD = RAIZ / "docs" / "privacidad.html"
 IGNORADOS = {"reaction", "system"}  # una reacción con emoji no necesita respuesta
 
@@ -105,9 +105,8 @@ def cuerpo_api(telefono, s):
         return {**base, "type": "interactive", "interactive": {
             "type": "list", "body": {"text": s["texto"][:1024]},
             "action": {"button": s["boton"][:20], "sections": [{"title": s.get("seccion", T.SECCION)[:24], "rows": filas}]}}}
-    if s["tipo"] == "video":
-        return {**base, "type": "video", "video": {"link": s["url"], "caption": s.get("texto", "")[:1024]}}
-    return {**base, "type": "text", "text": {"body": s["texto"][:4096], "preview_url": False}}
+    # Con un enlace, WhatsApp muestra la vista previa de la página (imagen y título)
+    return {**base, "type": "text", "text": {"body": s["texto"][:4096], "preview_url": "https://" in s["texto"]}}
 
 
 def _publicar(cuerpo, token, phone_id, api=API, tiempo=15):
@@ -143,22 +142,19 @@ class Canal:
     """Recibe los avisos de Meta, atiende cada mensaje una sola vez y en orden por persona, y manda las salidas.
     'enviar(telefono, salida)' y 'leer(id)' son falsos en las pruebas: no sale nada a internet."""
 
-    def __init__(self, asistente, enviar, leer=None, politica_url="", video_url=""):
+    def __init__(self, asistente, enviar, leer=None, politica_url=""):
         self.asistente, self.enviar, self.leer = asistente, enviar, leer
-        self._politica_fija, self._video_fijo = politica_url, video_url
+        self._politica_fija = politica_url
         self._candado = threading.Lock()
         self._candados = {}
         self._vistos = OrderedDict()  # Meta puede repetir un aviso: cada mensaje se atiende una vez
 
     def fijar_direccion(self, host):
-        """Con la dirección pública del servidor arma los enlaces de la política y del video."""
+        """Con la dirección pública del servidor arma el enlace de la política de datos."""
         if not host or not re.fullmatch(r"[A-Za-z0-9.\-:]+", host):
             return
-        base = "https://" + host
         if not self.asistente.politica_url:
-            self.asistente.politica_url = self._politica_fija or base + "/privacidad"
-        if not self.asistente.video_url and (self._video_fijo or VIDEO.exists()):
-            self.asistente.video_url = self._video_fijo or base + "/video.mp4"
+            self.asistente.politica_url = self._politica_fija or "https://" + host + "/privacidad"
 
     def recibir(self, payload):
         atendidos = 0
@@ -205,7 +201,7 @@ class Canal:
 
 
 # ---------------------------------------------------------------- el servidor
-def crear_servidor(canal, verify_token, app_secret, puerto, video=VIDEO, privacidad=PRIVACIDAD):
+def crear_servidor(canal, verify_token, app_secret, puerto, privacidad=PRIVACIDAD):
     class Manejador(BaseHTTPRequestHandler):
         def do_HEAD(self):
             self.do_GET(cuerpo=False)
@@ -221,10 +217,8 @@ def crear_servidor(canal, verify_token, app_secret, puerto, video=VIDEO, privaci
                 return self._responder(403, "token incorrecto", cuerpo=cuerpo)
             if url.path == "/privacidad" and Path(privacidad).exists():
                 return self._archivo(Path(privacidad), "text/html; charset=utf-8", cuerpo)
-            if url.path == "/video.mp4" and Path(video).exists():
-                return self._archivo(Path(video), "video/mp4", cuerpo)
             if url.path in ("/", "/salud"):
-                return self._responder(200, "El asistente está en línea", cuerpo=cuerpo)
+                return self._responder(200, "Mary está en línea", cuerpo=cuerpo)
             return self._responder(404, "", cuerpo=cuerpo)
 
         def do_POST(self):
@@ -247,40 +241,14 @@ def crear_servidor(canal, verify_token, app_secret, puerto, video=VIDEO, privaci
             self._responder(200, "ok")
 
         def _archivo(self, ruta, tipo, cuerpo=True):
-            tamaño = ruta.stat().st_size
-            inicio, fin, codigo = 0, tamaño - 1, 200
-            rango = re.fullmatch(r"bytes=(\d*)-(\d*)", self.headers.get("Range", "") or "")
-            if rango and (rango.group(1) or rango.group(2)):
-                if rango.group(1):
-                    inicio = int(rango.group(1))
-                    fin = min(int(rango.group(2)), tamaño - 1) if rango.group(2) else tamaño - 1
-                else:
-                    inicio = max(tamaño - int(rango.group(2)), 0)
-                if inicio > fin or inicio >= tamaño:
-                    self.send_response(416)
-                    self.send_header("Content-Range", f"bytes */{tamaño}")
-                    self.end_headers()
-                    return
-                codigo = 206
-            self.send_response(codigo)
+            datos = ruta.read_bytes()
+            self.send_response(200)
             self.send_header("Content-Type", tipo)
-            self.send_header("Accept-Ranges", "bytes")
-            self.send_header("Content-Length", str(fin - inicio + 1))
-            if codigo == 206:
-                self.send_header("Content-Range", f"bytes {inicio}-{fin}/{tamaño}")
+            self.send_header("Content-Length", str(len(datos)))
             self.send_header("Cache-Control", "public, max-age=3600")
             self.end_headers()
-            if not cuerpo:
-                return
-            with open(ruta, "rb") as f:
-                f.seek(inicio)
-                faltan = fin - inicio + 1
-                while faltan > 0:
-                    trozo = f.read(min(65536, faltan))
-                    if not trozo:
-                        break
-                    self.wfile.write(trozo)
-                    faltan -= len(trozo)
+            if cuerpo:
+                self.wfile.write(datos)
 
         def _responder(self, codigo, texto, cuerpo=True):
             datos = texto.encode()
@@ -321,19 +289,20 @@ def main():
         print("ATENCIÓN: sin hoja de inscritos. Lo que se inscriba se pierde al reiniciar el servidor.")
         registro = RegistroEnMemoria()
 
-    asistente = Asistente(registro, ia, precio=int(os.environ.get("PRECIO_GRAMO") or PRECIO_GRAMO),
+    asistente = Asistente(registro, ia, pitch_url=os.environ.get("VIDEO_PITCH") or T.VIDEO_PITCH,
+                          precio=int(os.environ.get("PRECIO_GRAMO") or PRECIO_GRAMO),
                           admins=(os.environ.get("ADMIN_TELEFONOS") or "").split(","),
                           sal=os.environ.get("SAL_TELEFONOS"),
                           max_ia_al_dia=int(os.environ.get("MAX_MENSAJES_DIA") or 300))
     canal = Canal(asistente,
                   enviar=lambda telefono, salida: enviar_por_whatsapp(telefono, salida, token, phone_id),
                   leer=lambda id_mensaje: marcar_leido(id_mensaje, token, phone_id),
-                  politica_url=os.environ.get("POLITICA_URL", ""), video_url=os.environ.get("VIDEO_URL", ""))
+                  politica_url=os.environ.get("POLITICA_URL", ""))
     publica = (os.environ.get("URL_PUBLICA") or "").replace("https://", "").strip("/")
     if publica:
         canal.fijar_direccion(publica)
     puerto = int(os.environ.get("PORT") or 8080)
-    print(f"El asistente escucha en el puerto {puerto} ({'con IA' if ia else 'sin IA'}, "
+    print(f"Mary escucha en el puerto {puerto} ({'con IA' if ia else 'sin IA'}, "
           f"{'sin hoja' if isinstance(registro, RegistroEnMemoria) else 'con hoja'}).")
     crear_servidor(canal, os.environ["WHATSAPP_VERIFY_TOKEN"], os.environ["WHATSAPP_APP_SECRET"], puerto).serve_forever()
 

@@ -44,7 +44,7 @@ def asistente(**kw):
     kw.setdefault("registro", RegistroEnMemoria())
     kw.setdefault("reloj", Reloj())
     kw.setdefault("politica_url", "https://proyecto.example/privacidad")
-    kw.setdefault("video_url", "https://proyecto.example/video.mp4")
+    kw.setdefault("pitch_url", "https://proyecto.example/video/")
     kw.setdefault("sal", "sal-de-prueba")
     return Asistente(**kw)
 
@@ -75,7 +75,8 @@ class Textos(unittest.TestCase):
                 self.assertLessEqual(len(descripcion), 72, descripcion)
                 self.assertLessEqual(len(i), 200)
         grupos = [T.BOTONES_AUTORIZACION, T.BOTONES_SIM_TIPO, T.BOTONES_SIM_CREDITO, T.BOTONES_NO_SE, T.BOTONES_DESPUES,
-                  T.BOTONES_DESPUES_SIM, T.BOTONES_DESPUES_SIM_INSCRITO, T.BOTONES_DESPUES_COMO, T.BOTONES_FIN_MINERO, T.BOTONES_FIN_ALIADO, T.BOTONES_MENU]
+                  T.BOTONES_DESPUES_SIM, T.BOTONES_DESPUES_SIM_INSCRITO, T.BOTONES_DESPUES_COMO, T.BOTONES_DESPUES_NOSOTROS,
+                  T.BOTONES_FIN_MINERO, T.BOTONES_FIN_ALIADO, T.BOTONES_MENU]
         grupos += [q["botones"] for qs in T.PREGUNTAS.values() for q in qs if q.get("botones")]
         for botones in grupos:
             self.assertLessEqual(len(botones), 3)
@@ -83,7 +84,7 @@ class Textos(unittest.TestCase):
                 self.assertLessEqual(len(titulo), 20, titulo)
         for boton in [T.MENU_BOTON, T.PERFIL_BOTON, T.FAQ_BOTON, "Elegir"]:
             self.assertLessEqual(len(boton), 20)
-        cuerpos = [T.BIENVENIDA + "\n\n" + T.AVISO_IA, T.COMO, T.AUTORIZACION.format(politica="https://x.co/privacidad"),
+        cuerpos = [T.BIENVENIDA, T.OTRA_VEZ, T.NOSOTROS, T.COMO, T.AUTORIZACION.format(politica="https://x.co/privacidad"),
                    T.AUTORIZACION_EQUIPO.format(politica="https://x.co/privacidad")] + list(T.FAQ.values())
         for cuerpo in cuerpos:
             self.assertLessEqual(len(cuerpo), 1024)
@@ -153,17 +154,36 @@ class Utilidades(unittest.TestCase):
 
 
 class Inscripcion(unittest.TestCase):
-    def test_saludo_manda_video_y_menu(self):
+    def test_mary_saluda_con_el_menu(self):
         a = asistente()
         s = txt(a, "Hola, quiero conocer el proyecto")
-        self.assertEqual([x["tipo"] for x in s], ["video", "lista"])
-        self.assertTrue(s[0]["url"].endswith("/video.mp4"))
-        self.assertIn("proyecto fintech para la industria minera", s[1]["texto"])
-        self.assertEqual(txt(a, "hola")[0]["texto"], T.OTRA_VEZ)
+        self.assertEqual([x["tipo"] for x in s], ["lista"])
+        self.assertEqual(s[0]["texto"],
+                         "Hola, soy Mary, asistente virtual del proyecto Fintech para mineros. ¿En qué te puedo ayudar?")
+        self.assertEqual(s[0]["filas"][0][:2], ("nosotros", "Saber más de nosotros"))
+        otra = txt(a, "hola")
+        self.assertEqual([x["tipo"] for x in otra], ["lista"])
+        self.assertEqual(otra[0]["texto"], T.OTRA_VEZ)
 
-    def test_sin_video_configurado_solo_menu(self):
-        a = asistente(video_url="")
-        self.assertEqual([x["tipo"] for x in txt(a, "hola")], ["lista"])
+    def test_saber_mas_de_nosotros_manda_el_enlace_del_video(self):
+        a = asistente()
+        txt(a, "hola")
+        s = toca(a, "nosotros", "Saber más de nosotros")
+        self.assertEqual([x["tipo"] for x in s], ["texto", "botones"])
+        self.assertIn("https://proyecto.example/video/", s[0]["texto"])
+        self.assertIn("Juan David Pachón Moya", s[1]["texto"])
+        self.assertIn(T.LINKEDIN, s[1]["texto"])
+        self.assertEqual(s[1]["botones"], T.BOTONES_DESPUES_NOSOTROS)
+        self.assertIn("/video/", txt(a, "ver el video")[0]["texto"])
+        self.assertIn("/video/", txt(a, "¿Quiénes son ustedes?")[0]["texto"])  # sin IA, igual lo encuentra
+        toca(a, "menu")
+        self.assertIn("/video/", txt(a, "1")[0]["texto"])  # «1» es la primera opción del menú
+
+    def test_el_enlace_del_video_por_defecto_es_github_pages(self):
+        a = Asistente(registro=RegistroEnMemoria(), reloj=Reloj(), sal="s")
+        a.atender(TEL, {"tipo": "text", "texto": "hola"})
+        self.assertIn("https://jdpachon9.github.io/fintech-minera/video/",
+                      a.atender(TEL, {"tipo": "interactive", "id_respuesta": "nosotros"})[0]["texto"])
 
     def test_minero_con_titulo_completo_con_botones(self):
         reg = RegistroEnMemoria()
@@ -194,7 +214,7 @@ class Inscripcion(unittest.TestCase):
         reg = RegistroEnMemoria()
         a = asistente(registro=reg)
         txt(a, "hola")
-        txt(a, "1")                 # Inscribirme al piloto, primera opción del menú
+        txt(a, "2")                 # Inscribirme al piloto, segunda opción del menú
         txt(a, "sí")                # autorizo
         txt(a, "barequero o subsistencia")
         txt(a, "Rosa Elena Díaz")
@@ -329,11 +349,13 @@ class PreguntasEIA(unittest.TestCase):
             return "**Sí**: el proyecto no presta plata propia; el crédito lo pone una entidad vigilada."
         a = asistente(ia=ia)
         bienvenida = txt(a, "hola")
-        self.assertIn(T.AVISO_IA, bienvenida[-1]["texto"])
+        self.assertNotIn(T.AVISO_IA, bienvenida[-1]["texto"])
         s = txt(a, "¿ustedes prestan?")
         self.assertTrue(s[0]["texto"].startswith("*Sí*"))
+        self.assertTrue(s[0]["texto"].endswith(T.AVISO_IA))  # la primera respuesta de la IA lo avisa
         self.assertEqual(s[0]["botones"], T.BOTONES_DESPUES)
-        txt(a, "¿y quién?")
+        segunda = txt(a, "¿y quién?")
+        self.assertNotIn(T.AVISO_IA, segunda[0]["texto"])  # una sola vez por conversación
         self.assertEqual(vistos[1][1][0], ("persona", "¿ustedes prestan?"))
 
     def test_ia_con_cifra_inventada_cae_en_la_pregunta_frecuente(self):
@@ -388,7 +410,7 @@ class LimitesYDatos(unittest.TestCase):
         a = asistente()
         s = a.atender(TEL, {"tipo": "audio"})
         self.assertEqual(s[-1]["texto"], T.SOLO_TEXTO)
-        self.assertEqual(s[0]["tipo"], "video")  # primera vez: igual la saluda
+        self.assertEqual(s[0]["texto"], T.BIENVENIDA)  # primera vez: igual la saluda
 
     def test_borrar_mis_datos(self):
         reg = RegistroEnMemoria()
@@ -452,12 +474,13 @@ class CanalYServidor(unittest.TestCase):
         lista = cuerpo_api(TEL, {"tipo": "lista", "texto": "¿Qué quieres hacer?", "boton": "Ver opciones",
                                  "filas": T.MENU, "seccion": "Opciones"})
         self.assertEqual(lista["interactive"]["type"], "list")
-        self.assertEqual(len(lista["interactive"]["action"]["sections"][0]["rows"]), 5)
+        self.assertEqual(len(lista["interactive"]["action"]["sections"][0]["rows"]), len(T.MENU))
         botones = cuerpo_api(TEL, {"tipo": "botones", "texto": "x", "botones": T.BOTONES_AUTORIZACION})
         self.assertEqual(botones["interactive"]["action"]["buttons"][0]["reply"], {"id": "autorizo", "title": "Sí, autorizo"})
-        video = cuerpo_api(TEL, {"tipo": "video", "url": "https://x.co/video.mp4", "texto": "El proyecto en un minuto."})
-        self.assertEqual(video["video"]["link"], "https://x.co/video.mp4")
-        self.assertEqual(cuerpo_api(TEL, {"tipo": "texto", "texto": "hola"})["text"]["body"], "hola")
+        enlace = cuerpo_api(TEL, {"tipo": "texto", "texto": "Mira el proyecto en un minuto:\nhttps://x.co/video/"})
+        self.assertTrue(enlace["text"]["preview_url"])  # WhatsApp arma la vista previa del enlace
+        sencillo = cuerpo_api(TEL, {"tipo": "texto", "texto": "hola"})
+        self.assertEqual((sencillo["text"]["body"], sencillo["text"]["preview_url"]), ("hola", False))
 
     def test_firma(self):
         cuerpo = b'{"a":1}'
@@ -472,18 +495,16 @@ class CanalYServidor(unittest.TestCase):
         canal.recibir(aviso("wamid.1", "hola"))
         canal.recibir(aviso("wamid.1", "hola"))
         self.assertEqual(leidos, ["wamid.1"])
-        self.assertEqual([s["tipo"] for _, s in enviados], ["video", "lista"])
+        self.assertEqual([s["tipo"] for _, s in enviados], ["lista"])
 
     def test_servidor_completo(self):
         enviados = []
         with tempfile.TemporaryDirectory() as carpeta:
-            video = Path(carpeta) / "v.mp4"
-            video.write_bytes(bytes(range(256)) * 40)
             politica = Path(carpeta) / "p.html"
             politica.write_text("<h1>Política</h1>", encoding="utf-8")
-            a = asistente(politica_url="", video_url="")
+            a = asistente(politica_url="")
             canal = Canal(a, enviar=lambda t, s: enviados.append(s))
-            servidor = crear_servidor(canal, "palabra", "secreto", 0, video=video, privacidad=politica)
+            servidor = crear_servidor(canal, "palabra", "secreto", 0, privacidad=politica)
             puerto = servidor.server_address[1]
             hilo = threading.Thread(target=servidor.serve_forever, daemon=True)
             hilo.start()
@@ -508,13 +529,11 @@ class CanalYServidor(unittest.TestCase):
                 self.assertEqual(a.politica_url, f"https://127.0.0.1:{puerto}/privacidad")
                 with urllib.request.urlopen(base + "/privacidad") as r:
                     self.assertIn("text/html", r.headers["Content-Type"])
-                rango = urllib.request.Request(base + "/video.mp4", headers={"Range": "bytes=100-199"})
-                with urllib.request.urlopen(rango) as r:
-                    self.assertEqual(r.status, 206)
-                    self.assertEqual(len(r.read()), 100)
-                    self.assertEqual(r.headers["Content-Range"], "bytes 100-199/10240")
+                with self.assertRaises(urllib.error.HTTPError) as e:
+                    urllib.request.urlopen(base + "/video.mp4")  # el video vive en GitHub Pages
+                self.assertEqual(e.exception.code, 404)
                 with urllib.request.urlopen(base + "/") as r:
-                    self.assertEqual(r.read().decode(), "El asistente está en línea")
+                    self.assertEqual(r.read().decode(), "Mary está en línea")
             finally:
                 servidor.shutdown()
                 servidor.server_close()

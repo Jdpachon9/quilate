@@ -1,10 +1,10 @@
-# Proyecto fintech para la industria minera
+# Fintech para mineros
 
 **Bancarizamos a los mineros para regenerar sus territorios.**
 
 Proyecto fintech colombiano en etapa de piloto, enfocado en la pequeña minería de oro. Conecta a compradores de oro verificados con mineros legales o en formalización: cada venta se paga al instante por Bre‑B, se reparte sola en regalías, ahorro para el cierre de la mina y cuota del crédito, y deja el historial que una entidad financiera aliada necesita para prestarle al minero.
 
-[Página del proyecto](https://jdpachon9.github.io/fintech-minera/) · [Video de un minuto](docs/video-1min.mp4) · [Política de datos](https://jdpachon9.github.io/fintech-minera/privacidad.html)
+[La app del proyecto](https://jdpachon9.github.io/fintech-minera/) · [Video de un minuto](https://jdpachon9.github.io/fintech-minera/video/) · [Política de datos](https://jdpachon9.github.io/fintech-minera/privacidad.html)
 
 ## El problema, en cifras
 
@@ -21,9 +21,9 @@ Por el riesgo de lavado, muchos bancos prefieren no tener clientes mineros o les
 
 ```mermaid
 flowchart TD
-    A["El minero se registra por WhatsApp<br/>cédula, título o inscripción en Génesis, ubicación"] --> B["Se verifica contra fuentes públicas<br/>RUCOM, catastro minero, listas restrictivas"]
+    A["El minero se registra con Mary, por WhatsApp<br/>cédula, título o inscripción en Génesis, ubicación"] --> B["Se verifica contra fuentes públicas<br/>RUCOM, catastro minero, listas restrictivas"]
     B --> C["Vende a un comprador con RUCOM<br/>lote con certificado de origen y código de la ANM"]
-    C --> D["Cobra al instante por Bre-B, ya repartido<br/>regalías · fondo de cierre · cuota del crédito · neto"]
+    C --> D["Cobra al instante por Bre-B, ya repartido<br/>regalías, fondo de cierre, cuota del crédito y neto"]
     D --> E["Historial y expediente del minero"]
     D --> G["Subcuenta para el cierre de la mina<br/>con cierre certificado, el excedente vuelve al minero"]
     E --> F["La entidad aliada abre la cuenta y presta<br/>la cuota se descuenta de cada venta"]
@@ -35,12 +35,12 @@ El proyecto no recibe depósitos ni presta plata propia: la cuenta y el crédito
 
 | Pieza | Qué hace | Dónde |
 |---|---|---|
-| Chatbot de WhatsApp | Inscribe al piloto con autorización de datos (Ley 1581 de 2012), hace preguntas de validación según el perfil, simula ventas, responde dudas con IA acotada al proyecto y guarda todo en una hoja de Google | [`bot/`](bot) |
+| Mary, la asistente de WhatsApp | Saluda, cuenta quiénes somos con el enlace al video de un minuto, inscribe al piloto con autorización de datos (Ley 1581 de 2012), hace preguntas de validación según el perfil, simula ventas, responde dudas con IA acotada al proyecto y guarda todo en una hoja de Google | [`bot/`](bot) |
 | Tablero de tracción | La hoja de inscritos y el comando «resumen» por WhatsApp para el fundador: inscritos por perfil, cuántos cobran en efectivo y a cuántos les negaron crédito | [`bot/hoja.py`](bot/hoja.py) |
-| Página del proyecto | Cifras con fuente, simulador de venta, expediente de crédito y tableros de ejemplo | [`docs/index.html`](docs/index.html) |
-| Video de un minuto | Vertical, para WhatsApp y LinkedIn | [`docs/video-1min.mp4`](docs/video-1min.mp4), código en [`video/`](video) |
+| La app del proyecto | Arquitectura de app bancaria con un minero de ejemplo: inicio con cuenta, crédito y fondo de cierre; vender oro con sus controles; expediente de crédito; Mary; vistas del comprador, la entidad y el fondo; y Nosotros, con las cifras con fuente, el modelo de negocio y el fundador | [`docs/index.html`](docs/index.html) |
+| Video de un minuto | Vertical, para WhatsApp y LinkedIn, con su página para compartir | [`docs/video/`](docs/video/index.html), código en [`video/`](video) |
 
-Lo que cuida el chatbot:
+Lo que cuida Mary:
 
 - **La IA solo habla del proyecto**, como exige Meta en WhatsApp desde 2026, y cada cifra que escribe se compara con la ficha del proyecto. Si una cifra no cuadra, responde la pregunta frecuente. Las cuentas de una venta las hace el código, nunca la IA.
 - **Los datos de inscripción nunca van al modelo de IA.**
@@ -67,7 +67,7 @@ La tracción sale de la hoja, no de supuestos:
 | Etapa | Qué hace el proyecto | Licencia | De qué vive |
 |---|---|---|---|
 | Meses 0 a 6 | Expediente del minero, registro de ventas y pagos por Bre‑B a cuentas que ya existen | Ninguna financiera | Tarifa al comprador por lote trazado y a la entidad por cliente verificado |
-| Meses 6 a 24 | Cuenta y crédito de un aliado dentro del chat; la cuota se cobra en cada venta | La del aliado: banco, cooperativa, compañía de financiamiento o SEDPE | Comisión por pago y parte del margen del crédito |
+| Meses 6 a 24 | Cuenta y crédito de un aliado dentro de la app; la cuota se cobra en cada venta | La del aliado: banco, cooperativa, compañía de financiamiento o SEDPE | Comisión por pago y parte del margen del crédito |
 | Año 3 en adelante | Depósitos y pagos propios | SEDPE o compañía de financiamiento, solo si el volumen lo justifica | Margen financiero |
 
 Con 5 toneladas al año por la plataforma, menos del 10 % del oro formal de 2025, el flujo es de unos 2 billones de pesos, y una comisión de 0,5 % deja unos 10.000 millones al año antes del crédito (supuesto: 400.000 pesos el gramo).
@@ -94,15 +94,15 @@ Con 5 toneladas al año por la plataforma, menos del 10 % del oro formal de 2025
 ## Estructura del repositorio
 
 ```
-bot/            chatbot de WhatsApp (Python, sin frameworks)
+bot/            Mary, la asistente de WhatsApp (Python, sin frameworks)
   flujo.py      la conversación: inscripción, simulación, preguntas, equipo y datos personales
   textos.py     todo lo que dice el chat y la ficha que usa la IA
   reparto.py    cómo se reparte una venta
   ia.py         Gemini con control de cifras
   hoja.py       hoja de Google: inscritos, mensajes, solicitudes y resumen
-  whatsapp.py   servidor para Cloud Run: webhook de Meta, política de datos y video
+  whatsapp.py   servidor para Cloud Run: webhook de Meta y política de datos
 pruebas/        pruebas automáticas, sin internet
-docs/           página del proyecto, política de datos y video (GitHub Pages)
+docs/           la app del proyecto, la página del video, la política de datos y el video (GitHub Pages)
 video/          código del video (HTML, Playwright y ffmpeg) y su música
 ```
 
@@ -110,4 +110,4 @@ Pruebas: `python3 -m unittest discover -s pruebas`. El chat corre en Cloud Run c
 
 ## Estado
 
-Diciembre de 2026. La idea nace en el Congreso Nacional de Minería Regenerativa (Ibagué). El chatbot está listo para publicarse en WhatsApp. En la página y el video, las simulaciones usan datos de ejemplo; las cifras del sector vienen de las fuentes enlazadas.
+Diciembre de 2026. La idea nace en el Congreso Nacional de Minería Regenerativa (Ibagué). Mary está lista para publicarse en WhatsApp. En la app y el video, las simulaciones usan datos de ejemplo; las cifras del sector vienen de las fuentes enlazadas.

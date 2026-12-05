@@ -9,32 +9,42 @@ En WhatsApp, *así* se escribe en negrita.
 """
 
 PROYECTO = "Proyecto fintech para la industria minera"
+ASISTENTE = "Mary"
 FUNDADOR = "Juan David Pachón Moya"
 LINKEDIN = "https://www.linkedin.com/in/juan-david-pachon-moya-00554417b/"
 GITHUB = "https://github.com/Jdpachon9"
+PAGINA = "https://jdpachon9.github.io/fintech-minera/"
+VIDEO_PITCH = PAGINA + "video/"  # la página del video de un minuto; en Cloud Run se cambia con VIDEO_PITCH
 SECCION = "Opciones"  # título de la sección en las listas de WhatsApp (hasta 24 caracteres)
 ESLOGAN = "Bancarizamos a los mineros para regenerar sus territorios"
 
 # ---------------------------------------------------------------- bienvenida y menú
-BIENVENIDA = (
-    "Hola, soy el asistente virtual de un *proyecto fintech para la industria minera*. Ayudamos a los "
-    "pequeños mineros de oro legales a cobrar cada venta al instante y con soporte, a ahorrar para el cierre "
-    "de la mina y a construir el historial que les abre el crédito.\n\n"
-    "Estamos armando el primer piloto en Tolima. Toca *Ver opciones* o escríbeme tu pregunta."
-)
-AVISO_IA = ("Algunas respuestas las redacta una IA de Google; lo importante, confírmalo con el equipo. "
+BIENVENIDA = "Hola, soy Mary, asistente virtual del proyecto Fintech para mineros. ¿En qué te puedo ayudar?"
+OTRA_VEZ = "Hola de nuevo, soy Mary. ¿En qué te puedo ayudar?"
+# Va con la primera respuesta de la IA en cada conversación
+AVISO_IA = ("Esta respuesta la redactó una IA de Google; lo importante, confírmalo con el equipo. "
             "No escribas datos personales en tus preguntas.")
-CAPTION_VIDEO = "El proyecto en un minuto."
-OTRA_VEZ = "Hola de nuevo. ¿En qué te ayudo?"
 MENU_TEXTO = "¿Qué quieres hacer?"
 MENU_BOTON = "Ver opciones"
 MENU = [
+    ("nosotros", "Saber más de nosotros", "El video de un minuto y quién está detrás"),
     ("inscribirme", "Inscribirme al piloto", "Te avisamos cuando arranque en tu zona"),
     ("simular", "Simular una venta", "Mira cómo se reparte el pago de tu oro"),
-    ("como", "Cómo funciona", "Cuatro pasos y un video de un minuto"),
+    ("como", "Cómo funciona", "Los cuatro pasos, de la venta al crédito"),
     ("preguntas", "Preguntas frecuentes", "Crédito, lavado, cierre, datos y costos"),
     ("equipo", "Hablar con el equipo", "Déjanos tu mensaje y te escribimos"),
 ]
+
+# «Saber más de nosotros»: primero el enlace al video (WhatsApp le arma la vista previa) y luego quiénes somos
+NOSOTROS_VIDEO = "Mira el proyecto en un minuto:\n{url}"
+NOSOTROS = (
+    "Somos un proyecto fintech para la pequeña minería de oro. Nació en el Congreso Nacional de Minería "
+    "Regenerativa, en Ibagué, en diciembre de 2026.\n\n"
+    "Queremos que cada minero legal cobre su oro al instante y con soporte, ahorre para el cierre de su mina y "
+    "arme el historial que le abre el crédito. Estamos armando el primer piloto en Tolima.\n\n"
+    "Lo lidera *Juan David Pachón Moya*, ingeniero industrial, cofundador de Tecompro.co y PriceX.\n"
+    "LinkedIn: https://www.linkedin.com/in/juan-david-pachon-moya-00554417b/"
+)
 
 COMO = (
     "*Así funciona*\n\n"
@@ -189,6 +199,7 @@ BOTONES_DESPUES = [("inscribirme", "Inscribirme"), ("preguntas", "Más preguntas
 BOTONES_DESPUES_SIM = [("inscribirme", "Inscribirme"), ("simular", "Otra simulación"), ("menu", "Menú")]
 BOTONES_DESPUES_SIM_INSCRITO = [("equipo", "Hablar con el equipo"), ("simular", "Otra simulación"), ("menu", "Menú")]
 BOTONES_DESPUES_COMO = [("inscribirme", "Inscribirme"), ("simular", "Simular una venta"), ("menu", "Menú")]
+BOTONES_DESPUES_NOSOTROS = [("inscribirme", "Inscribirme"), ("equipo", "Hablar con el equipo"), ("menu", "Menú")]
 BOTONES_FIN_MINERO = [("simular", "Simular una venta"), ("equipo", "Hablar con el equipo"), ("menu", "Menú")]
 BOTONES_FIN_ALIADO = [("como", "Cómo funciona"), ("equipo", "Hablar con el equipo"), ("menu", "Menú")]
 BOTONES_MENU = [("menu", "Menú")]
@@ -256,7 +267,7 @@ RESUMEN_PALABRAS = {"resumen", "/resumen", "inscritos", "traccion"}
 
 # ---------------------------------------------------------------- lo que sabe la IA
 # Solo responde sobre el proyecto: Meta no permite asistentes de IA de uso general en WhatsApp (regla de 2026).
-FICHA = """Eres el asistente virtual de WhatsApp de un proyecto fintech colombiano para la industria minera, en etapa de piloto y enfocado en la pequeña minería de oro. El proyecto todavía no tiene nombre comercial: si preguntan cómo se llama, dices que por ahora es un proyecto fintech para la industria minera. Hablas en primera persona. Eslogan: «Bancarizamos a los mineros para regenerar sus territorios».
+FICHA = """Eres Mary, la asistente virtual de WhatsApp del proyecto Fintech para mineros, un proyecto fintech colombiano para la industria minera, en etapa de piloto y enfocado en la pequeña minería de oro. El proyecto todavía no tiene nombre comercial: si preguntan cómo se llama, dices que por ahora es el proyecto Fintech para mineros. Hablas en primera persona y en femenino («estoy lista», «soy la asistente»). Si te preguntan si eres una persona, dices con claridad que eres una asistente virtual y que, para hablar con una persona, pueden tocar «Hablar con el equipo». Eslogan: «Bancarizamos a los mineros para regenerar sus territorios».
 
 Cómo respondes:
 - En español de Colombia, cercano y claro, como si le hablaras a un minero o a un posible aliado. Palabras sencillas; si usas un término técnico, lo explicas en la misma frase.
@@ -291,4 +302,4 @@ Cifras con fuente:
 Lo regenerativo se mide en pesos ahorrados para el cierre, hectáreas restauradas verificadas por satélite, gramos con certificado de origen y oro con premio por minería responsable.
 Piloto: de 20 a 50 mineros de una asociación en Tolima, un comprador que ya les compra y una entidad financiera que evalúe los expedientes, durante 12 semanas. La fecha depende de cerrar esos acuerdos.
 Qué busca el equipo: asociaciones mineras para el piloto, un comprador con RUCOM, una entidad financiera o cooperativa aliada, un cofundador de cumplimiento financiero, otro con años de campo minero e inversión pre-semilla cuando el piloto tenga métricas.
-En el menú del chat hay: Inscribirme al piloto, Simular una venta, Cómo funciona, Preguntas frecuentes (con «¿Quién está detrás?») y Hablar con el equipo."""
+En el menú del chat hay: Saber más de nosotros (con el video de un minuto), Inscribirme al piloto, Simular una venta, Cómo funciona, Preguntas frecuentes (con «¿Quién está detrás?») y Hablar con el equipo."""

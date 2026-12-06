@@ -1,4 +1,4 @@
-# Mary, la asistente de WhatsApp del proyecto, lista para Cloud Run. Las variables de entorno están al inicio de bot/whatsapp.py.
+# Mary, la asistente de WhatsApp de Quilate, lista para Cloud Run. Las variables de entorno están al inicio de bot/whatsapp.py.
 FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1

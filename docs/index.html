@@ -3,27 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Fintech para mineros</title>
+<title>Quilate</title>
 <meta name="author" content="Juan David Pachón Moya">
 <meta name="description" content="Cada venta de oro, pagada al instante y con soporte. Ahorro para el cierre de la mina e historial para acceder a crédito. Buscamos aliados para el primer piloto en Tolima.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Fintech para mineros">
+<meta property="og:title" content="Quilate: soluciones financieras para mineros">
 <meta property="og:description" content="Cada venta de oro, pagada al instante y con soporte. Ahorro para el cierre de la mina e historial para acceder a crédito. Buscamos aliados para el primer piloto en Tolima.">
-<meta property="og:url" content="https://jdpachon9.github.io/fintech-minera/">
-<meta property="og:image" content="https://jdpachon9.github.io/fintech-minera/compartir.jpg">
+<meta property="og:url" content="https://jdpachon9.github.io/quilate/">
+<meta property="og:image" content="https://jdpachon9.github.io/quilate/compartir.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="es_CO">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0D5C3A">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230D5C3A'/%3E%3Cpath d='M6 26h20l-4-10H10z' fill='%23E2AD1F'/%3E%3Cpath d='M10 16h12l.9 2.3H9.1z' fill='%23F7DA82'/%3E%3Cpath d='M16 16V9.5' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M16 11.5c0-3.4 2.3-5.6 6-5.6 0 3.4-2.3 5.6-6 5.6z' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#1A5E52">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"%3E%3Crect width="512" height="512" rx="112" fill="%231A5E52"/%3E%3Cg transform="translate%28130.6 106.0%29 scale%280.7463%29 translate%28-40 -20%29"%3E%3Cpath d="M40 85 L207 20 L376 84 L376 300 L207 420 L40 320 Z M107 132 L207 95 L309 131 L309 270 L207 342 L107 282 Z" fill="%23FFFFFF" fill-rule="evenodd"/%3E%3Cpath d="M305 289 L376 345 L376 402 L332 402 L270 354 Z" fill="%23FFFFFF"/%3E%3Cpath d="M127 270.7 L127 249 L171 249 L171 296.7 Z" fill="%23B97A4E"/%3E%3Cpath d="M207 318 L185 305 L185 199 L231 199 L231 300.8 Z" fill="%23A3A6A5"/%3E%3Cpath d="M245 290.8 L245 152 L289 152 L289 259.3 Z" fill="%23CDA235"/%3E%3C/g%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="marca/quilate-icono-180.png">
 <style>
-/* Una app de banco, no una página de presentación: fondo blanco, verde oscuro donde Nu usa morado, la letra del
+/* Quilate. Una app de banco, no una página de presentación: fondo blanco, el verde del logo donde Nu usa morado, la letra del
    sistema (San Francisco en iPhone, Roboto en Android) para que se vea nativa, secciones separadas por líneas,
    botones redondos, filas grises, hojas que suben desde abajo y barra de pestañas. Sin degradados ni sombras. */
-:root{--g:#0D5C3A;--g2:#0A4A2F;--gt:#E7F1EB;--ink:#1A1A1A;--mut:#666;--line:#EDEDED;--fill:#F0F0F0;--fill2:#E4E4E4;
+:root{--g:#1A5E52;--g2:#144A41;--gt:#E5EFEB;--gw:#1D5A50;--ink:#1A1A1A;--mut:#666;--line:#EDEDED;--fill:#F0F0F0;--fill2:#E4E4E4;
   --ok:#137A47;--okt:#E3F3EA;--warn:#8A5A00;--warnt:#FFF1D6;--bad:#B42318;--badt:#FDE8E6;
-  --c-reg:#8E9490;--c-fon:#0D5C3A;--c-bol:#8DBFA2;--c-cuo:#8A6A47;--c-net:#D9A520;--tab:62px;color-scheme:light}
+  --c-reg:#8E9490;--c-fon:#1A5E52;--c-bol:#8DBFA2;--c-cuo:#8A6A47;--c-net:#D9A520;--tab:62px;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:#fff;color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
@@ -55,7 +56,9 @@ h1,h2,h3{margin:0;font-weight:600}
 
 /* Encabezado verde del inicio */
 .hero{background:var(--g);color:#fff;padding:12px 12px 26px 20px}
-.hero-top{display:flex;align-items:center;justify-content:space-between}
+.hero-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.hero-top>div{justify-self:end}
+.hbrand{display:flex;align-items:center;gap:8px;fill:#fff}
 .avatar{width:48px;height:48px;flex:none;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;font-weight:600;text-decoration:none}
 .ib{width:44px;height:44px;border-radius:50%;display:inline-grid;place-items:center;color:inherit;text-decoration:none}
 .hero .ib:hover{background:rgba(255,255,255,.1)}
@@ -87,7 +90,7 @@ h1,h2,h3{margin:0;font-weight:600}
 .promo-t a span{flex:1}
 .promo-t svg{flex:none;width:54px;height:54px}
 .dots{display:flex;justify-content:center;gap:6px;padding:4px 0 12px}
-.dots i{width:6px;height:6px;border-radius:50%;background:#A9C4B3}
+.dots i{width:6px;height:6px;border-radius:50%;background:#A6C3B9}
 .dots i.on{background:var(--ink)}
 
 /* Movimientos */
@@ -107,7 +110,7 @@ h1,h2,h3{margin:0;font-weight:600}
 .cards::-webkit-scrollbar{display:none}
 .card{flex:0 0 76%;max-width:300px;scroll-snap-align:start;border-radius:16px;background:var(--fill);overflow:hidden;display:flex;flex-direction:column}
 .card .vis{aspect-ratio:16/9;background:var(--gt);overflow:hidden;position:relative}
-.card .vis img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.card .vis img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 .card .cb{padding:16px;display:flex;flex-direction:column;flex:1}
 .card h3{font-size:17px}
 .card p{color:var(--mut);font-size:15px;margin-top:6px;flex:1}
@@ -199,10 +202,10 @@ pre.copy{white-space:pre-wrap;font:14px/1.5 inherit;font-family:inherit;backgrou
 #s-mary{display:flex;flex-direction:column;height:calc(100vh - var(--tab));height:calc(100dvh - var(--tab) - env(safe-area-inset-bottom,0px))}
 .chathd{display:flex;align-items:center;gap:12px;padding:10px 8px 10px 16px;border-bottom:1px solid var(--line)}
 .mav{width:42px;height:42px;border-radius:50%;background:var(--g);display:grid;place-items:center;flex:none}
-.mav svg{width:26px;height:26px}
+.mav svg{width:20px;height:24px}
 .chathd>div{flex:1}
 .chathd b{display:block;font-size:17px}
-.chathd span{display:block;font-size:13px;color:var(--mut)}
+.chathd>div>span{display:block;font-size:13px;color:var(--mut)}
 .chathd .ib{color:var(--ink)}
 .log{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:10px 16px 6px}
 .msg{max-width:86%;width:fit-content;padding:10px 14px;border-radius:18px;margin:6px 0;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere;animation:pop .2s ease both}
@@ -234,11 +237,8 @@ pre.copy{white-space:pre-wrap;font:14px/1.5 inherit;font-family:inherit;backgrou
 @keyframes pop{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 
 /* Nosotros */
-.brand{display:flex;align-items:center;gap:14px;margin-top:16px}
-.appic{width:56px;height:56px;border-radius:14px;background:var(--g);display:grid;place-items:center;flex:none}
-.appic svg{width:38px;height:38px}
-.brand b{display:block;font-size:18px}
-.brand span{display:block;color:var(--mut);font-size:15px;line-height:1.35}
+.lockup{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:22px;text-align:center;fill:var(--gw)}
+.lockup p{color:var(--mut)}
 .vid{margin:20px auto 0;width:min(62%,260px)}
 .vid video{display:block;width:100%;aspect-ratio:9/16;border-radius:18px;background:#fff;object-fit:cover;box-shadow:0 0 0 1px #E3E5E3}
 .vid figcaption{text-align:center;font-size:14px;color:var(--mut);margin-top:8px}
@@ -374,7 +374,9 @@ pre.copy{white-space:pre-wrap;font:14px/1.5 inherit;font-family:inherit;backgrou
 <symbol id="i-warn" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.6v5.2"/><circle cx="12" cy="16.2" r="1" fill="currentColor" stroke="none"/></symbol>
 <symbol id="i-steps" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><path d="M6 8v8M11 6h9M11 12h7M11 18h9"/></symbol>
 <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5v-3a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/></symbol>
-<symbol id="logo" viewBox="0 0 32 32"><path d="M6 26h20l-4-10H10z" fill="#E2AD1F"/><path d="M10 16h12l.9 2.3H9.1z" fill="#F7DA82"/><path d="M16 16V9.5" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M16 11.5c0-3.4 2.3-5.6 6-5.6 0 3.4-2.3 5.6-6 5.6z" fill="#fff"/><path d="M16 13c0-2.6-1.7-4.3-4.6-4.3 0 2.6 1.7 4.3 4.6 4.3z" fill="#fff" opacity=".8"/></symbol>
+<symbol id="marca" viewBox="40 20 336 402"><path d="M40 85 L207 20 L207 95 L107 132 Z" fill="#2E8B6E" stroke="#2E8B6E" stroke-width=".6" stroke-linejoin="round"/><path d="M207 20 L376 84 L309 131 L207 95 Z" fill="#2E8B6E" stroke="#2E8B6E" stroke-width=".6" stroke-linejoin="round"/><path d="M376 84 L376 300 L309 270 L309 131 Z" fill="#1A5E52" stroke="#1A5E52" stroke-width=".6" stroke-linejoin="round"/><path d="M376 300 L207 420 L207 342 L309 270 Z" fill="#1A5E52" stroke="#1A5E52" stroke-width=".6" stroke-linejoin="round"/><path d="M207 420 L40 320 L107 282 L207 342 Z" fill="#1A5E52" stroke="#1A5E52" stroke-width=".6" stroke-linejoin="round"/><path d="M40 320 L40 85 L107 132 L107 282 Z" fill="#1A5E52" stroke="#1A5E52" stroke-width=".6" stroke-linejoin="round"/><path d="M305 289 L376 345 L376 402 L332 402 L270 354 Z" fill="#1A5E52"/><path d="M127 270.7 L127 249 L171 249 L171 296.7 Z" fill="#B97A4E"/><path d="M207 318 L185 305 L185 199 L231 199 L231 300.8 Z" fill="#A3A6A5"/><path d="M245 290.8 L245 152 L289 152 L289 259.3 Z" fill="#CDA235"/></symbol>
+<symbol id="marca-b" viewBox="40 20 336 402"><path d="M40 85 L207 20 L376 84 L376 300 L207 420 L40 320 Z M107 132 L207 95 L309 131 L309 270 L207 342 L107 282 Z" fill="#FFFFFF" fill-rule="evenodd"/><path d="M305 289 L376 345 L376 402 L332 402 L270 354 Z" fill="#FFFFFF"/><path d="M127 270.7 L127 249 L171 249 L171 296.7 Z" fill="#B97A4E"/><path d="M207 318 L185 305 L185 199 L231 199 L231 300.8 Z" fill="#A3A6A5"/><path d="M245 290.8 L245 152 L289 152 L289 259.3 Z" fill="#CDA235"/></symbol>
+<symbol id="palabra" viewBox="0 0 948 172"><path transform="translate(0 140.0)" d="M84.46421128694271 2.3552352048558425Q67.97318736902956 2.3552352048558425 53.92965676710745 -3.0447647951441574Q39.886126165185345 -8.444764795144158 29.58782787773683 -18.224084110123567Q19.289529590288318 -28.003403425102974 13.570550617819208 -41.19280379830233Q7.851571645350098 -54.382204171501684 7.851571645350098 -70.0Q7.851571645350098 -85.69711514347773 13.570550617819208 -98.84685585918739Q19.289529590288318 -111.99659657489704 29.603177613989452 -121.79332954576869Q39.916825637690586 -131.59006251664033 53.918753161355596 -136.9726488607481Q67.9206806850206 -142.35523520485586 84.43795794493822 -142.35523520485586Q101.03455451983525 -142.35523520485586 114.96215315412965 -136.9941122040571Q128.88975178842404 -131.63298920325838 139.1777287014958 -121.875133231588Q149.46570561456755 -112.11727725991761 155.18468458703666 -98.92588987643616Q160.90366355950576 -85.7345024929547 160.90366355950576 -69.98793193149794Q160.90366355950576 -54.32068068502059 155.18468458703666 -41.10170171255148Q149.46570561456755 -27.882722740082375 139.1777287014958 -18.124866768412Q128.88975178842404 -8.367010796741628 114.96215315412965 -3.0058877959428925Q101.03455451983525 2.3552352048558425 84.46421128694271 2.3552352048558425ZM130.23795794493822 32.14162150444397Q122.00680685020593 32.14162150444397 114.69293301539128 30.36230218946456Q107.37905918057663 28.582982874485154 100.26348363321048 24.545024929546933Q93.14790808584435 20.507066984608713 85.5133535660091 13.772512464773465Q77.87879904617387 7.037957944938218 68.72696726642098 -2.9138738348146545L102.80392369390853 -11.534814654238025Q108.2073271190115 -4.134814654238023 112.75379362670714 0.22722740082375914Q117.30026013440278 4.589269455885542 121.68638629958812 6.430630825926729Q126.07251246477347 8.271992195967917 130.87179005449113 8.271992195967917Q143.68952959028832 8.271992195967917 153.53429438543247 -2.296856709299806L168.02094081942337 15.065705614567527Q153.74502492954696 32.14162150444397 130.23795794493822 32.14162150444397ZM84.43795794493822 -25.104183828311296Q93.81361370041189 -25.104183828311296 101.74620637329286 -28.348948623455456Q109.67879904617385 -31.593713418599613 115.6155835818203 -37.62759477555748Q121.55236811746676 -43.66147613251535 124.8498779672528 -51.88938473924131Q128.14738781703883 -60.11729334596727 128.14738781703883 -70.0Q128.14738781703883 -80.0102102753089 124.8498779672528 -88.20173223539709Q121.55236811746676 -96.39325419548528 115.6155835818203 -102.39977038844285Q109.67879904617385 -108.40628658140041 101.74620637329286 -111.65105137654456Q93.81361370041189 -114.8958161716887 84.43795794493822 -114.8958161716887Q75.06230218946456 -114.8958161716887 67.06936917407327 -111.65105137654456Q59.076436158681986 -108.40628658140041 53.13965162303554 -102.39977038844285Q47.202867087389095 -96.39325419548528 43.90535723760307 -88.20173223539709Q40.60784738781704 -80.0102102753089 40.60784738781704 -70.0Q40.60784738781704 -60.11729334596727 43.90535723760307 -51.88938473924131Q47.202867087389095 -43.66147613251535 53.13965162303554 -37.62759477555748Q59.076436158681986 -31.593713418599613 67.06936917407327 -28.348948623455456Q75.06230218946456 -25.104183828311296 84.43795794493822 -25.104183828311296ZM251.5620420550618 2.3552352048558425Q221.77565575547368 2.3552352048558425 204.98246260567961 -14.200000000000001Q188.18926945588555 -30.755235204855843 188.18926945588555 -61.67251246477347V-140.0H220.6662258833731V-62.71047040971169Q220.6662258833731 -42.84868848905268 228.87983958378499 -33.976436158681985Q237.09345328419687 -25.104183828311296 251.84136137004123 -25.104183828311296Q266.668588770865 -25.104183828311296 274.84254281378713 -33.976436158681985Q283.0164968567093 -42.84868848905268 283.0164968567093 -62.71047040971169V-140.0H314.93481465423804V-61.67251246477347Q314.93481465423804 -30.755235204855843 298.14162150444395 -14.200000000000001Q281.3484283546499 2.3552352048558425 251.5620420550618 2.3552352048558425ZM350.98926945588556 0.0V-140.0H383.4662258833731V0.0ZM420.5892694558856 0.0V-140.0H453.06622588337314V-26.46282245827011H523.1450249295469V0.0ZM526.9308909603295 0.0 589.3376978105355 -140.0H621.3766962930848L683.9041838283114 0.0H650.0685887708651L598.7138738348148 -123.5133535660091H611.5625623238674L560.2078473878171 0.0ZM558.2623021894647 -29.951311510947324 566.7625623238674 -54.53821807934099H638.8861261651855L647.5070669846089 -29.951311510947324ZM731.5411012356385 0.0V-113.5371775417299H686.8000000000001V-140.0H808.7591588987646V-113.5371775417299H764.0180576631261V0.0ZM830.1892694558857 0.0V-140.0H935.903663559506V-113.93377411662694H862.3489486234556V-26.06622588337308H938.6243442445265V0.0ZM859.9937134185998 -58.465185345761974V-83.65549533925862H927.4623021894647V-58.465185345761974Z"/></symbol>
 </svg>
 
 <div class="app">
@@ -384,6 +386,7 @@ pre.copy{white-space:pre-wrap;font:14px/1.5 inherit;font-family:inherit;backgrou
 <header class="hero">
 <div class="hero-top">
 <a class="avatar" href="#perfil" aria-label="Perfil y ajustes"><span id="avIni">LC</span></a>
+<span class="hbrand" role="img" aria-label="Quilate"><svg viewBox="40 20 336 402" width="22" height="26" aria-hidden="true"><use href="#marca-b"/></svg><svg viewBox="0 0 948 172" width="83" height="15" aria-hidden="true"><use href="#palabra"/></svg></span>
 <div><button class="ib" id="eye" type="button" aria-pressed="false" aria-label="Ocultar montos"><svg class="i"><use id="eyeUse" href="#i-eye"/></svg></button><a class="ib" href="#mary" aria-label="Ayuda: habla con Mary"><svg class="i"><use href="#i-help"/></svg></a></div>
 </div>
 <p class="hola" id="hola">Hola, Luis</p>
@@ -404,8 +407,8 @@ pre.copy{white-space:pre-wrap;font:14px/1.5 inherit;font-family:inherit;backgrou
 <div class="promo">
 <div class="promo-t" id="promoT">
 <a href="#vender"><span>Simula cuánto te llega por tu oro, ya repartido</span><svg viewBox="0 0 54 54" aria-hidden="true"><path d="M8 44l5-13h28l5 13z" fill="#D9A520"/><path d="M13 31l1.6-4h24.8l1.6 4z" fill="#F2CD5C"/><path d="M17 27l4-10h12l4 10z" fill="#E2AD1F"/></svg></a>
-<a href="#credito"><span>Así se arma tu expediente para pedir crédito</span><svg viewBox="0 0 54 54" aria-hidden="true"><rect x="12" y="8" width="30" height="38" rx="4" fill="#fff"/><rect x="18" y="30" width="4" height="9" rx="1" fill="#0D5C3A"/><rect x="25" y="24" width="4" height="15" rx="1" fill="#0D5C3A"/><rect x="32" y="19" width="4" height="20" rx="1" fill="#D9A520"/><rect x="18" y="14" width="12" height="3" rx="1.5" fill="#B9CFC1"/></svg></a>
-<a href="#buscamos"><span>¿Eres minero o aliado? Súmate al piloto en Tolima</span><svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="19" fill="#fff"/><path d="M27 15c-5 0-8.5 3.8-8.5 8.6C18.5 30 27 39 27 39s8.5-9 8.5-15.4C35.5 18.8 32 15 27 15z" fill="#0D5C3A"/><circle cx="27" cy="23.5" r="3.2" fill="#fff"/></svg></a>
+<a href="#credito"><span>Así se arma tu expediente para pedir crédito</span><svg viewBox="0 0 54 54" aria-hidden="true"><rect x="12" y="8" width="30" height="38" rx="4" fill="#fff"/><rect x="18" y="30" width="4" height="9" rx="1" fill="#1A5E52"/><rect x="25" y="24" width="4" height="15" rx="1" fill="#1A5E52"/><rect x="32" y="19" width="4" height="20" rx="1" fill="#D9A520"/><rect x="18" y="14" width="12" height="3" rx="1.5" fill="#B9CFC1"/></svg></a>
+<a href="#buscamos"><span>¿Eres minero o aliado? Súmate al piloto en Tolima</span><svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="19" fill="#fff"/><path d="M27 15c-5 0-8.5 3.8-8.5 8.6C18.5 30 27 39 27 39s8.5-9 8.5-15.4C35.5 18.8 32 15 27 15z" fill="#1A5E52"/><circle cx="27" cy="23.5" r="3.2" fill="#fff"/></svg></a>
 </div>
 <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
 </div>
@@ -434,13 +437,13 @@ pre.copy{white-space:pre-wrap;font:14px/1.5 inherit;font-family:inherit;backgrou
 <div class="blk">
 <h2 class="t2">Descubre más</h2>
 <div class="cards">
-<article class="card"><div class="vis"><img src="portada.jpg" alt="" loading="lazy"><span class="play"><svg class="i"><use href="#i-play"/></svg></span></div><div class="cb"><h3>El proyecto en un minuto</h3><p>Qué hacemos y por qué el minero legal no consigue banco.</p><a class="pill pri" href="#nosotros">Ver el video</a></div></article>
+<article class="card"><div class="vis"><img src="portada.jpg" alt="" loading="lazy"><span class="play"><svg class="i"><use href="#i-play"/></svg></span></div><div class="cb"><h3>Quilate en un minuto</h3><p>Qué hacemos y por qué el minero legal no consigue banco.</p><a class="pill pri" href="#nosotros">Ver el video</a></div></article>
 <article class="card"><div class="vis"><div class="vc" aria-hidden="true"><span class="bu me">¿Cómo funciona el crédito?</span><span class="bu">La cuota sale de cada venta, como una libranza.</span></div></div><div class="cb"><h3>Pregúntale a Mary</h3><p>Crédito, lavado de activos, fondo de cierre y costos, en palabras sencillas.</p><a class="pill pri" href="#mary">Escribirle</a></div></article>
 <article class="card"><div class="vis"><div class="vb" aria-hidden="true"><i style="height:52%"></i><i style="height:68%"></i><i style="height:44%"></i><i style="height:80%"></i><i style="height:72%"></i><i class="au" style="height:36%"></i></div></div><div class="cb"><h3>Vistas de aliados</h3><p>Lo que ven el comprador, la entidad financiera y el fondo de cierre.</p><a class="pill pri" href="#aliados">Ver vistas</a></div></article>
 </div>
 </div>
 
-<footer class="foot"><p>Simulación con casos de ejemplo: las personas, los compradores, los títulos y los montos no son reales, y las validaciones y los pagos están simulados. Las cifras del sector tienen su fuente en Nosotros.</p><p><a href="privacidad.html">Política de datos</a><a href="https://github.com/Jdpachon9/fintech-minera" target="_blank" rel="noopener">Código del proyecto</a></p></footer>
+<footer class="foot"><p>Simulación con casos de ejemplo: las personas, los compradores, los títulos y los montos no son reales, y las validaciones y los pagos están simulados. Las cifras del sector tienen su fuente en Nosotros.</p><p><a href="privacidad.html">Política de datos</a><a href="https://github.com/Jdpachon9/quilate" target="_blank" rel="noopener">Código del proyecto</a></p></footer>
 </section>
 
 <!-- ============================== Vender ============================== -->
@@ -508,7 +511,7 @@ pre.copy{white-space:pre-wrap;font:14px/1.5 inherit;font-family:inherit;backgrou
 <!-- ============================== Mary ============================== -->
 <section id="s-mary" hidden>
 <header class="chathd">
-<span class="mav"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#logo"/></svg></span>
+<span class="mav"><svg viewBox="40 20 336 402" aria-hidden="true"><use href="#marca-b"/></svg></span>
 <div><b>Mary</b><span id="aiSt">Conectando…</span></div>
 <button class="ib" id="reset" type="button" aria-label="Empezar de nuevo"><svg class="i"><use href="#i-refresh"/></svg></button>
 </header>
@@ -519,10 +522,11 @@ pre.copy{white-space:pre-wrap;font:14px/1.5 inherit;font-family:inherit;backgrou
 <!-- ============================== Nosotros ============================== -->
 <section id="s-nosotros" hidden>
 <div class="ttl"><h1 class="t1">Nosotros</h1>
-<div class="brand"><span class="appic"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#logo"/></svg></span><div><b>Fintech para mineros</b><span>Bancarizamos a los mineros para regenerar sus territorios</span></div></div>
+<div class="lockup"><svg viewBox="40 20 336 402" width="84" height="100" role="img" aria-label="Logo de Quilate"><use href="#marca"/></svg><svg viewBox="0 0 948 172" width="143" height="26" aria-hidden="true"><use href="#palabra"/></svg><p>Soluciones financieras para mineros</p></div>
 </div>
-<figure class="vid" id="video"><video src="video-1min.mp4" poster="portada.jpg" controls playsinline preload="none"></video><figcaption>El proyecto en un minuto</figcaption></figure>
-<div class="intro"><p>Somos un proyecto fintech para la pequeña minería de oro, nacido en el Congreso Nacional de Minería Regenerativa de Ibagué, en diciembre de 2026. Conectamos a compradores de oro verificados con mineros legales o en formalización: cada venta se paga al instante, ya repartida, y deja el historial que una entidad aliada necesita para prestarle al minero.</p>
+<figure class="vid" id="video"><video src="video-1min.mp4" poster="portada.jpg" controls playsinline preload="none"></video><figcaption>Quilate en un minuto</figcaption></figure>
+<div class="intro"><p>Quilate es un proyecto fintech para la pequeña minería de oro, nacido en el Congreso Nacional de Minería Regenerativa de Ibagué, en diciembre de 2026. Conectamos a compradores de oro verificados con mineros legales o en formalización: cada venta se paga al instante, ya repartida, y deja el historial que una entidad aliada necesita para prestarle al minero. La meta: bancarizar a los mineros para regenerar sus territorios.</p>
+<p class="note">El logo es una Q con tres barras que crecen, de cobre, plata y oro: los tres metales preciosos más comunes y el crecimiento financiero.</p>
 <div class="pills"><a class="pill pri" data-wa hidden target="_blank" rel="noopener">Escríbele a Mary por WhatsApp</a><a class="pill" href="#mary">Pregúntale a Mary aquí</a></div></div>
 <ul class="menu">
 <li><a href="#problema"><svg class="i"><use href="#i-warn"/></svg><span class="tx"><b>El problema</b><small>Oro que se escapa y mineros sin banco</small></span><svg class="i c"><use href="#i-chev"/></svg></a></li>
@@ -540,7 +544,7 @@ pre.copy{white-space:pre-wrap;font:14px/1.5 inherit;font-family:inherit;backgrou
 <p>Cofundó Tecompro.co (2019–2024), una plataforma de pagos digitales para micronegocios, y antes PriceX, un comparador de precios. Fue ingeniero de la Red Nacional de Protección al Consumidor de la Superintendencia de Industria y Comercio, verificando el cumplimiento en campo.</p>
 <div class="pills"><a class="pill" href="https://www.linkedin.com/in/juan-david-pachon-moya-00554417b/" target="_blank" rel="noopener">LinkedIn</a><a class="pill" href="https://github.com/Jdpachon9" target="_blank" rel="noopener">GitHub</a></div>
 </div>
-<footer class="foot"><p>La app de esta página es una simulación con casos de ejemplo: personas, asociaciones, compradores y títulos no son reales, y las validaciones y el pago por Bre‑B están simulados. Las cifras del sector vienen de las fuentes enlazadas.</p><p><a href="privacidad.html">Política de datos</a><a href="https://github.com/Jdpachon9/fintech-minera" target="_blank" rel="noopener">Código del proyecto</a></p></footer>
+<footer class="foot"><p>La app de esta página es una simulación con casos de ejemplo: personas, asociaciones, compradores y títulos no son reales, y las validaciones y el pago por Bre‑B están simulados. Las cifras del sector vienen de las fuentes enlazadas.</p><p><a href="privacidad.html">Política de datos</a><a href="https://github.com/Jdpachon9/quilate" target="_blank" rel="noopener">Código del proyecto</a></p></footer>
 </section>
 
 <section id="s-problema" hidden>
@@ -700,7 +704,7 @@ pre.copy{white-space:pre-wrap;font:14px/1.5 inherit;font-family:inherit;backgrou
 <li><button type="button" data-sheet="controles"><svg class="i"><use href="#i-shield"/></svg><span class="tx"><b>Controles contra el lavado</b><small>RUCOM, origen del oro y topes</small></span><svg class="i c"><use href="#i-chev"/></svg></button></li>
 <li><a href="privacidad.html"><svg class="i"><use href="#i-lock"/></svg><span class="tx"><b>Datos y privacidad</b><small>Política de datos, Ley 1581 de 2012</small></span><svg class="i c"><use href="#i-chev"/></svg></a></li>
 <li><a href="#nosotros"><svg class="i"><use href="#i-team"/></svg><span class="tx"><b>Sobre el proyecto</b><small>Quiénes somos y el video de un minuto</small></span><svg class="i c"><use href="#i-chev"/></svg></a></li>
-<li><a href="https://github.com/Jdpachon9/fintech-minera" target="_blank" rel="noopener"><svg class="i"><use href="#i-code"/></svg><span class="tx"><b>Código del proyecto</b><small>En GitHub</small></span><svg class="i c"><use href="#i-chev"/></svg></a></li>
+<li><a href="https://github.com/Jdpachon9/quilate" target="_blank" rel="noopener"><svg class="i"><use href="#i-code"/></svg><span class="tx"><b>Código del proyecto</b><small>En GitHub</small></span><svg class="i c"><use href="#i-chev"/></svg></a></li>
 </ul>
 </section>
 
@@ -1041,7 +1045,7 @@ const FAQ = {
   banco: 'No. No recibimos depósitos ni prestamos plata propia. La cuenta y el crédito los pone una entidad vigilada por la Superfinanciera, como un banco o una cooperativa. Nosotros verificamos al minero, registramos cada venta y armamos el expediente.',
   costo: 'Para el minero, registrarse no cuesta. Pagan el comprador, por cada lote que recibe con el origen probado, y la entidad financiera, por cada cliente que le llega verificado.',
   datos: 'Se piden los datos mínimos, se guardan cifrados y nunca se publican ni se listan por zona. Solo se reporta lo que exige la ley, a través de la entidad aliada, y siempre con tu autorización, como manda la Ley 1581 de 2012.',
-  quien: 'El proyecto lo lidera Juan David Pachón Moya, ingeniero industrial. Cofundó Tecompro.co, una plataforma de pagos digitales para micronegocios, y PriceX, un comparador de precios. Su LinkedIn y su GitHub están en la pestaña Nosotros.',
+  quien: 'Quilate lo lidera Juan David Pachón Moya, ingeniero industrial. Cofundó Tecompro.co, una plataforma de pagos digitales para micronegocios, y PriceX, un comparador de precios. Su LinkedIn y su GitHub están en la pestaña Nosotros.',
   invertir: 'Porque el problema es grande y medible: el 75 % de la minería de oro de aluvión no tiene autorización y solo una cuarta parte de las regalías del oro tiene un origen rastreable. Las piezas ya existen, como Bre‑B y la trazabilidad de la ANM, y el gremio pidió esta solución en Ibagué. Si pasan 5 toneladas al año por la plataforma, una comisión de 0,5 % deja unos 10.000 millones de pesos, antes del crédito. Los detalles están en la pestaña Nosotros.'
 };
 const KEYS = [
@@ -1056,7 +1060,7 @@ const KEYS = [
 ];
 const SOBRE = /quienes son|nosotros|video|pitch|de que se trata|conocer el proyecto|que es esto/;
 const asked = new Set();
-const SYS = `Eres Mary, la asistente virtual de la página del proyecto Fintech para mineros, un proyecto fintech colombiano para la industria minera, en etapa de piloto y enfocado en la pequeña minería de oro. El proyecto todavía no tiene nombre comercial. Lo lidera Juan David Pachón Moya, ingeniero industrial, cofundador de Tecompro.co (pagos digitales para micronegocios) y de PriceX. Hablas en primera persona y en femenino. Si te preguntan si eres una persona, dices con claridad que eres una asistente virtual. Eslogan: «Bancarizamos a los mineros para regenerar sus territorios».
+const SYS = `Eres Mary, la asistente virtual de la página de Quilate, soluciones financieras para mineros: un proyecto fintech colombiano para la industria minera, en etapa de piloto y enfocado en la pequeña minería de oro. Su logo es una Q con tres barras que crecen, de cobre, plata y oro: los tres metales preciosos más comunes y el crecimiento financiero. Lo lidera Juan David Pachón Moya, ingeniero industrial, cofundador de Tecompro.co (pagos digitales para micronegocios) y de PriceX. Hablas en primera persona y en femenino. Si te preguntan si eres una persona, dices con claridad que eres una asistente virtual. Eslogan: «Bancarizamos a los mineros para regenerar sus territorios».
 
 Cómo respondes:
 - En español de Colombia, cercano y claro, como si le hablaras a un minero o a un posible aliado. Palabras sencillas; si usas un término técnico, lo explicas en la misma frase.
@@ -1144,14 +1148,14 @@ const parseG = t => {
 };
 
 function welcome() {
-  bot('Hola, soy Mary, asistente virtual del proyecto Fintech para mineros. ¿En qué te puedo ayudar?', [NOS, 'Simular una venta', 'Ver el registro', FAQL.credito, FAQL.lavado]);
+  bot('Hola, soy Mary, asistente virtual de Quilate, soluciones financieras para mineros. ¿En qué te puedo ayudar?', [NOS, 'Simular una venta', 'Ver el registro', FAQL.credito, FAQL.lavado]);
 }
 function aboutUs() {
-  bot('Somos un proyecto fintech para la pequeña minería de oro. Nació en el Congreso Nacional de Minería Regenerativa, en Ibagué, en diciembre de 2026. Queremos que cada minero legal cobre su oro al instante y con soporte, ahorre para el cierre de su mina y arme el historial que le abre el crédito. Mira el proyecto en un minuto:');
+  bot('Quilate es un proyecto de soluciones financieras para la pequeña minería de oro. Nació en el Congreso Nacional de Minería Regenerativa, en Ibagué, en diciembre de 2026. Queremos que cada minero legal cobre su oro al instante y con soporte, ahorre para el cierre de su mina y arme el historial que le abre el crédito. Mira Quilate en un minuto:');
   const v = mk('figure', 'vcard');
   v.innerHTML = '<video src="video-1min.mp4" poster="portada.jpg" controls playsinline preload="none"></video>';
   log.appendChild(v);
-  C.hist.push({role: 'assistant', content: '[Video de un minuto del proyecto]'});
+  C.hist.push({role: 'assistant', content: '[Video de un minuto de Quilate]'});
   bot('Lo lidera Juan David Pachón Moya, ingeniero industrial, cofundador de Tecompro.co y PriceX. Su LinkedIn y su GitHub están en la pestaña Nosotros.', ['Ver el registro', 'Simular una venta', FAQL.invertir]);
 }
 function startReg() { C.flow = 'reg'; C.step = 'name'; C.d = {}; bot('Te muestro cómo es el registro de un minero, como simulación. ¿Cómo te llamas?'); focusIn(); }

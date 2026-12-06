@@ -1,10 +1,14 @@
-# Fintech para mineros
+<p align="center"><img src="docs/marca/quilate-logo.svg" alt="Quilate" width="220"></p>
 
-**Bancarizamos a los mineros para regenerar sus territorios.**
+# Quilate
+
+**Soluciones financieras para mineros.** Bancarizamos a los mineros para regenerar sus territorios.
 
 Proyecto fintech colombiano en etapa de piloto, enfocado en la pequeña minería de oro. Conecta a compradores de oro verificados con mineros legales o en formalización: cada venta se paga al instante por Bre‑B, se reparte sola en regalías, ahorro para el cierre de la mina y cuota del crédito, y deja el historial que una entidad financiera aliada necesita para prestarle al minero.
 
-[La app del proyecto](https://jdpachon9.github.io/fintech-minera/) · [Video de un minuto](https://jdpachon9.github.io/fintech-minera/video/) · [Política de datos](https://jdpachon9.github.io/fintech-minera/privacidad.html)
+[La app](https://jdpachon9.github.io/quilate/) · [Quilate en un minuto](https://jdpachon9.github.io/quilate/video/) · [Política de datos](https://jdpachon9.github.io/quilate/privacidad.html)
+
+El logo es una Q con tres barras que crecen, de cobre, plata y oro: los tres metales preciosos más comunes y el crecimiento financiero. Sus versiones están en [`docs/marca/`](docs/marca).
 
 ## El problema, en cifras
 
@@ -37,7 +41,7 @@ El proyecto no recibe depósitos ni presta plata propia: la cuenta y el crédito
 |---|---|---|
 | Mary, la asistente de WhatsApp | Saluda, cuenta quiénes somos con el enlace al video de un minuto, inscribe al piloto con autorización de datos (Ley 1581 de 2012), hace preguntas de validación según el perfil, simula ventas, responde dudas con IA acotada al proyecto y guarda todo en una hoja de Google | [`bot/`](bot) |
 | Tablero de tracción | La hoja de inscritos y el comando «resumen» por WhatsApp para el fundador: inscritos por perfil, cuántos cobran en efectivo y a cuántos les negaron crédito | [`bot/hoja.py`](bot/hoja.py) |
-| La app del proyecto | Arquitectura de app bancaria con un minero de ejemplo: inicio con cuenta, crédito y fondo de cierre; vender oro con sus controles; expediente de crédito; Mary; vistas del comprador, la entidad y el fondo; y Nosotros, con las cifras con fuente, el modelo de negocio y el fundador | [`docs/index.html`](docs/index.html) |
+| La app | Arquitectura de app bancaria con un minero de ejemplo: inicio con cuenta, crédito y fondo de cierre; vender oro con sus controles; expediente de crédito; Mary; vistas del comprador, la entidad y el fondo; y Nosotros, con las cifras con fuente, el modelo de negocio y el fundador | [`docs/index.html`](docs/index.html) |
 | Video de un minuto | Vertical, para WhatsApp y LinkedIn, con su página para compartir | [`docs/video/`](docs/video/index.html), código en [`video/`](video) |
 
 Lo que cuida Mary:
@@ -102,7 +106,8 @@ bot/            Mary, la asistente de WhatsApp (Python, sin frameworks)
   hoja.py       hoja de Google: inscritos, mensajes, solicitudes y resumen
   whatsapp.py   servidor para Cloud Run: webhook de Meta y política de datos
 pruebas/        pruebas automáticas, sin internet
-docs/           la app del proyecto, la página del video, la política de datos y el video (GitHub Pages)
+docs/           la app, la página del video, la política de datos y el video (GitHub Pages)
+  marca/        el logo en SVG y PNG: a color, en blanco, ícono y foto de perfil para WhatsApp
 video/          código del video (HTML, Playwright y ffmpeg) y su música
 ```
 

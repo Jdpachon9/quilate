@@ -1,1 +1,1 @@
-"""Asistente de WhatsApp de un proyecto fintech para la industria minera (pequeña minería de oro)."""
+"""Mary, la asistente de WhatsApp de Quilate: soluciones financieras para la pequeña minería de oro."""

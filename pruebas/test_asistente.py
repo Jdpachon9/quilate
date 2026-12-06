@@ -159,7 +159,7 @@ class Inscripcion(unittest.TestCase):
         s = txt(a, "Hola, quiero conocer el proyecto")
         self.assertEqual([x["tipo"] for x in s], ["lista"])
         self.assertEqual(s[0]["texto"],
-                         "Hola, soy Mary, asistente virtual del proyecto Fintech para mineros. ¿En qué te puedo ayudar?")
+                         "Hola, soy Mary, asistente virtual de Quilate, soluciones financieras para mineros. ¿En qué te puedo ayudar?")
         self.assertEqual(s[0]["filas"][0][:2], ("nosotros", "Saber más de nosotros"))
         otra = txt(a, "hola")
         self.assertEqual([x["tipo"] for x in otra], ["lista"])
@@ -182,7 +182,7 @@ class Inscripcion(unittest.TestCase):
     def test_el_enlace_del_video_por_defecto_es_github_pages(self):
         a = Asistente(registro=RegistroEnMemoria(), reloj=Reloj(), sal="s")
         a.atender(TEL, {"tipo": "text", "texto": "hola"})
-        self.assertIn("https://jdpachon9.github.io/fintech-minera/video/",
+        self.assertIn("https://jdpachon9.github.io/quilate/video/",
                       a.atender(TEL, {"tipo": "interactive", "id_respuesta": "nosotros"})[0]["texto"])
 
     def test_minero_con_titulo_completo_con_botones(self):

@@ -1,4 +1,4 @@
-"""Mary, la asistente en WhatsApp: el servidor que recibe los mensajes de Meta y contesta. Listo para Cloud Run.
+"""Mary, la asistente de Quilate en WhatsApp: el servidor que recibe los mensajes de Meta y contesta. Listo para Cloud Run.
 
 Cómo funciona
 1. Meta llama a este servidor (webhook) cada vez que alguien le escribe al número del proyecto.
@@ -24,7 +24,7 @@ Variables de entorno (en Cloud Run)
 - MAX_MENSAJES_DIA (opcional): respuestas con IA al día entre todas las personas (300 por defecto).
 - SAL_TELEFONOS (opcional): una frase al azar para disfrazar los teléfonos en la memoria del servidor.
 - VIDEO_PITCH (opcional): el enlace del video de un minuto que manda «Saber más de nosotros». Por defecto, la
-  página del video en GitHub Pages (https://jdpachon9.github.io/fintech-minera/video/).
+  página del video en GitHub Pages (https://jdpachon9.github.io/quilate/video/).
 - URL_PUBLICA y POLITICA_URL (opcionales): el servidor las deduce de su propia dirección.
 
 Uso local: python3 -m bot.whatsapp

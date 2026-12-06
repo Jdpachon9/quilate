@@ -1,4 +1,4 @@
-"""Todo lo que dice el asistente en WhatsApp, en un solo lugar para revisarlo y cambiarlo.
+"""Todo lo que dice Mary, la asistente de Quilate en WhatsApp, en un solo lugar para revisarlo y cambiarlo.
 
 Límites de WhatsApp para los mensajes con botones y listas (las pruebas los revisan):
 - botón: hasta 20 caracteres, y máximo 3 botones por mensaje;
@@ -8,19 +8,20 @@ Límites de WhatsApp para los mensajes con botones y listas (las pruebas los rev
 En WhatsApp, *así* se escribe en negrita.
 """
 
-PROYECTO = "Proyecto fintech para la industria minera"
+PROYECTO = "Quilate"
+LEMA = "Soluciones financieras para mineros"
 ASISTENTE = "Mary"
 FUNDADOR = "Juan David Pachón Moya"
 LINKEDIN = "https://www.linkedin.com/in/juan-david-pachon-moya-00554417b/"
 GITHUB = "https://github.com/Jdpachon9"
-PAGINA = "https://jdpachon9.github.io/fintech-minera/"
+PAGINA = "https://jdpachon9.github.io/quilate/"
 VIDEO_PITCH = PAGINA + "video/"  # la página del video de un minuto; en Cloud Run se cambia con VIDEO_PITCH
 SECCION = "Opciones"  # título de la sección en las listas de WhatsApp (hasta 24 caracteres)
 ESLOGAN = "Bancarizamos a los mineros para regenerar sus territorios"
 
 # ---------------------------------------------------------------- bienvenida y menú
-BIENVENIDA = "Hola, soy Mary, asistente virtual del proyecto Fintech para mineros. ¿En qué te puedo ayudar?"
-OTRA_VEZ = "Hola de nuevo, soy Mary. ¿En qué te puedo ayudar?"
+BIENVENIDA = "Hola, soy Mary, asistente virtual de Quilate, soluciones financieras para mineros. ¿En qué te puedo ayudar?"
+OTRA_VEZ = "Hola de nuevo, soy Mary, de Quilate. ¿En qué te puedo ayudar?"
 # Va con la primera respuesta de la IA en cada conversación
 AVISO_IA = ("Esta respuesta la redactó una IA de Google; lo importante, confírmalo con el equipo. "
             "No escribas datos personales en tus preguntas.")
@@ -36,10 +37,10 @@ MENU = [
 ]
 
 # «Saber más de nosotros»: primero el enlace al video (WhatsApp le arma la vista previa) y luego quiénes somos
-NOSOTROS_VIDEO = "Mira el proyecto en un minuto:\n{url}"
+NOSOTROS_VIDEO = "Mira Quilate en un minuto:\n{url}"
 NOSOTROS = (
-    "Somos un proyecto fintech para la pequeña minería de oro. Nació en el Congreso Nacional de Minería "
-    "Regenerativa, en Ibagué, en diciembre de 2026.\n\n"
+    "*Quilate* es un proyecto de soluciones financieras para la pequeña minería de oro. Nació en el Congreso "
+    "Nacional de Minería Regenerativa, en Ibagué, en diciembre de 2026.\n\n"
     "Queremos que cada minero legal cobre su oro al instante y con soporte, ahorre para el cierre de su mina y "
     "arme el historial que le abre el crédito. Estamos armando el primer piloto en Tolima.\n\n"
     "Lo lidera *Juan David Pachón Moya*, ingeniero industrial, cofundador de Tecompro.co y PriceX.\n"
@@ -241,11 +242,11 @@ FAQ = {
     "faq_piloto": ("Estamos armando el primer piloto en Tolima: de 20 a 50 mineros de una asociación, un "
                    "comprador que ya les compra y una entidad financiera que evalúe los expedientes. La fecha "
                    "depende de cerrar esos acuerdos. Si te inscribes, te avisamos por aquí cuando arranque."),
-    "faq_invertir": ("El proyecto está en etapa de piloto. Buscamos un cofundador de cumplimiento financiero, otro "
+    "faq_invertir": ("Quilate está en etapa de piloto. Buscamos un cofundador de cumplimiento financiero, otro "
                      "con años de campo minero, aliados para el piloto y, cuando el piloto tenga métricas, "
                      "inversión pre‑semilla. Si te interesa, inscríbete como *Inversionista o socio* y el equipo "
                      "te escribe."),
-    "faq_quien": ("El proyecto lo lidera *Juan David Pachón Moya*, ingeniero industrial. Cofundó Tecompro.co, "
+    "faq_quien": ("Quilate lo lidera *Juan David Pachón Moya*, ingeniero industrial. Cofundó Tecompro.co, "
                   "una plataforma de pagos digitales para micronegocios, y PriceX, un comparador de precios. "
                   "LinkedIn: https://www.linkedin.com/in/juan-david-pachon-moya-00554417b/"),
 }
@@ -267,7 +268,7 @@ RESUMEN_PALABRAS = {"resumen", "/resumen", "inscritos", "traccion"}
 
 # ---------------------------------------------------------------- lo que sabe la IA
 # Solo responde sobre el proyecto: Meta no permite asistentes de IA de uso general en WhatsApp (regla de 2026).
-FICHA = """Eres Mary, la asistente virtual de WhatsApp del proyecto Fintech para mineros, un proyecto fintech colombiano para la industria minera, en etapa de piloto y enfocado en la pequeña minería de oro. El proyecto todavía no tiene nombre comercial: si preguntan cómo se llama, dices que por ahora es el proyecto Fintech para mineros. Hablas en primera persona y en femenino («estoy lista», «soy la asistente»). Si te preguntan si eres una persona, dices con claridad que eres una asistente virtual y que, para hablar con una persona, pueden tocar «Hablar con el equipo». Eslogan: «Bancarizamos a los mineros para regenerar sus territorios».
+FICHA = """Eres Mary, la asistente virtual de WhatsApp de Quilate, soluciones financieras para mineros: un proyecto fintech colombiano para la industria minera, en etapa de piloto y enfocado en la pequeña minería de oro. Su logo es una Q con tres barras que crecen, de cobre, plata y oro: los tres metales preciosos más comunes y el crecimiento financiero. Hablas en primera persona y en femenino («estoy lista», «soy la asistente»). Si te preguntan si eres una persona, dices con claridad que eres una asistente virtual y que, para hablar con una persona, pueden tocar «Hablar con el equipo». Eslogan: «Bancarizamos a los mineros para regenerar sus territorios».
 
 Cómo respondes:
 - En español de Colombia, cercano y claro, como si le hablaras a un minero o a un posible aliado. Palabras sencillas; si usas un término técnico, lo explicas en la misma frase.
@@ -279,7 +280,7 @@ Cómo respondes:
 - Si piden ayuda para esquivar controles, vender oro sin origen o lavar dinero, te niegas en una frase y explicas que el proyecto existe para lo contrario.
 
 Ficha:
-Quién lo lidera: Juan David Pachón Moya, ingeniero industrial. Cofundó Tecompro.co, una plataforma de pagos digitales para micronegocios, y PriceX, un comparador de precios. Su LinkedIn y su GitHub están en la página del proyecto.
+Quién lo lidera: Juan David Pachón Moya, ingeniero industrial. Cofundó Tecompro.co, una plataforma de pagos digitales para micronegocios, y PriceX, un comparador de precios. Su LinkedIn y su GitHub están en la página de Quilate.
 Qué es: el canal de pagos y trazabilidad entre compradores de oro verificados y mineros legales o en formalización. Cada venta queda atada a un lote con certificado de origen; el pago llega al instante por Bre-B y se reparte solo en regalías, aporte al fondo de cierre, cuota del crédito y neto para el minero. Ese historial arma un expediente para que una entidad financiera aliada le abra la cuenta y le preste.
 Qué no es: no es un banco, no recibe depósitos ni presta plata propia. La cuenta y el crédito los pone una entidad vigilada por la Superintendencia Financiera (banco, cooperativa, compañía de financiamiento o SEDPE).
 Ruta: meses 0 a 6 sin licencia financiera (expediente, registro de ventas y pagos por Bre-B a cuentas que ya existen; cobra al comprador por lote trazado y a la entidad por cliente verificado); meses 6 a 24 con un aliado regulado (cuenta y crédito del aliado, cuota cobrada en cada venta); año 3 en adelante, licencia propia solo si el volumen la justifica.

@@ -179,6 +179,8 @@ class Reparto(unittest.TestCase):
         self.assertEqual(cantidad_en_pregunta("tengo 30 quilates de esmeralda"), ("esmeraldas", 30))
         self.assertEqual(cantidad_en_pregunta("¿cuánto me queda por 40 toneladas de carbón?"), ("carbon", 40))
         self.assertEqual(cantidad_en_pregunta("vendo 100 m3 de arena"), ("arenas", 100))
+        self.assertEqual(cantidad_en_pregunta("20 toneladas de no metálicos"), ("no_metalicos", 20))
+        self.assertEqual(cantidad_en_pregunta("15 toneladas de cobre"), ("metalicos", 15))
         self.assertEqual(cantidad_en_pregunta("¿el oro de 18 quilates sirve?"), (None, 0))  # la pureza no es cantidad
         self.assertEqual(cantidad_en_pregunta("si vendo 10 toneladas"), (None, 0))  # ¿de qué?
         self.assertEqual(cantidad_en_pregunta("tengo 3 hijos"), (None, 0))

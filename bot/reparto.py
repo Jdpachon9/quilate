@@ -74,8 +74,8 @@ def gramos_en_pregunta(texto):
 
 # Para reconocer el mineral cuando la cantidad viene en toneladas
 _EN_TONELADAS = [("carbon", r"carbon"), ("arcillas", r"arcilla"), ("niquel", r"niquel"),
-                 ("metalicos", r"cobre|hierro|zinc|coltan|tierras raras|metalic"),
-                 ("no_metalicos", r"fosfat|baritina|talco|no metalic")]
+                 ("no_metalicos", r"fosfat|baritina|talco|no metalic"),  # antes que «metalic»
+                 ("metalicos", r"cobre|hierro|zinc|coltan|tierras raras|metalic")]
 
 
 def cantidad_en_pregunta(texto):

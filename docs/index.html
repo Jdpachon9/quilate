@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Quilate</title>
 <meta name="author" content="Juan David Pachón Moya">
-<meta name="description" content="Cada venta de oro, pagada al instante y con soporte. Ahorro para el cierre de la mina e historial para acceder a crédito. Buscamos aliados para el primer piloto en Tolima.">
+<meta name="description" content="Cada venta de oro, esmeraldas, carbón o cualquier mineral, pagada al instante y con soporte. Ahorro para el cierre de la mina e historial para acceder a crédito. Buscamos aliados para el primer piloto en Tolima.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Quilate: soluciones financieras para mineros">
-<meta property="og:description" content="Cada venta de oro, pagada al instante y con soporte. Ahorro para el cierre de la mina e historial para acceder a crédito. Buscamos aliados para el primer piloto en Tolima.">
+<meta property="og:description" content="Cada venta de oro, esmeraldas, carbón o cualquier mineral, pagada al instante y con soporte. Ahorro para el cierre de la mina e historial para acceder a crédito. Buscamos aliados para el primer piloto en Tolima.">
 <meta property="og:url" content="https://jdpachon9.github.io/quilate/">
 <meta property="og:image" content="https://jdpachon9.github.io/quilate/compartir.jpg">
 <meta property="og:image:width" content="1200">
@@ -290,6 +290,7 @@ pre.copy{white-space:pre-wrap;font:14px/1.5 inherit;font-family:inherit;backgrou
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--fill);border-radius:12px;padding:4px;margin:18px 20px 0}
 .seg button{min-height:42px;border-radius:9px;font-weight:600;font-size:14px;color:var(--mut);text-align:center}
 .seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.seg.in{margin:14px 0 0}
 #panel{padding:8px 20px 28px}
 .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
 .kpi{background:var(--fill);border-radius:14px;padding:14px}
@@ -322,8 +323,8 @@ pre.copy{white-space:pre-wrap;font:14px/1.5 inherit;font-family:inherit;backgrou
 .sheet-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px}
 .sheet-hd .ib{margin-right:-10px;color:var(--ink)}
 .sheet .dl{margin-top:14px}
-.done{width:56px;height:56px;border-radius:50%;background:var(--okt);color:var(--ok);display:grid;place-items:center;margin:4px auto 10px}
-.done .i{width:30px;height:30px;stroke-width:2.4}
+div.done{width:56px;height:56px;border-radius:50%;background:var(--okt);color:var(--ok);display:grid;place-items:center;margin:4px auto 10px}
+div.done .i{width:30px;height:30px;stroke-width:2.4}
 .c{text-align:center}
 .key{display:flex;align-items:center;gap:14px;margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--fill)}
 .key b{display:block}
@@ -348,6 +349,8 @@ pre.copy{white-space:pre-wrap;font:14px/1.5 inherit;font-family:inherit;backgrou
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.2L12 4l8 6.2V20h-5.5v-5.5h-5V20H4z"/></symbol>
 <symbol id="i-gold" viewBox="0 0 24 24"><path d="M2.5 18.5l2.4-7h14.2l2.4 7z"/><path d="M4.9 11.5l2.6-5h9l2.6 5M9 15h6"/></symbol>
+<symbol id="i-gem" viewBox="0 0 24 24"><path d="M6.5 4.5h11l3.5 5-9 10-9-10z"/><path d="M3 9.5h18M9.5 4.5l-1.8 5L12 19.5l4.3-10-1.8-5"/></symbol>
+<symbol id="i-rock" viewBox="0 0 24 24"><path d="M3.5 16l3-7.5 5.5-3.5 6 2.5L21 14l-3.5 5h-11z"/><path d="M12 5l.5 7 8.5 2M12.5 12l-6 7"/></symbol>
 <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3.5h8.5l4 4v13H6z"/><path d="M14.5 3.5v4h4M9.5 17v-3M12.5 17v-5.5M15.5 17v-2"/></symbol>
 <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 17h-8l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 5 5z"/></symbol>
 <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.2 19.5c.6-3.3 2.9-5.2 5.8-5.2s5.2 1.9 5.8 5.2M15.6 5.6a3.2 3.2 0 0 1 0 6M17.6 14.6c1.6.7 2.6 2.4 3 4.9"/></symbol>
@@ -398,7 +401,7 @@ pre.copy{white-space:pre-wrap;font:14px/1.5 inherit;font-family:inherit;backgrou
 <p class="big amt" id="saldo">$ 0</p>
 <p class="sub">Disponible en la cooperativa aliada</p>
 <div class="acts">
-<a class="act" href="#vender"><span class="rb"><svg class="i"><use href="#i-gold"/></svg></span>Vender oro</a>
+<a class="act" href="#vender"><span class="rb"><svg class="i"><use id="hVendI" href="#i-gold"/></svg></span>Vender</a>
 <button class="act" type="button" data-sheet="breb"><span class="rb"><svg class="i"><use href="#i-key"/></svg></span>Llave Bre‑B</button>
 <button class="act" type="button" data-sheet="certificados"><span class="rb"><svg class="i"><use href="#i-doc"/></svg></span>Certificados</button>
 <button class="act" type="button" data-sheet="movimientos"><span class="rb"><svg class="i"><use href="#i-list"/></svg></span>Movimientos</button>
@@ -406,7 +409,7 @@ pre.copy{white-space:pre-wrap;font:14px/1.5 inherit;font-family:inherit;backgrou
 <button class="row" type="button" data-sheet="reparto"><svg class="i"><use href="#i-pie"/></svg><span class="t">Cómo se reparte cada venta</span><svg class="i c"><use href="#i-chev"/></svg></button>
 <div class="promo">
 <div class="promo-t" id="promoT">
-<a href="#vender"><span>Simula cuánto te llega por tu oro, ya repartido</span><svg viewBox="0 0 54 54" aria-hidden="true"><path d="M8 44l5-13h28l5 13z" fill="#D9A520"/><path d="M13 31l1.6-4h24.8l1.6 4z" fill="#F2CD5C"/><path d="M17 27l4-10h12l4 10z" fill="#E2AD1F"/></svg></a>
+<a href="#vender"><span>Simula cuánto te llega por lo que vendes, ya repartido</span><svg viewBox="0 0 54 54" aria-hidden="true"><rect x="11" y="30" width="9" height="14" rx="2" fill="#B97A4E"/><rect x="22.5" y="21" width="9" height="23" rx="2" fill="#A3A6A5"/><rect x="34" y="11" width="9" height="33" rx="2" fill="#CDA235"/></svg></a>
 <a href="#credito"><span>Así se arma tu expediente para pedir crédito</span><svg viewBox="0 0 54 54" aria-hidden="true"><rect x="12" y="8" width="30" height="38" rx="4" fill="#fff"/><rect x="18" y="30" width="4" height="9" rx="1" fill="#1A5E52"/><rect x="25" y="24" width="4" height="15" rx="1" fill="#1A5E52"/><rect x="32" y="19" width="4" height="20" rx="1" fill="#D9A520"/><rect x="18" y="14" width="12" height="3" rx="1.5" fill="#B9CFC1"/></svg></a>
 <a href="#buscamos"><span>¿Eres minero o aliado? Súmate al piloto en Tolima</span><svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="19" fill="#fff"/><path d="M27 15c-5 0-8.5 3.8-8.5 8.6C18.5 30 27 39 27 39s8.5-9 8.5-15.4C35.5 18.8 32 15 27 15z" fill="#1A5E52"/><circle cx="27" cy="23.5" r="3.2" fill="#fff"/></svg></a>
 </div>
@@ -438,7 +441,7 @@ pre.copy{white-space:pre-wrap;font:14px/1.5 inherit;font-family:inherit;backgrou
 <h2 class="t2">Descubre más</h2>
 <div class="cards">
 <article class="card"><div class="vis"><img src="portada.jpg" alt="" loading="lazy"><span class="play"><svg class="i"><use href="#i-play"/></svg></span></div><div class="cb"><h3>Quilate en un minuto</h3><p>Qué hacemos y por qué el minero legal no consigue banco.</p><a class="pill pri" href="#nosotros">Ver el video</a></div></article>
-<article class="card"><div class="vis"><div class="vc" aria-hidden="true"><span class="bu me">¿Cómo funciona el crédito?</span><span class="bu">La cuota sale de cada venta, como una libranza.</span></div></div><div class="cb"><h3>Pregúntale a Mary</h3><p>Crédito, lavado de activos, fondo de cierre y costos, en palabras sencillas.</p><a class="pill pri" href="#mary">Escribirle</a></div></article>
+<article class="card"><div class="vis"><div class="vc" aria-hidden="true"><span class="bu me">¿Cómo funciona el crédito?</span><span class="bu">La cuota sale de cada venta, como una libranza.</span></div></div><div class="cb"><h3>Pregúntale a Mary</h3><p>Minerales, crédito, lavado de activos, fondo de cierre y costos, en palabras sencillas.</p><a class="pill pri" href="#mary">Escribirle</a></div></article>
 <article class="card"><div class="vis"><div class="vb" aria-hidden="true"><i style="height:52%"></i><i style="height:68%"></i><i style="height:44%"></i><i style="height:80%"></i><i style="height:72%"></i><i class="au" style="height:36%"></i></div></div><div class="cb"><h3>Vistas de aliados</h3><p>Lo que ven el comprador, la entidad financiera y el fondo de cierre.</p><a class="pill pri" href="#aliados">Ver vistas</a></div></article>
 </div>
 </div>
@@ -448,17 +451,17 @@ pre.copy{white-space:pre-wrap;font:14px/1.5 inherit;font-family:inherit;backgrou
 
 <!-- ============================== Vender ============================== -->
 <section id="s-vender" hidden>
-<div class="ttl"><h1 class="t1">Vender oro</h1><p class="sub" id="whoV"></p></div>
+<div class="ttl"><h1 class="t1" id="vT">Vender</h1><p class="sub" id="whoV"></p></div>
 <form id="f" novalidate>
 <div class="grp">
 <h2 class="t2">¿A quién le vendes?</h2>
 <div class="opts" id="buyers" role="radiogroup" aria-label="Comprador"></div>
 </div>
 <div class="grp">
-<h2 class="t2">¿Cuánto oro?</h2>
-<label class="qty" for="g"><input id="g" type="number" inputmode="decimal" min="0" step="0.1" value="28" aria-label="Gramos de oro fino"><span>gramos finos</span></label>
-<label class="field" for="p"><span>Precio del gramo</span><input id="p" type="number" inputmode="numeric" min="0" step="1000" value="400000"></label>
-<p class="note">Referencia: unos 115 dólares por gramo a finales de noviembre de 2026.</p>
+<h2 class="t2">¿Cuánto vas a vender?</h2>
+<label class="qty" for="g"><input id="g" type="number" inputmode="decimal" min="0" step="0.1" value="28" aria-label="Cantidad en gramos finos"><span id="gU">gramos finos</span></label>
+<label class="field" for="p"><span id="pL">Precio del gramo</span><input id="p" type="number" inputmode="numeric" min="0" step="1000" value="400000"></label>
+<p class="note" id="pN">Referencia: unos 115 dólares por gramo a finales de noviembre de 2026.</p>
 <label class="sw" for="loan"><span>Descontar la cuota del crédito</span><input type="checkbox" id="loan" role="switch" checked></label>
 </div>
 <div class="grp">
@@ -483,8 +486,8 @@ pre.copy{white-space:pre-wrap;font:14px/1.5 inherit;font-family:inherit;backgrou
 </div>
 <div class="stick"><button class="cta" id="go" type="submit"><span>Registrar venta</span><span class="num" id="goNet"></span></button></div>
 </form>
-<div class="grp"><button class="row" type="button" id="otro"><svg class="i"><use href="#i-swap"/></svg><span class="t" id="otroT">Probar con Rosa, barequera</span><svg class="i c"><use href="#i-chev"/></svg></button>
-<p class="note">Con Rosa se ven los topes del barequeo: si una venta pasa los 35 g del mes queda en revisión, y si pasa 420 g en el año se bloquea.</p></div>
+<div class="grp"><button class="row" type="button" data-sheet="perfiles"><svg class="i"><use href="#i-swap"/></svg><span class="t">Probar con otro minero de ejemplo</span><svg class="i c"><use href="#i-chev"/></svg></button>
+<p class="note">Luis vende oro con título; Rosa, oro como barequera, con los topes de subsistencia; Marta, esmeraldas, y Jorge, carbón. Cada mineral trae sus regalías y sus controles.</p></div>
 <div style="height:28px"></div>
 </section>
 
@@ -504,7 +507,7 @@ pre.copy{white-space:pre-wrap;font:14px/1.5 inherit;font-family:inherit;backgrou
 <div class="pills"><button class="pill pri" type="button" id="copy"><svg class="i"><use href="#i-copy"/></svg>Copiar para la entidad</button></div>
 </div>
 <div class="blk"><h2 class="t2">Cómo se calcula</h2><ul class="bars" id="comp"></ul></div>
-<div class="blk"><h2 class="t2">Gramos vendidos por mes</h2><ul class="bars" id="months"></ul><p class="note" id="capN"></p></div>
+<div class="blk"><h2 class="t2">Lo vendido cada mes</h2><ul class="bars" id="months"></ul><p class="note" id="capN"></p></div>
 <div class="blk"><h2 class="t2" id="subL">Subcuenta para el cierre</h2><p class="big amt" id="sub"></p><p class="sub" id="subN"></p></div>
 </section>
 
@@ -525,15 +528,16 @@ pre.copy{white-space:pre-wrap;font:14px/1.5 inherit;font-family:inherit;backgrou
 <div class="lockup"><svg viewBox="40 20 336 402" width="84" height="100" role="img" aria-label="Logo de Quilate"><use href="#marca"/></svg><svg viewBox="0 0 948 172" width="143" height="26" aria-hidden="true"><use href="#palabra"/></svg><p>Soluciones financieras para mineros</p></div>
 </div>
 <figure class="vid" id="video"><video src="video-1min.mp4" poster="portada.jpg" controls playsinline preload="none"></video><figcaption>Quilate en un minuto</figcaption></figure>
-<div class="intro"><p>Quilate es un proyecto fintech para la pequeña minería de oro, nacido en el Congreso Nacional de Minería Regenerativa de Ibagué, en diciembre de 2026. Conectamos a compradores de oro verificados con mineros legales o en formalización: cada venta se paga al instante, ya repartida, y deja el historial que una entidad aliada necesita para prestarle al minero. La meta: bancarizar a los mineros para regenerar sus territorios.</p>
-<p class="note">El logo es una Q con tres barras que crecen, de cobre, plata y oro: los tres metales preciosos más comunes y el crecimiento financiero.</p>
+<div class="intro"><p>Quilate es un proyecto fintech para la pequeña y mediana minería de cualquier mineral: oro, plata, esmeraldas, carbón, minerales críticos, materiales de construcción y los demás. Nació en el Congreso Nacional de Minería Regenerativa de Ibagué, en diciembre de 2026. Conectamos a compradores de minerales verificados con mineros legales o en formalización: cada venta se paga al instante, ya repartida, y deja el historial que una entidad aliada necesita para prestarle al minero. Empezamos en Colombia y queremos llegar a toda América Latina. La meta: bancarizar a los mineros para regenerar sus territorios.</p>
+<p class="note">El logo es una Q con tres barras que crecen, de cobre, plata y oro: la riqueza mineral y el crecimiento financiero.</p>
 <div class="pills"><a class="pill pri" data-wa hidden target="_blank" rel="noopener">Escríbele a Mary por WhatsApp</a><a class="pill" href="#mary">Pregúntale a Mary aquí</a></div></div>
 <ul class="menu">
-<li><a href="#problema"><svg class="i"><use href="#i-warn"/></svg><span class="tx"><b>El problema</b><small>Oro que se escapa y mineros sin banco</small></span><svg class="i c"><use href="#i-chev"/></svg></a></li>
+<li><a href="#problema"><svg class="i"><use href="#i-warn"/></svg><span class="tx"><b>El problema</b><small>Mineros sin banco y minerales sin rastro</small></span><svg class="i c"><use href="#i-chev"/></svg></a></li>
+<li><a href="#minerales"><svg class="i"><use href="#i-gem"/></svg><span class="tx"><b>Para qué minerales</b><small>Oro, esmeraldas, carbón, críticos y los demás</small></span><svg class="i c"><use href="#i-chev"/></svg></a></li>
 <li><a href="#funciona"><svg class="i"><use href="#i-steps"/></svg><span class="tx"><b>Cómo funciona</b><small>De la venta al crédito, en cinco pasos</small></span><svg class="i c"><use href="#i-chev"/></svg></a></li>
 <li><a href="#negocio"><svg class="i"><use href="#i-chart"/></svg><span class="tx"><b>Modelo de negocio</b><small>Quién paga y cuánto deja el flujo</small></span><svg class="i c"><use href="#i-chev"/></svg></a></li>
 <li><a href="#cierre"><svg class="i"><use href="#i-leaf"/></svg><span class="tx"><b>Fondos de cierre</b><small>La propuesta de la APMC en Ibagué</small></span><svg class="i c"><use href="#i-chev"/></svg></a></li>
-<li><a href="#regenerar"><svg class="i"><use href="#i-pie"/></svg><span class="tx"><b>Lo regenerativo</b><small>Se mide en pesos, hectáreas y gramos</small></span><svg class="i c"><use href="#i-chev"/></svg></a></li>
+<li><a href="#regenerar"><svg class="i"><use href="#i-pie"/></svg><span class="tx"><b>Lo regenerativo</b><small>Se mide en pesos, hectáreas y ventas con origen</small></span><svg class="i c"><use href="#i-chev"/></svg></a></li>
 <li><a href="#otros-paises"><svg class="i"><use href="#i-globe"/></svg><span class="tx"><b>En otros países</b><small>Minexx en África, ENAMI en Chile y el caso de Perú</small></span><svg class="i c"><use href="#i-chev"/></svg></a></li>
 <li><a href="#ruta"><svg class="i"><use href="#i-route"/></svg><span class="tx"><b>Ruta y piloto</b><small>Sin licencia al inicio y un piloto de 12 semanas</small></span><svg class="i c"><use href="#i-chev"/></svg></a></li>
 <li><a href="#buscamos"><svg class="i"><use href="#i-plus"/></svg><span class="tx"><b>Qué buscamos</b><small>Aliados para el piloto, cofundadores e inversión</small></span><svg class="i c"><use href="#i-chev"/></svg></a></li>
@@ -550,20 +554,70 @@ pre.copy{white-space:pre-wrap;font:14px/1.5 inherit;font-family:inherit;backgrou
 <section id="s-problema" hidden>
 <header class="bar"><a class="ib" href="#nosotros" aria-label="Volver a Nosotros"><svg class="i"><use href="#i-back"/></svg></a></header>
 <article class="art">
-<h1 class="t1">El oro legal se escapa y el minero no es bancable</h1>
+<h1 class="t1">El minero legal no es bancable, venda oro, esmeraldas o carbón</h1>
+<ul class="facts">
+<li><b class="num">US$ 16.060 millones</b>exportó la minería colombiana en 2025, 5&nbsp;% menos que en 2024. <a class="src" href="https://acmineria.com.co/wp-content/uploads/2026/07/ACM_mineriacifras_2026.pdf" target="_blank" rel="noopener">Asociación Colombiana de Minería</a></li>
+<li><b class="num">21&nbsp;%</b>de los 88.169 mineros de subsistencia tenía algún crédito en 2021; entre los titulares, 59&nbsp;%. <a class="src" href="https://www.portafolio.co/economia/finanzas/mineros-de-subsistencia-44-con-producto-financiero-activo-566038" target="_blank" rel="noopener">Banca de las Oportunidades</a></li>
+</ul>
+<p>Los bancos se cuidan porque la minería, sobre todo la del oro, es de los vehículos más usados para lavar dinero: ante la duda, muchos prefieren no tener clientes mineros o les terminan la cuenta (<a href="https://repository.eafit.edu.co/server/api/core/bitstreams/d3b33652-d32a-4581-b43c-78b1eeb683a1/content" target="_blank" rel="noopener">estudio de EAFIT</a>). Y entre los titulares, el crédito que hay es sobre todo tarjeta, no dinero para equipos ni capital de trabajo.</p>
+<h2 class="t2">En el oro</h2>
 <ul class="facts">
 <li><b class="num">75&nbsp;%</b>de las 118.410 hectáreas con explotación de oro de aluvión en 2025 no tenía autorización. <a class="src" href="https://minenergia.gov.co/es/sala-de-prensa/noticias-index/colombia-registro-118410-hectareas-con-explotacion-de-oro-de-aluvion-en-2025-segun-el-informe-anual-del-gobierno-nacional-y-unodc/" target="_blank" rel="noopener">MinEnergía y UNODC</a></li>
 <li><b class="num">−17&nbsp;%</b>cayó el oro que pasa por canales formales: de 68,4 toneladas en 2023 a 57,0 en 2025. <a class="src" href="https://www.portafolio.co/energia/donde-esta-el-oro-la-cantidad-que-pasa-por-los-canales-formales-cayo-17-en-dos-anos-y-el-sector-pide-investigar-504378" target="_blank" rel="noopener">Portafolio</a></li>
 <li><b class="num">1 de 4</b>pesos de regalías del oro tiene un origen que se puede rastrear. <a class="src" href="https://www.elcolombiano.com/negocios/precio-oro-record-historico-colombia-mineria-ilegal-EE29967982" target="_blank" rel="noopener">El Colombiano</a></li>
-<li><b class="num">21&nbsp;%</b>de los 88.169 mineros de subsistencia tenía algún crédito en 2021; entre los titulares, 59&nbsp;%. <a class="src" href="https://www.portafolio.co/economia/finanzas/mineros-de-subsistencia-44-con-producto-financiero-activo-566038" target="_blank" rel="noopener">Banca de las Oportunidades</a></li>
 </ul>
-<p>Los bancos se cuidan porque el oro es de los vehículos más usados para lavar dinero: ante la duda, muchos prefieren no tener clientes mineros o les terminan la cuenta (<a href="https://repository.eafit.edu.co/server/api/core/bitstreams/d3b33652-d32a-4581-b43c-78b1eeb683a1/content" target="_blank" rel="noopener">estudio de EAFIT</a>). Y entre los titulares, el crédito que hay es sobre todo tarjeta, no plata para equipos ni capital de trabajo.</p>
+<h2 class="t2">En las esmeraldas</h2>
+<ul class="facts">
+<li><b class="num">95&nbsp;%</b>de las esmeraldas colombianas se exporta: unos 3,8 millones de quilates al año, que en 2025 sumaron cerca de 116 millones de dólares. <a class="src" href="https://www.portafolio.co/tendencias/lujo/creciente-demanda-de-joyeria-de-lujo-y-esmeraldas-impulsa-nuevas-oportunidades-para-exportadores-colombianos-495044" target="_blank" rel="noopener">Fedesmeraldas, en Portafolio</a></li>
+</ul>
+<h2 class="t2">En el carbón</h2>
+<ul class="facts">
+<li><b class="num">−25&nbsp;%</b>cayó la producción de carbón entre 2022 y 2025, de unos 68 a unos 51 millones de toneladas, y las exportaciones de carbón y coque bajaron de 12.000 a menos de 5.000 millones de dólares. <a class="src" href="https://www.portafolio.co/energia/carbon-y-coque-exportaciones-de-colombia-cayeron-de-us-12-000-millones-a-menos-de-us-5-000-millones-505282" target="_blank" rel="noopener">Fenalcarbón, en Portafolio</a></li>
+<li><b class="num">900 títulos</b>de pequeña y mediana minería de carbón hay en Cundinamarca, Boyacá, Norte de Santander y Córdoba. Con la caída del sector, Fenalcarbón cuenta más de 25.000 empleos directos y unos 100.000 indirectos en riesgo. <a class="src" href="https://www.infobae.com/colombia/2026/04/11/industria-carbonera-podria-ayudar-a-colombia-en-el-razonamiento-energetico-por-fenomeno-climatico-pese-a-altos-impuesto/" target="_blank" rel="noopener">Infobae</a>, <a class="src" href="https://www.eltiempo.com/economia/sectores/caida-de-exportaciones-agrava-crisis-del-sector-carbon-en-colombia-fenalcarbon-alerta-por-impacto-en-regalias-y-perdida-de-empleos-3529604" target="_blank" rel="noopener">El Tiempo</a></li>
+</ul>
+<h2 class="t2">En los minerales críticos</h2>
+<ul class="facts">
+<li><b class="num">De 17 a 28</b>minerales estratégicos propuso ampliar la ANM en 2026, con el litio, el uranio y algunas tierras raras, y el DNP prepara un CONPES de minerales estratégicos y críticos para 2026 a 2032. <a class="src" href="https://cambiocolombia.com/pais/articulo/2026/10/uranio-litio-y-algunas-tierras-raras-entrarian-al-listado-de-minerales-estrategicos-tras-acuerdos-del-gobierno-con-estados-unidos" target="_blank" rel="noopener">Cambio</a>, <a class="src" href="https://dnp.gov.co/Prensa_/Noticias/Paginas/conpes-minerales-estrategicos-consulta.aspx" target="_blank" rel="noopener">DNP</a></li>
+</ul>
 <h2 class="t2">Las piezas ya existen</h2>
 <ul class="facts">
 <li><b class="num">36 millones</b>de usuarios y 245 entidades conectadas a Bre‑B, los pagos inmediatos del Banco de la República; más de 172 son cooperativas. Se le puede pagar al minero en la cuenta que ya tiene. <a class="src" href="https://banrep.gov.co/es/noticias/bre-b-cumple-un-anio-en-colombia" target="_blank" rel="noopener">Banco de la República</a></li>
 <li><b class="num">6 operadores</b>de trazabilidad habilitó la ANM en diciembre de 2025, y la plataforma nacional arrancó su piloto en mayo de 2026. <a class="src" href="https://www.elcolombiano.com/negocios/anm-habilita-mintrace-trazabilidad-minera-colombia-HM31864298" target="_blank" rel="noopener">El Colombiano</a>, <a class="src" href="https://www.minenergia.gov.co/es/sala-de-prensa/noticias-index/colombia-activa-plataforma-para-rastrear-el-oro-en-tiempo-real-y-fortalecer-el-control-de-su-comercializacion/" target="_blank" rel="noopener">MinEnergía</a></li>
-<li><b class="num">30.000 millones</b>en una línea de Bancóldex y MinEnergía para mipymes mineras, abierta en 2025. La plata para prestar existe; falta el cliente listo. <a class="src" href="https://www.eltiempo.com/economia/sectores/lanzan-linea-de-credito-de-30-000-millones-para-impulsar-mineria-sostenible-y-reconversion-productiva-en-colombia-3472879" target="_blank" rel="noopener">El Tiempo</a></li>
+<li><b class="num">30.000 millones</b>en una línea de Bancóldex y MinEnergía para mipymes mineras, abierta en 2025. El dinero para prestar existe; falta el cliente listo. <a class="src" href="https://www.eltiempo.com/economia/sectores/lanzan-linea-de-credito-de-30-000-millones-para-impulsar-mineria-sostenible-y-reconversion-productiva-en-colombia-3472879" target="_blank" rel="noopener">El Tiempo</a></li>
 </ul>
+</article>
+</section>
+
+<section id="s-minerales" hidden>
+<header class="bar"><a class="ib" href="#nosotros" aria-label="Volver a Nosotros"><svg class="i"><use href="#i-back"/></svg></a></header>
+<article class="art">
+<h1 class="t1">Un mismo riel de pagos para cualquier mineral</h1>
+<p>Quilate sirve igual para quien vende oro, esmeraldas, carbón, cobre o arena. Cambian las regalías y los topes de cada mineral; el pago al instante, el ahorro para el cierre y el historial para el crédito son los mismos. Empezamos en Colombia, con el piloto en Tolima, y queremos llegar a la minería de toda América Latina.</p>
+<h2 class="t2">Regalías por mineral</h2>
+<ul class="mult">
+<li><span>Oro y plata<small>El oro de aluvión en contratos de concesión, 6&nbsp;%</small></span><b class="num">4&nbsp;%</b></li>
+<li><span>Platino</span><b class="num">5&nbsp;%</b></li>
+<li><span>Esmeraldas y demás piedras preciosas</span><b class="num">1,5&nbsp;%</b></li>
+<li><span>Carbón<small>Minas de menos de 3 millones de toneladas al año; las más grandes, 10&nbsp;%</small></span><b class="num">5&nbsp;%</b></li>
+<li><span>Hierro, cobre y demás metálicos<small>Incluye minerales críticos, como el coltán y las tierras raras</small></span><b class="num">5&nbsp;%</b></li>
+<li><span>Níquel</span><b class="num">12&nbsp;%</b></li>
+<li><span>Sal</span><b class="num">12&nbsp;%</b></li>
+<li><span>Minerales radiactivos</span><b class="num">10&nbsp;%</b></li>
+<li><span>Otros no metálicos</span><b class="num">3&nbsp;%</b></li>
+<li><span>Calizas, yesos, arcillas, gravas y materiales de construcción</span><b class="num">1&nbsp;%</b></li>
+</ul>
+<p class="note">Sobre el valor en boca de mina, cuyo precio base fija la autoridad minera. Ley 141 de 1994, artículo 16, modificado por la Ley 756 de 2002.</p>
+<h2 class="t2">Topes de la minería de subsistencia</h2>
+<p>La minería de subsistencia, sin título e inscrita en Génesis, solo cubre metales y piedras preciosas, arenas y gravas de río y arcillas, a cielo abierto; el carbón y los demás minerales siempre van con título. Si una venta pasa el tope del mes queda en revisión, y si pasa el del año, se bloquea.</p>
+<ul class="mult">
+<li><span>Oro, plata y platino<small>420 g al año</small></span><b class="num">35 <small>g al mes</small></b></li>
+<li><span>Esmeraldas<small>600 quilates al año</small></span><b class="num">50 <small>quilates al mes</small></b></li>
+<li><span>Morrallas y piedras semipreciosas<small>12.000 quilates al año</small></span><b class="num">1.000 <small>quilates al mes</small></b></li>
+<li><span>Arenas y gravas de río<small>1.440 m³ al año</small></span><b class="num">120 <small>m³ al mes</small></b></li>
+<li><span>Arcillas<small>960 t al año</small></span><b class="num">80 <small>t al mes</small></b></li>
+</ul>
+<p class="note">Resolución 40103 de 2017 del Ministerio de Minas (<a href="https://www.valoraanalitik.com/reglas-de-la-mineria-artesanal-en-colombia/" target="_blank" rel="noopener">Valora Analitik</a>).</p>
+<div class="pills"><a class="pill pri" href="#mary">Simular una venta con Mary</a><a class="pill" href="#vender">Ver una venta de ejemplo</a></div>
 </article>
 </section>
 
@@ -572,9 +626,9 @@ pre.copy{white-space:pre-wrap;font:14px/1.5 inherit;font-family:inherit;backgrou
 <article class="art">
 <h1 class="t1">Cada venta trazada se vuelve ahorro y crédito</h1>
 <ol class="steps">
-<li><b>El minero se registra</b><span>Cédula, título o inscripción como barequero y la ubicación de la mina. Se cruza con RUCOM, el catastro minero y las listas restrictivas.</span></li>
-<li><b>Vende a un comprador verificado</b><span>Solo compradores con RUCOM vigente. Cada lote lleva certificado de origen y el código de trazabilidad de la ANM.</span></li>
-<li><b>La plata se reparte sola</b><span>El pago llega al instante por Bre‑B, ya repartido. Ejemplo con 28 gramos:</span><div class="rc" id="exSplit"></div></li>
+<li><b>El minero se registra</b><span>Cédula, título minero o inscripción como minero de subsistencia, el mineral que explota y la ubicación de la mina. Se cruza con RUCOM, el catastro minero y las listas restrictivas.</span></li>
+<li><b>Vende a un comprador verificado</b><span>Oro, esmeraldas, carbón u otro mineral, solo a compradores con RUCOM vigente, el registro de comercializadores de minerales. Cada lote lleva certificado de origen y código de trazabilidad.</span></li>
+<li><b>El pago se reparte solo</b><span>Llega al instante por Bre‑B, ya repartido, con las regalías que la ley fija para cada mineral. Mira un ejemplo:</span><div class="seg in" role="group" aria-label="Mineral del ejemplo" id="exSeg"><button type="button" data-m="oro" aria-pressed="true">Oro</button><button type="button" data-m="esmeraldas" aria-pressed="false">Esmeraldas</button><button type="button" data-m="carbon" aria-pressed="false">Carbón</button></div><div class="rc" id="exSplit"></div></li>
 <li><b>El historial abre el crédito</b><span>Con meses de ventas trazadas, el expediente llega listo a la entidad financiera, y la cuota se descuenta de cada venta.</span></li>
 <li><b>La mina cierra bien</b><span>El ahorro para el cierre crece con cada venta. Con cierre certificado, lo que sobra vuelve al minero.</span></li>
 </ol>
@@ -589,24 +643,24 @@ pre.copy{white-space:pre-wrap;font:14px/1.5 inherit;font-family:inherit;backgrou
 <p>Por cliente, la idea de los depósitos grandes se cumple: un pequeño minero con título puede tener entre 60 y 600 veces el saldo de un usuario promedio de Nequi.</p>
 <ul class="mult">
 <li><span>Usuario promedio de Nequi<small>Saldo de 280.000 pesos</small></span><b class="num">1 <small>vez</small></b></li>
-<li><span>Barequero en el tope legal<small>35 g al mes; saldo de 7 millones</small></span><b class="num">25 <small>veces</small></b></li>
-<li><span>Minero de 1 kg al año<small>83 g al mes; saldo de 17 millones</small></span><b class="num">60 <small>veces</small></b></li>
-<li><span>Minero de 10 kg al año<small>833 g al mes; saldo de 167 millones</small></span><b class="num">595 <small>veces</small></b></li>
+<li><span>Barequero en el tope legal del oro<small>Vende unos 14 millones al mes; saldo de 7 millones</small></span><b class="num">25 <small>veces</small></b></li>
+<li><span>Pequeño minero con título<small>Vende 33 millones al mes; saldo de 17 millones</small></span><b class="num">60 <small>veces</small></b></li>
+<li><span>Mediano minero<small>Vende 333 millones al mes; saldo de 167 millones</small></span><b class="num">595 <small>veces</small></b></li>
 </ul>
-<p class="note">Supuestos: oro a unos 400.000 pesos el gramo (<a href="https://www.kitco.com/es/charts/gold" target="_blank" rel="noopener">Kitco</a>, con el dólar a 3.496) y un saldo de la mitad de lo que el minero vende en el mes. Nequi tenía 5,6 billones en depósitos y 20 millones de usuarios activos en 2025 (<a href="https://www.valoraanalitik.com/?p=496139" target="_blank" rel="noopener">Valora Analitik</a>). El tope del barequero lo fija la <a href="https://www.valoraanalitik.com/reglas-de-la-mineria-artesanal-en-colombia/" target="_blank" rel="noopener">Resolución 40103 de 2017</a>.</p>
-<p>Pero son miles de clientes, no millones, y la plata entra con cada venta y sale en nómina, insumos y regalías. El ingreso está en cada pago que pasa por la plataforma:</p>
+<p class="note">Supuestos: un saldo de la mitad de lo que el minero vende en el mes, sea oro, esmeralda, carbón u otro mineral. El barequero vende 35 g de oro al mes, su tope según la <a href="https://www.valoraanalitik.com/reglas-de-la-mineria-artesanal-en-colombia/" target="_blank" rel="noopener">Resolución 40103 de 2017</a>, a unos 400.000 pesos el gramo (<a href="https://www.kitco.com/es/charts/gold" target="_blank" rel="noopener">Kitco</a>, con el dólar a 3.496). Nequi tenía 5,6 billones en depósitos y 20 millones de usuarios activos en 2025 (<a href="https://www.valoraanalitik.com/?p=496139" target="_blank" rel="noopener">Valora Analitik</a>).</p>
+<p>Pero son miles de clientes, no millones, y el dinero entra con cada venta y sale en nómina, insumos y regalías. El ingreso está en cada pago que pasa por la plataforma:</p>
 <div class="calc">
 <p>Ingreso por comisiones al año</p>
 <p class="big num" id="cRev"></p>
 <p class="sub" id="cSub"></p>
-<label for="cT"><span>Oro que pasa por la plataforma</span><b class="num" id="cTv"></b></label>
-<input type="range" id="cT" min="1" max="20" step="1" value="5">
+<label for="cT"><span>Ventas al año en la plataforma</span><b class="num" id="cTv"></b></label>
+<input type="range" id="cT" min="0.5" max="10" step="0.5" value="2">
 <label for="cC"><span>Comisión por pago</span><b class="num" id="cCv"></b></label>
 <input type="range" id="cC" min="0.2" max="1" step="0.1" value="0.5">
-<p class="note">Sin contar crédito, fondos de cierre ni nómina. Oro formal registrado en 2025: 57 toneladas.</p>
+<p class="note">Sin contar crédito, fondos de cierre ni nómina, y vale igual para oro, esmeraldas, carbón o materiales de construcción. Las exportaciones mineras de Colombia sumaron 16.060 millones de dólares en 2025 (<a href="https://acmineria.com.co/wp-content/uploads/2026/07/ACM_mineriacifras_2026.pdf" target="_blank" rel="noopener">ACM</a>).</p>
 </div>
 <h2 class="t2">Quién paga</h2>
-<p>Pagan primero quienes ya sienten el problema: compradores y exportadores que deben probar el origen, mineras grandes con pequeños mineros en su cadena (en Segovia, el 45&nbsp;% de la producción de Aris Mining viene de asociaciones de pequeña minería, según <a href="https://www.elcolombiano.com/negocios/asi-funciona-nuevo-molino-aris-mining-mineria-segovia-produccion-oro-JN28528742" target="_blank" rel="noopener">El Colombiano</a>) y entidades financieras que reciben al cliente ya verificado. Para el minero, registrarse no cuesta.</p>
+<p>Pagan primero quienes ya sienten el problema: compradores y exportadores de oro, esmeraldas, carbón y otros minerales que deben probar el origen, mineras grandes con pequeños mineros en su cadena (en Segovia, el 45&nbsp;% de la producción de Aris Mining viene de asociaciones de pequeña minería, según <a href="https://www.elcolombiano.com/negocios/asi-funciona-nuevo-molino-aris-mining-mineria-segovia-produccion-oro-JN28528742" target="_blank" rel="noopener">El Colombiano</a>) y entidades financieras que reciben al cliente ya verificado. Para el minero, registrarse no cuesta.</p>
 </article>
 </section>
 
@@ -619,7 +673,7 @@ pre.copy{white-space:pre-wrap;font:14px/1.5 inherit;font-family:inherit;backgrou
 <div class="tile2"><b>Bancarización minera</b><p>Cuentas, pagos y crédito para actividades habilitadas, en cuatro pasos: identificar al cliente, evaluar el origen de los recursos, dar cuentas y crédito, y revisar la coherencia. Este proyecto es la herramienta para los cuatro.</p></div>
 <div class="tile2 gr"><b>Fondos de cierre distritales</b><p>El 3&nbsp;% de la producción se liquida con las regalías: 75&nbsp;% a una subcuenta por título y 25&nbsp;% a una bolsa solidaria para minas abandonadas.</p><div class="sbar"><span class="c-fon" style="width:75%"></span><span class="c-bol" style="width:25%"></span></div></div>
 </div>
-<p>Con cifras: un minero que saca 1 kg al año vende unos 33 millones al mes; su 3&nbsp;% es 1 millón, y 750.000 pesos van a su subcuenta. En un año junta 9 millones propios para cerrar su mina. En la simulación de la ponencia, un distrito de 40 títulos cubre 7 cierres por abandono en 15 años y le ahorra al Estado 4.900 millones.</p>
+<p>Con cifras: un minero que vende 33 millones al mes, sea de oro, esmeralda o carbón, aporta 1 millón con el 3&nbsp;%, y 750.000 pesos van a su subcuenta. En un año junta 9 millones propios para cerrar su mina. En la simulación de la ponencia, un distrito de 40 títulos cubre 7 cierres por abandono en 15 años y le ahorra al Estado 4.900 millones.</p>
 <p class="note">Fuente: diapositivas de la APMC y de la ponencia «De la minería sostenible a la minería regenerativa», Ibagué, 3 y 4 de diciembre de 2026. Es una propuesta en discusión, no una norma; mientras tanto puede funcionar como ahorro voluntario.</p>
 </article>
 </section>
@@ -627,13 +681,13 @@ pre.copy{white-space:pre-wrap;font:14px/1.5 inherit;font-family:inherit;backgrou
 <section id="s-regenerar" hidden>
 <header class="bar"><a class="ib" href="#nosotros" aria-label="Volver a Nosotros"><svg class="i"><use href="#i-back"/></svg></a></header>
 <article class="art">
-<h1 class="t1">Regenerar se mide en pesos, hectáreas y gramos</h1>
+<h1 class="t1">Regenerar se mide en pesos, hectáreas y ventas con origen</h1>
 <p>El eslogan vale si se puede comprobar. Estos son los indicadores que la plataforma va a reportar por mina y por distrito:</p>
 <ul class="bul">
 <li>Pesos ahorrados para el cierre, por título.</li>
 <li>Hectáreas restauradas, verificadas con imagen satelital.</li>
-<li>Gramos vendidos con certificado de origen.</li>
-<li>Oro con premio por minería responsable: Fairmined paga 4 dólares por gramo, y 6 si es Fairmined Ecológico, que exige trabajar sin químicos tóxicos y restaurar (<a href="https://fairmined.org/?p=13373" target="_blank" rel="noopener">Fairmined</a>).</li>
+<li>Ventas con certificado de origen, de cualquier mineral.</li>
+<li>En el oro, el premio por minería responsable: Fairmined paga 4 dólares por gramo, y 6 si es Fairmined Ecológico, que exige trabajar sin químicos tóxicos y restaurar (<a href="https://fairmined.org/?p=13373" target="_blank" rel="noopener">Fairmined</a>).</li>
 </ul>
 </article>
 </section>
@@ -647,6 +701,7 @@ pre.copy{white-space:pre-wrap;font:14px/1.5 inherit;font-family:inherit;backgrou
 <li><b class="num">990 productores</b>empadronados tiene ENAMI en Chile, que les compra el mineral y les presta para operar: el crédito funciona cuando quien presta también compra. <a class="src" href="https://www.reporteminero.cl/noticia/noticias/2026/04/gobierno-cambios-enami-pequena-mineria-chile" target="_blank" rel="noopener">Reporte Minero</a></li>
 <li><b class="num">500.000 mineros</b>informales tiene Perú, con cerca de 11.000 millones de dólares en exportaciones en 2025. Su registro de formalización vence el 31 de diciembre de 2026: es el siguiente mercado. <a class="src" href="https://www.larepublica.co/globoeconomia/votos-de-mineros-informales-podrian-ser-clave-las-elecciones-presidencial-de-peru-4408680" target="_blank" rel="noopener">La República</a>, <a class="src" href="https://reporteminero.cl/noticia/noticias/2026/11/peru-mineria-informal-reinfo-vence-31-diciembre-ley-mape" target="_blank" rel="noopener">Reporte Minero</a></li>
 </ul>
+<p>Minexx trabaja con varios minerales, ENAMI le compra cobre a pequeños productores y Perú formaliza a sus mineros de oro: el mismo riel sirve en todo el continente. Empezamos en Colombia y queremos llegar a la minería de toda América Latina.</p>
 </article>
 </section>
 
@@ -660,8 +715,8 @@ pre.copy{white-space:pre-wrap;font:14px/1.5 inherit;font-family:inherit;backgrou
 <li><b>Año 3 en adelante, licencia propia</b><span>Solo si el volumen la justifica. Nequi operó años dentro de Bancolombia y se independizó en septiembre de 2026 (<a href="https://www.eltiempo.com/economia/sector-financiero/nequi-confirmo-que-seguira-permitiendo-retiros-en-cajeros-y-corresponsales-de-bancolombia-tras-su-independencia-3575738" target="_blank" rel="noopener">El Tiempo</a>).</span></li>
 </ol>
 <h2 class="t2">El piloto</h2>
-<p>De 20 a 50 mineros de una asociación en Tolima, un comprador que ya les compra y una entidad financiera que evalúe los expedientes. Se mide cuántos expedientes aprueba y en cuántos días, los gramos con pago trazable, el ahorro para el cierre y cuántos mineros siguen al tercer mes.</p>
-<p>No somos un banco: no recibimos depósitos ni prestamos plata propia. La cuenta y el crédito los pone una entidad vigilada por la Superintendencia Financiera.</p>
+<p>De 20 a 50 mineros de una asociación en Tolima, un comprador que ya les compra y una entidad financiera que evalúe los expedientes. Se mide cuántos expedientes aprueba y en cuántos días, las ventas con pago trazable, el ahorro para el cierre y cuántos mineros siguen al tercer mes.</p>
+<p>No somos un banco: no recibimos depósitos ni prestamos dinero propio. La cuenta y el crédito los pone una entidad vigilada por la Superintendencia Financiera.</p>
 </article>
 </section>
 
@@ -670,8 +725,8 @@ pre.copy{white-space:pre-wrap;font:14px/1.5 inherit;font-family:inherit;backgrou
 <article class="art">
 <h1 class="t1">Qué buscamos</h1>
 <ul class="bul">
-<li>Asociaciones y cooperativas mineras para el piloto en Tolima.</li>
-<li>Un comprador de oro con RUCOM que quiera recibir lotes con el expediente listo.</li>
+<li>Asociaciones y cooperativas mineras de cualquier mineral para el piloto en Tolima.</li>
+<li>Compradores con RUCOM, de oro, esmeraldas, carbón u otros minerales, que quieran recibir lotes con el expediente listo.</li>
 <li>Una entidad financiera o cooperativa que evalúe los expedientes.</li>
 <li>Cofundadores: uno de cumplimiento financiero y uno con años de campo minero.</li>
 <li>Inversión pre-semilla cuando el piloto tenga métricas.</li>
@@ -697,11 +752,11 @@ pre.copy{white-space:pre-wrap;font:14px/1.5 inherit;font-family:inherit;backgrou
 <div class="who"><span class="avatar lg" id="pIni">LC</span><div><b id="pName">Luis Carvajal</b><span id="pSub"></span></div></div>
 <div class="tiles">
 <button class="row" type="button" data-sheet="breb"><svg class="i"><use href="#i-key"/></svg><span class="t"><b>Cobra al instante con Bre‑B</b><small>Ver tu llave</small></span></button>
-<button class="row" type="button" data-sheet="perfiles"><svg class="i"><use href="#i-swap"/></svg><span class="t"><b>Cambiar de perfil</b><small>Luis, titular, o Rosa, barequera</small></span><svg class="i c"><use href="#i-chev"/></svg></button>
+<button class="row" type="button" data-sheet="perfiles"><svg class="i"><use href="#i-swap"/></svg><span class="t"><b>Cambiar de perfil</b><small>Cuatro mineros de ejemplo: oro, esmeraldas y carbón</small></span><svg class="i c"><use href="#i-chev"/></svg></button>
 </div>
 <ul class="menu">
 <li><a href="#aliados"><svg class="i"><use href="#i-store"/></svg><span class="tx"><b>Vistas de aliados</b><small>Comprador, entidad financiera y fondo de cierre</small></span><svg class="i c"><use href="#i-chev"/></svg></a></li>
-<li><button type="button" data-sheet="controles"><svg class="i"><use href="#i-shield"/></svg><span class="tx"><b>Controles contra el lavado</b><small>RUCOM, origen del oro y topes</small></span><svg class="i c"><use href="#i-chev"/></svg></button></li>
+<li><button type="button" data-sheet="controles"><svg class="i"><use href="#i-shield"/></svg><span class="tx"><b>Controles contra el lavado</b><small>RUCOM, certificado de origen y topes</small></span><svg class="i c"><use href="#i-chev"/></svg></button></li>
 <li><a href="privacidad.html"><svg class="i"><use href="#i-lock"/></svg><span class="tx"><b>Datos y privacidad</b><small>Política de datos, Ley 1581 de 2012</small></span><svg class="i c"><use href="#i-chev"/></svg></a></li>
 <li><a href="#nosotros"><svg class="i"><use href="#i-team"/></svg><span class="tx"><b>Sobre el proyecto</b><small>Quiénes somos y el video de un minuto</small></span><svg class="i c"><use href="#i-chev"/></svg></a></li>
 <li><a href="https://github.com/Jdpachon9/quilate" target="_blank" rel="noopener"><svg class="i"><use href="#i-code"/></svg><span class="tx"><b>Código del proyecto</b><small>En GitHub</small></span><svg class="i c"><use href="#i-chev"/></svg></a></li>
@@ -730,7 +785,7 @@ pre.copy{white-space:pre-wrap;font:14px/1.5 inherit;font-family:inherit;backgrou
 const $ = id => document.getElementById(id);
 const WHATSAPP = ''; // número del chat de Mary con indicativo y sin +, por ejemplo 573001112233
 const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
-const cop = n => '$ ' + Math.round(n).toLocaleString('es-CO');
+const cop = n => '$\u00a0' + Math.round(n).toLocaleString('es-CO');
 const mill = n => '$ ' + (n / 1e6).toLocaleString('es-CO', {maximumFractionDigits: 1}) + ' M';
 const gr = n => (Math.round(n * 10) / 10).toLocaleString('es-CO') + ' g';
 const num = (el, max) => { const v = parseFloat(el.value); return isFinite(v) && v > 0 ? Math.min(v, max) : 0; };
@@ -739,36 +794,70 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', 
 const ico = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[¿?¡!.,;:]/g, ' ').replace(/\s+/g, ' ').trim();
 const BASE = 400000, TRM = 3496;
-const BUYERS = [
-  {name: 'Comercializadora Saldaña', ok: true},
-  {name: 'Planta de beneficio La Esperanza', ok: true},
-  {name: 'Compraventa sin registro', ok: false}
-];
+// Los minerales: regalías de la Ley 141 de 1994, modificada por la Ley 756 de 2002, y topes de la minería de
+// subsistencia de la Resolución 40103 de 2017, al mes y al año. Son los mismos del chat de WhatsApp (bot/minerales.py).
+const MIN = {
+  oro: {n: 'Oro', t: 'oro', reg: 4, u: 'g', ul: 'gramos finos', pl: 'gramos', s: 'gramo', el: 'el gramo', tope: [35, 420], ico: 'gold', ej: 28, max: 5000},
+  plata: {n: 'Plata', t: 'plata', reg: 4, u: 'g', ul: 'gramos', pl: 'gramos', s: 'gramo', el: 'el gramo', tope: [35, 420], ico: 'gold', ej: 100, max: 50000},
+  platino: {n: 'Platino', t: 'platino', reg: 5, u: 'g', ul: 'gramos', pl: 'gramos', s: 'gramo', el: 'el gramo', tope: [35, 420], ico: 'gold', ej: 10, max: 5000},
+  esmeraldas: {n: 'Esmeraldas', t: 'esmeralda', reg: 1.5, u: 'quilates', ul: 'quilates', pl: 'quilates', s: 'quilate', el: 'el quilate', tope: [50, 600], ico: 'gem', ej: 20, max: 100000},
+  gemas: {n: 'Otras gemas', t: 'gemas', reg: 1.5, u: 'quilates', ul: 'quilates', pl: 'quilates', s: 'quilate', el: 'el quilate', tope: [1000, 12000], ico: 'gem', ej: 200, max: 1000000},
+  carbon: {n: 'Carbón', t: 'carbón', reg: 5, u: 't', ul: 'toneladas', pl: 'toneladas', s: 'tonelada', el: 'la tonelada', tope: null, ico: 'rock', ej: 30, max: 100000},
+  metalicos: {n: 'Metálicos y críticos', t: 'mineral metálico', reg: 5, u: 't', ul: 'toneladas', pl: 'toneladas', s: 'tonelada', el: 'la tonelada', tope: null, ico: 'rock', ej: 10, max: 100000},
+  no_metalicos: {n: 'Otros no metálicos', t: 'mineral no metálico', reg: 3, u: 't', ul: 'toneladas', pl: 'toneladas', s: 'tonelada', el: 'la tonelada', tope: null, ico: 'rock', ej: 20, max: 100000},
+  arenas: {n: 'Arenas y gravas', t: 'arenas y gravas', reg: 1, u: 'm³', ul: 'metros cúbicos', pl: 'metros cúbicos', s: 'metro cúbico', el: 'el metro cúbico', tope: [120, 1440], ico: 'rock', ej: 100, max: 100000},
+  arcillas: {n: 'Arcillas', t: 'arcilla', reg: 1, u: 't', ul: 'toneladas', pl: 'toneladas', s: 'tonelada', el: 'la tonelada', tope: [80, 960], ico: 'rock', ej: 50, max: 100000},
+  niquel: {n: 'Níquel', t: 'níquel', reg: 12, u: 't', ul: 'toneladas', pl: 'toneladas', s: 'tonelada', el: 'la tonelada', tope: null, ico: 'rock', ej: 10, max: 100000}
+};
+const qty = (n, m) => { const v = Math.round(n * 10) / 10; return v.toLocaleString('es-CO') + ' ' + (v === 1 && MIN[m].u === 'quilates' ? 'quilate' : MIN[m].u); };
+const deLa = m => (MIN[m].el.startsWith('la ') ? 'de la ' : 'del ') + MIN[m].s;
+const unaU = m => (MIN[m].el.startsWith('la ') ? 'una ' : 'un ') + MIN[m].s;
+const pct = n => n.toLocaleString('es-CO') + ' %';
+// Precios de los casos de ejemplo: el del oro es una referencia de mercado; los demás son montos de ejemplo
+const REF = {oro: BASE, esmeraldas: 100000, carbon: 220000};
+const PNOTE = {
+  oro: 'Referencia: unos 115 dólares por gramo a finales de noviembre de 2026.',
+  esmeraldas: 'Precio de ejemplo: cada lote de esmeralda se negocia según su calidad.',
+  carbon: 'Precio de ejemplo, cerca del precio base de regalías del carbón térmico de consumo interno en 2026 (<a href="https://docs.upme.gov.co/Normatividad/Anexo_Tecnico_Suscrito_202601400002966_signed.pdf" target="_blank" rel="noopener">UPME</a>).'
+};
+const BUYERS = {
+  oro: [{name: 'Comercializadora Saldaña', ok: true}, {name: 'Planta de beneficio La Esperanza', ok: true}, {name: 'Compraventa sin registro', ok: false}],
+  esmeraldas: [{name: 'Comercializadora Piedra Verde', ok: true}, {name: 'Taller de talla El Cerro', ok: true}, {name: 'Comprador sin registro', ok: false}],
+  carbon: [{name: 'Coquizadora del Altiplano', ok: true}, {name: 'Acopio Carbones del Centro', ok: true}, {name: 'Patio de acopio sin registro', ok: false}]
+};
+const buyersOf = p => BUYERS[p.min];
 const now = new Date(), Y = now.getFullYear(), M = now.getMonth(), D = now.getDate();
 const day = d => new Date(Y, M, Math.min(d, D));
 const fmtDate = d => d.getDate() + ' ' + MES[d.getMonth()];
 const months = [];
 for (let i = 5; i >= 0; i--) months.push(MES[new Date(Y, M - i, 1).getMonth()]);
 const trz = n => 'TRZ-' + (480000 + n * 7919 % 100000);
-let lot = 7, panel = 'comprador', cur = 'luis';
+let lot = 7, panel = 'comprador', cur = 'luis', exM = 'oro';
 
 const PROF = {
-  luis: {k: 'luis', name: 'Luis Carvajal', first: 'Luis', ini: 'LC', kind: 'titular', role: 'Minero con título', sub: 'Asociación Mineros del Alto Saldaña, título TOL-0042',
+  luis: {k: 'luis', name: 'Luis Carvajal', first: 'Luis', ini: 'LC', kind: 'titular', min: 'oro', role: 'Minero con título', sub: 'Mina de oro de la Asociación Mineros del Alto Saldaña, título TOL-0042',
     ver: 'Verificado: identidad, título, ubicación y listas restrictivas', cap: 120, P: {reg: 4, fon: 3, cuo: 12}, g0: 28, loan: true,
     hist: [84, 92, 78, 101, 95], prev: 0, sen: 6, saldo0: 3250000, tel: '4521',
     sales: [{code: 'LOTE-0006', n: 6, date: day(2), buyer: 1, g: 16, price: BASE, loan: true}, {code: 'LOTE-0005', n: 5, date: day(1), buyer: 0, g: 14, price: BASE, loan: true}]},
-  rosa: {k: 'rosa', name: 'Rosa Elena Díaz', first: 'Rosa', ini: 'RD', kind: 'barequero', role: 'Barequera', sub: 'Inscrita en Génesis, Ataco (Tolima)',
+  rosa: {k: 'rosa', name: 'Rosa Elena Díaz', first: 'Rosa', ini: 'RD', kind: 'barequero', min: 'oro', role: 'Barequera', sub: 'Barequeo de oro, inscrita en Génesis en Ataco (Tolima)',
     ver: 'Verificada: identidad, inscripción en Génesis, ubicación y listas restrictivas', cap: 35, P: {reg: 4, fon: 0, cuo: 10}, g0: 8, loan: false,
     hist: [22, 0, 26, 33, 28], prev: 150, sen: 12, saldo0: 640000, tel: '7310',
-    sales: [{code: 'LOTE-0004', n: 4, date: day(1), buyer: 0, g: 12, price: BASE, loan: false}]}
+    sales: [{code: 'LOTE-0004', n: 4, date: day(1), buyer: 0, g: 12, price: BASE, loan: false}]},
+  marta: {k: 'marta', name: 'Marta Rincón', first: 'Marta', ini: 'MR', kind: 'titular', min: 'esmeraldas', role: 'Minera con título', sub: 'Mina de esmeraldas en Muzo (Boyacá), título BOY-0117',
+    ver: 'Verificada: identidad, título, ubicación y listas restrictivas', cap: 400, P: {reg: 1.5, fon: 3, cuo: 12}, g0: 60, loan: false,
+    hist: [310, 260, 340, 295, 330], prev: 0, sen: 9, saldo0: 4100000, tel: '2209',
+    sales: [{code: 'LOTE-0003', n: 3, date: day(2), buyer: 0, g: 85, price: 100000, loan: false}, {code: 'LOTE-0002', n: 2, date: day(1), buyer: 1, g: 120, price: 95000, loan: false}]},
+  jorge: {k: 'jorge', name: 'Jorge Ruiz', first: 'Jorge', ini: 'JR', kind: 'titular', min: 'carbon', role: 'Minero con título', sub: 'Mina de carbón en Samacá (Boyacá), título BOY-0386',
+    ver: 'Verificado: identidad, título, ubicación y listas restrictivas', cap: 900, P: {reg: 5, fon: 3, cuo: 12}, g0: 30, loan: true,
+    hist: [610, 680, 590, 720, 700], prev: 0, sen: 18, saldo0: 5800000, tel: '6684',
+    sales: [{code: 'LOTE-0001', n: 1, date: day(1), buyer: 0, g: 160, price: 220000, loan: true}]}
 };
-const others = [
-  {who: 'Asociación Río Blanco', g: 47, date: day(4)},
-  {who: 'Ana Lozano', g: 18, date: day(3)},
-  {who: 'Pedro Cuéllar', g: 9.5, date: day(3)},
-  {who: 'Asociación La Esperanza', g: 61, date: day(2)},
-  {who: 'María Rojas', g: 22, date: day(1)}
-];
+// Otros vendedores de ejemplo en la vista del comprador, por mineral
+const OTHERS = {
+  oro: [{who: 'Asociación Río Blanco', g: 47, date: day(4)}, {who: 'Ana Lozano', g: 18, date: day(3)}, {who: 'Pedro Cuéllar', g: 9.5, date: day(3)}, {who: 'Asociación La Esperanza', g: 61, date: day(2)}, {who: 'María Rojas', g: 22, date: day(1)}],
+  esmeraldas: [{who: 'Hernán Gil', g: 40, date: day(4)}, {who: 'Asociación El Mirador', g: 210, date: day(3)}, {who: 'Luz Dary Ortiz', g: 25, date: day(2)}],
+  carbon: [{who: 'Mina La Cumbre', g: 340, date: day(4)}, {who: 'Asociación Vereda Alta', g: 520, date: day(3)}, {who: 'Édgar Patiño', g: 95, date: day(1)}]
+};
 const pf = () => PROF[cur];
 const monthG = p => p.sales.reduce((a, s) => a + s.g, 0);
 const year12 = p => p.prev + p.hist.reduce((a, b) => a + b, 0) + monthG(p);
@@ -776,61 +865,65 @@ const split = (g, price, loan, P) => {
   const gross = g * price, reg = gross * P.reg / 100, fon = gross * P.fon / 100, cuo = loan ? gross * P.cuo / 100 : 0;
   return {gross, reg, fon, cuo, net: gross - reg - fon - cuo};
 };
-Object.values(PROF).forEach(p => { p.inp = {g: p.g0, price: BASE, loan: p.loan}; p.sales.forEach(s => { s.s = split(s.g, s.price, s.loan, p.P); }); });
+Object.values(PROF).forEach(p => { p.inp = {g: p.g0, price: REF[p.min], loan: p.loan}; p.sales.forEach(s => { s.s = split(s.g, s.price, s.loan, p.P); }); });
 const saldo = p => p.saldo0 + p.sales.reduce((a, s) => a + s.s.net, 0);
 const parts = (s, kind, P) => [
-  ['Regalías', s.reg, 'c-reg', 'Tasa de referencia: ' + P.reg.toLocaleString('es-CO') + ' %'],
-  ['Fondo de cierre', s.fon, 'c-fon', kind === 'titular' ? '75 % a tu subcuenta y 25 % a la bolsa solidaria' : 'No aplica: el barequeo no tiene título'],
+  ['Regalías', s.reg, 'c-reg', 'Tasa de referencia: ' + pct(P.reg)],
+  ['Fondo de cierre', s.fon, 'c-fon', kind === 'titular' ? '75 % a tu subcuenta y 25 % a la bolsa solidaria' : 'No aplica: la minería de subsistencia no tiene título'],
   ['Cuota del crédito', s.cuo, 'c-cuo', s.cuo ? 'Se descuenta antes de girar' : 'Sin crédito activo'],
   ['Te llega', s.net, 'c-net', 'A tu cuenta, por Bre‑B']
 ];
 const barHTML = (s, kind, P, zero) => s.gross > 0 ? parts(s, kind, P).filter(x => x[1] > 0).map(x => `<span class="${x[2]}" data-w="${(x[1] / s.gross * 100).toFixed(2)}" style="width:${zero ? 0 : (x[1] / s.gross * 100).toFixed(2)}%"></span>`).join('') : '';
 const legHTML = (s, kind, P) => parts(s, kind, P).map(x => `<li><i class="${x[2]}"></i><span>${x[0]}<small>${x[3]}</small></span><b class="num">${cop(x[1])}</b></li>`).join('');
 const grow = el => requestAnimationFrame(() => requestAnimationFrame(() => el.querySelectorAll('.sbar span[data-w]').forEach(x => { x.style.width = x.dataset.w + '%'; })));
-function exampleHTML() {
-  const P = {reg: 4, fon: 3, cuo: 12}, s = split(28, BASE, true, P);
-  return `<p class="sub">Neto al minero por 28 g a ${cop(BASE)}</p><p class="big num">${cop(s.net)}</p><div class="sbar">${barHTML(s, 'titular', P, true)}</div><ul class="lg">${legHTML(s, 'titular', P)}</ul>`;
+const EX = {oro: 28, esmeraldas: 60, carbon: 30};
+function exampleHTML(m) {
+  const mi = MIN[m], P = {reg: mi.reg, fon: 3, cuo: 12}, s = split(EX[m], REF[m], true, P);
+  return `<p class="sub">Neto al minero por ${qty(EX[m], m)} de ${mi.t} a ${cop(REF[m])} ${mi.el}</p><p class="big num">${cop(s.net)}</p><div class="sbar">${barHTML(s, 'titular', P, true)}</div><ul class="lg">${legHTML(s, 'titular', P)}</ul><p class="note">${PNOTE[m]}</p>`;
 }
-function renderEx() { $('exSplit').innerHTML = exampleHTML(); grow($('exSplit')); }
+function renderEx() {
+  document.querySelectorAll('#exSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === exM)));
+  $('exSplit').innerHTML = exampleHTML(exM); grow($('exSplit'));
+}
 
 const big = x => x >= 1e12 ? (x / 1e12).toLocaleString('es-CO', {maximumFractionDigits: 1}) + ' billones' : Math.round(x / 1e6).toLocaleString('es-CO') + ' millones';
 function renderCalc() {
-  const t = +$('cT').value || 5, c = +$('cC').value || 0.5;
-  const flow = t * 1e6 * BASE, rev = flow * c / 100;
-  $('cTv').textContent = t + (t === 1 ? ' tonelada' : ' toneladas') + ' al año';
+  const b = +$('cT').value || 2, c = +$('cC').value || 0.5;
+  const flow = b * 1e12, rev = flow * c / 100;
+  $('cTv').textContent = b.toLocaleString('es-CO') + ' billones';
   $('cCv').textContent = c.toLocaleString('es-CO', {minimumFractionDigits: 1, maximumFractionDigits: 1}) + ' %';
   $('cRev').textContent = '$ ' + big(rev);
-  $('cSub').textContent = 'Sobre un flujo de ' + big(flow) + ' de pesos; unos US$ ' + (rev / TRM / 1e6).toLocaleString('es-CO', {maximumFractionDigits: 1}) + ' millones al año. Es el ' + Math.round(t / 57 * 100) + ' % del oro formal de 2025.';
+  $('cSub').textContent = 'Unos US$ ' + (rev / TRM / 1e6).toLocaleString('es-CO', {maximumFractionDigits: 1}) + ' millones al año. Ese flujo equivale al ' + (flow / TRM / 16060e6 * 100).toLocaleString('es-CO', {maximumFractionDigits: 1}) + ' % de las exportaciones mineras de Colombia en 2025.';
 }
 
 /* ---------- Vender ---------- */
 const buyerIdx = () => { const r = document.querySelector('input[name=buyer]:checked'); return r ? +r.value : 0; };
 function checks(p, g, b) {
-  const out = [b.ok ? ['ok', 'Comprador con RUCOM vigente'] : ['no', 'Comprador sin RUCOM: la venta no se puede registrar']];
+  const m = p.min, out = [b.ok ? ['ok', 'Comprador con RUCOM vigente'] : ['no', 'Comprador sin RUCOM: la venta no se puede registrar']];
   const tot = monthG(p) + g;
   if (p.kind === 'titular') {
-    out.push(tot <= p.cap ? ['ok', `Cuadra con la mina: ${gr(tot)} de ${p.cap} g este mes`] : ['warn', `Supera la capacidad declarada: ${gr(tot)} de ${p.cap} g este mes; se registra en revisión`]);
+    out.push(tot <= p.cap ? ['ok', `Cuadra con la mina: ${qty(tot, m)} de ${qty(p.cap, m)} este mes`] : ['warn', `Supera la capacidad declarada: ${qty(tot, m)} de ${qty(p.cap, m)} este mes; se registra en revisión`]);
   } else {
-    const y = year12(p) + g;
-    out.push(y <= 420 ? ['ok', `Tope anual: ${gr(y)} de 420 g en los últimos 12 meses`] : ['no', `Pasa el tope de 420 g al año (${gr(y)} en 12 meses): la venta no se puede registrar`]);
-    out.push(tot <= p.cap ? ['ok', `Tope mensual: ${gr(tot)} de ${p.cap} g este mes`] : ['warn', `Pasa los ${p.cap} g del mes (${gr(tot)}): se registra en revisión`]);
+    const [tm, ta] = MIN[m].tope, y = year12(p) + g;
+    out.push(y <= ta ? ['ok', `Tope anual: ${qty(y, m)} de ${qty(ta, m)} en los últimos 12 meses`] : ['no', `Pasa el tope de ${qty(ta, m)} al año (${qty(y, m)} en 12 meses): la venta no se puede registrar`]);
+    out.push(tot <= tm ? ['ok', `Tope mensual: ${qty(tot, m)} de ${qty(tm, m)} este mes`] : ['warn', `Pasa los ${qty(tm, m)} del mes (${qty(tot, m)}): se registra en revisión`]);
   }
   out.push(['ok', 'Lote con certificado de origen y código de trazabilidad']);
   return out;
 }
 const fitG = () => { $('g').style.width = Math.min(7, Math.max(1.4, String($('g').value).length + 0.25)) + 'ch'; };
 function renderVenta() {
-  const p = pf();
+  const p = pf(), mi = MIN[p.min];
   fitG();
   p.P.reg = num($('pReg'), 20); p.P.fon = p.kind === 'titular' ? num($('pFon'), 20) : 0; p.P.cuo = num($('pCuo'), 50);
-  const g = num($('g'), 100000), price = num($('p'), 10000000), loan = $('loan').checked;
+  const g = num($('g'), 1e6), price = num($('p'), 1e9), loan = $('loan').checked;
   p.inp = {g: $('g').value, price: $('p').value, loan};
   const s = split(g, price, loan, p.P);
   $('neto').textContent = cop(s.net);
-  $('gross').textContent = s.gross > 0 ? 'De ' + cop(s.gross) + ' por ' + gr(g) + ' de oro fino' : 'Escribe los gramos y el precio';
+  $('gross').textContent = s.gross > 0 ? 'De ' + cop(s.gross) + ' por ' + qty(g, p.min) + ' de ' + mi.t : 'Escribe la cantidad y el precio';
   $('sbar').innerHTML = barHTML(s, p.kind, p.P);
   $('legend').innerHTML = legHTML(s, p.kind, p.P);
-  const cks = checks(p, g, BUYERS[buyerIdx()]);
+  const cks = checks(p, g, buyersOf(p)[buyerIdx()]);
   $('checks').innerHTML = cks.map(c => `<li class="${c[0]}"><span class="ck">${ico(c[0] === 'ok' ? 'check' : c[0] === 'no' ? 'nope' : 'alert')}</span><span>${c[1]}</span></li>`).join('');
   $('go').disabled = cks.some(c => c[0] === 'no') || s.gross <= 0;
   $('goNet').textContent = s.gross > 0 ? cop(s.net) : '';
@@ -839,7 +932,7 @@ function ticketHTML(t, p, nuevo) {
   const s = t.s;
   return (nuevo ? `<div class="done">${ico('check')}</div><p class="c">Te llegan</p><p class="big c num">${cop(s.net)}</p>` : '') +
     (t.flag ? '<p class="flag">En revisión por volumen</p>' : '') +
-    `<dl class="dl"><dt>Lote</dt><dd>${t.code}</dd><dt>Fecha</dt><dd>${fmtDate(t.date)}</dd><dt>Minero</dt><dd>${p.name}</dd><dt>Comprador</dt><dd>${BUYERS[t.buyer].name}</dd><dt>Oro</dt><dd class="num">${gr(t.g)} a ${cop(t.price)}</dd><dt>Valor bruto</dt><dd class="num">${cop(s.gross)}</dd><dt>Regalías</dt><dd class="num">− ${cop(s.reg)}</dd>${s.fon ? `<dt>Fondo de cierre</dt><dd class="num">− ${cop(s.fon)}</dd>` : ''}${s.cuo ? `<dt>Cuota del crédito</dt><dd class="num">− ${cop(s.cuo)}</dd>` : ''}<dt class="tot">Neto girado</dt><dd class="num tot">${cop(s.net)}</dd></dl>` +
+    `<dl class="dl"><dt>Lote</dt><dd>${t.code}</dd><dt>Fecha</dt><dd>${fmtDate(t.date)}</dd><dt>Minero</dt><dd>${p.name}</dd><dt>Comprador</dt><dd>${buyersOf(p)[t.buyer].name}</dd><dt>${MIN[p.min].n}</dt><dd class="num">${qty(t.g, p.min)} a ${cop(t.price)}</dd><dt>Valor bruto</dt><dd class="num">${cop(s.gross)}</dd><dt>Regalías</dt><dd class="num">− ${cop(s.reg)}</dd>${s.fon ? `<dt>Fondo de cierre</dt><dd class="num">− ${cop(s.fon)}</dd>` : ''}${s.cuo ? `<dt>Cuota del crédito</dt><dd class="num">− ${cop(s.cuo)}</dd>` : ''}<dt class="tot">Neto girado</dt><dd class="num tot">${cop(s.net)}</dd></dl>` +
     `<p class="note">Código de trazabilidad ${trz(t.n)}. Pago simulado a la llave Bre‑B del minero.</p>`;
 }
 
@@ -851,15 +944,15 @@ function score(p) {
   const comp = [
     [p.kind === 'titular' ? 'Identidad, título y ubicación verificados' : 'Identidad, inscripción y ubicación verificadas', 30, 30],
     ['Meses con ventas trazadas: ' + active + ' de 6', Math.round(active / 6 * 25), 25],
-    ['Volumen: ' + gr(avg) + ' al mes en promedio', Math.round(Math.min(avg / (p.cap * 0.8), 1) * 20), 20],
+    ['Volumen: ' + qty(avg, p.min) + ' al mes en promedio', Math.round(Math.min(avg / (p.cap * 0.8), 1) * 20), 20],
     [p.kind === 'titular' ? 'Coherencia con la capacidad de la mina' : 'Dentro del tope de subsistencia', Math.max(0, 15 - over * 5), 15],
     ['Antigüedad: ' + p.sen + ' de 24 meses de historial', Math.round(p.sen / 24 * 10), 10]
   ];
   return {mg, avg, comp, total: comp.reduce((a, c) => a + c[1], 0)};
 }
-const cupoOf = p => score(p).avg * BASE * 0.5;
+const cupoOf = p => score(p).avg * REF[p.min] * 0.5;
 // Aporte al fondo: el historial de ejemplo al porcentaje vigente y lo que de verdad aportó cada venta registrada
-const fundOf = p => p.kind !== 'titular' ? 0 : p.hist.reduce((a, g) => a + g * BASE, 0) * p.P.fon / 100 + p.sales.reduce((a, s) => a + s.s.fon, 0);
+const fundOf = p => p.kind !== 'titular' ? 0 : p.hist.reduce((a, g) => a + g * REF[p.min], 0) * p.P.fon / 100 + p.sales.reduce((a, s) => a + s.s.fon, 0);
 const verdictOf = (p, t) => t >= 75 ? 'Apto para ' + (p.kind === 'titular' ? 'crédito de capital de trabajo' : 'microcrédito') : t >= 50 ? 'Apto con condiciones' : 'Aún le falta historial';
 function renderExp() {
   const p = pf(), r = score(p);
@@ -878,18 +971,19 @@ function renderExp() {
   } else {
     $('subL').textContent = 'Ahorro para el cierre';
     $('sub').hidden = true;
-    $('subN').textContent = 'No aplica: el barequeo no tiene título ni obligación de cierre. Puede ahorrar de forma voluntaria.';
+    $('subN').textContent = 'No aplica: la minería de subsistencia no tiene título ni obligación de cierre. Puede ahorrar de forma voluntaria.';
   }
   $('comp').innerHTML = r.comp.map(c => `<li><span>${c[0]}</span><b class="num">${c[1]} de ${c[2]}</b><span class="t"><i style="width:${c[1] / c[2] * 100}%"></i></span></li>`).join('');
   const max = Math.max(p.cap, ...r.mg);
-  $('months').innerHTML = r.mg.map((g, i) => `<li><span>${months[i]}${i === 5 ? ', en curso' : ''}</span><b class="num">${gr(g)}</b><span class="t"><i class="au" style="width:${g / max * 100}%"></i></span></li>`).join('');
-  $('capN').textContent = p.kind === 'titular' ? 'Capacidad declarada de la mina: ' + p.cap + ' g al mes. Los meses anteriores son un historial de ejemplo.' : 'Tope de subsistencia: 35 g al mes y 420 g al año; lleva ' + gr(year12(p)) + ' en los últimos 12 meses. Historial de ejemplo.';
+  $('months').innerHTML = r.mg.map((g, i) => `<li><span>${months[i]}${i === 5 ? ', en curso' : ''}</span><b class="num">${qty(g, p.min)}</b><span class="t"><i class="au" style="width:${g / max * 100}%"></i></span></li>`).join('');
+  const tp = MIN[p.min].tope;
+  $('capN').textContent = p.kind === 'titular' ? 'Capacidad declarada de la mina: ' + qty(p.cap, p.min) + ' al mes. Los meses anteriores son un historial de ejemplo.' : 'Tope de subsistencia: ' + qty(tp[0], p.min) + ' al mes y ' + qty(tp[1], p.min) + ' al año; lleva ' + qty(year12(p), p.min) + ' en los últimos 12 meses. Historial de ejemplo.';
 }
 function expText() {
   const p = pf(), r = score(p);
-  return ['Expediente del minero (simulación con datos de ejemplo)', 'Minero: ' + p.name + ', ' + p.role.toLowerCase() + ', ' + p.sub, p.ver,
+  return ['Expediente del minero (simulación con datos de ejemplo)', 'Minero: ' + p.name + ', ' + p.role.toLowerCase() + ', ' + p.sub, 'Mineral: ' + MIN[p.min].n.toLowerCase() + ', con regalías del ' + pct(MIN[p.min].reg), p.ver,
     'Puntaje: ' + r.total + ' de 100 (' + verdictOf(p, r.total) + ')',
-    'Promedio: ' + gr(r.avg) + ' al mes; meses con ventas: ' + r.mg.filter(x => x > 0).length + ' de 6',
+    'Promedio: ' + qty(r.avg, p.min) + ' al mes; meses con ventas: ' + r.mg.filter(x => x > 0).length + ' de 6',
     'Cupo sugerido: ' + cop(cupoOf(p)),
     p.kind === 'titular' ? 'Subcuenta para el cierre: ' + cop(fundOf(p) * 0.75) : 'Ahorro para el cierre: no aplica'].join('\n');
 }
@@ -908,45 +1002,46 @@ function renderPanel() {
   document.querySelectorAll('#panSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.p === panel)));
   let h = '';
   if (panel === 'comprador') {
-    const rows = [];
-    Object.values(PROF).forEach(p => p.sales.filter(s => s.buyer === 0).forEach(s => rows.push({who: p.name, g: s.g, date: s.date, v: s.g * s.price, code: s.code})));
-    others.forEach((o, i) => rows.push({who: o.who, g: o.g, date: o.date, v: o.g * BASE, code: 'LOTE-' + String(101 + i).padStart(4, '0')}));
+    const m = pf().min, B = BUYERS[m][0], rows = [];
+    Object.values(PROF).filter(p => p.min === m).forEach(p => p.sales.filter(s => s.buyer === 0).forEach(s => rows.push({who: p.name, g: s.g, date: s.date, v: s.g * s.price, code: s.code})));
+    OTHERS[m].forEach((o, i) => rows.push({who: o.who, g: o.g, date: o.date, v: o.g * REF[m], code: 'LOTE-' + String(101 + i).padStart(4, '0')}));
     rows.sort((a, b) => b.date - a.date);
     const tg = rows.reduce((a, x) => a + x.g, 0), tv = rows.reduce((a, x) => a + x.v, 0);
-    h = `<p class="sub">Comercializadora Saldaña: compras de este mes a mineros verificados.</p>
-<div class="kpis"><div class="kpi"><b class="num">${rows.length}</b><span>lotes comprados</span></div><div class="kpi"><b class="num">${gr(tg)}</b><span>de oro fino</span></div><div class="kpi"><b class="num">${mill(tv)}</b><span>pagados por Bre‑B</span></div><div class="kpi"><b class="num">100 %</b><span>con origen verificado</span></div></div>
-<ul class="list">${rows.map(x => `<li><span>${x.who}<small>${x.code}, ${fmtDate(x.date)}</small></span><span class="r"><b class="num">${gr(x.g)}</b><small class="num" style="display:block">${cop(x.v)}</small></span></li>`).join('')}</ul>`;
+    h = `<p class="sub">${B.name}: compras de ${MIN[m].t} de este mes a mineros verificados. Cambia de minero de ejemplo en el perfil para ver el comprador de otro mineral.</p>
+<div class="kpis"><div class="kpi"><b class="num">${rows.length}</b><span>lotes comprados</span></div><div class="kpi"><b class="num">${qty(tg, m)}</b><span>de ${MIN[m].t}</span></div><div class="kpi"><b class="num">${mill(tv)}</b><span>pagados por Bre‑B</span></div><div class="kpi"><b class="num">100 %</b><span>con origen verificado</span></div></div>
+<ul class="list">${rows.map(x => `<li><span>${x.who}<small>${x.code}, ${fmtDate(x.date)}</small></span><span class="r"><b class="num">${qty(x.g, m)}</b><small class="num" style="display:block">${cop(x.v)}</small></span></li>`).join('')}</ul>`;
   } else if (panel === 'banco') {
-    const L = PROF.luis, R = PROF.rosa, rl = score(L), rr = score(R);
+    const de = p => ({who: p.name, min: MIN[p.min].n, sc: score(p).total, cupo: cupoOf(p)});
     const apps = [
-      {who: L.name, sc: rl.total, cupo: cupoOf(L)},
-      {who: 'Asociación La Esperanza', sc: 84, cupo: 62000000},
-      {who: R.name, sc: rr.total, cupo: cupoOf(R)},
-      {who: 'María Rojas', sc: 71, cupo: 6000000},
-      {who: 'Pedro Cuéllar', sc: 58, cupo: 0},
-      {who: 'Mina El Diamante', sc: 41, cupo: 0}
+      de(PROF.luis), de(PROF.jorge),
+      {who: 'Asociación La Esperanza', min: 'Oro', sc: 84, cupo: 62000000},
+      de(PROF.marta), de(PROF.rosa),
+      {who: 'María Rojas', min: 'Oro', sc: 71, cupo: 6000000},
+      {who: 'Pedro Cuéllar', min: 'Oro', sc: 58, cupo: 0},
+      {who: 'Mina El Diamante', min: 'Carbón', sc: 41, cupo: 0}
     ];
     const st = sc => sc >= 75 ? ['a', 'Aprobado'] : sc >= 65 ? ['e', 'Con condiciones'] : sc >= 50 ? ['e', 'En estudio'] : ['x', 'Rechazado'];
-    h = `<p class="sub">Cooperativa aliada: expedientes recibidos este trimestre.</p>
+    h = `<p class="sub">Cooperativa aliada: expedientes de mineros de oro, esmeraldas y carbón recibidos este trimestre.</p>
 <div class="kpis"><div class="kpi"><b class="num">24</b><span>expedientes recibidos</span></div><div class="kpi"><b class="num">17</b><span>aprobados</span></div><div class="kpi"><b class="num">$ 214 M</b><span>en cupos aprobados</span></div><div class="kpi"><b class="num">1 de 17</b><span>con mora de más de 30 días</span></div></div>
-<ul class="list">${apps.map(a => { const s = st(a.sc); return `<li><span>${a.who}<small>Puntaje ${a.sc} de 100. ${a.cupo ? 'Cupo ' + cop(a.cupo) : a.sc < 50 ? 'La producción no cuadra con la mina' : 'Falta historial'}</small></span><span class="st ${s[0]}">${s[1]}</span></li>`; }).join('')}</ul>`;
+<ul class="list">${apps.map(a => { const s = st(a.sc); return `<li><span>${a.who}<small>${a.min}. Puntaje ${a.sc} de 100. ${a.cupo ? 'Cupo ' + cop(a.cupo) : a.sc < 50 ? 'La producción no cuadra con la mina' : 'Falta historial'}</small></span><span class="st ${s[0]}">${s[1]}</span></li>`; }).join('')}</ul>`;
   } else {
-    const L = PROF.luis, fon = L.P.fon || 3, tri = 31 * 90 * 3 * BASE * fon / 100;
+    const L = PROF.luis, fon = L.P.fon || 3, tri = 31 * 36e6 * 3 * fon / 100;
     h = `<p class="sub">Un distrito minero de ejemplo en Tolima: 40 títulos que aportan el ${fon.toLocaleString('es-CO')} % de su producción, liquidado con las regalías.</p>
 <div class="kpis"><div class="kpi"><b class="num">31 de 40</b><span>títulos aportando</span></div><div class="kpi"><b class="num">${mill(tri)}</b><span>aportes del trimestre</span></div><div class="kpi"><b class="num">${mill(tri * 0.75)}</b><span>a subcuentas por título</span></div><div class="kpi"><b class="num">${mill(tri * 0.25)}</b><span>a la bolsa solidaria</span></div></div>
 <div class="sbar"><span class="c-fon" style="width:75%"></span><span class="c-bol" style="width:25%"></span></div>
 <p class="note">Verde oscuro: ahorro de cada minero. Verde claro: bolsa solidaria para abandonos y pasivos huérfanos.</p>
 <ul class="list" style="margin-top:8px"><li><span>Con cierre certificado<small>La subcuenta paga el cierre y el excedente vuelve al minero.</small></span><span class="st a">Premio</span></li><li><span>Si hay abandono<small>Subcuenta y bolsa solidaria pagan el cierre; no paga el Estado.</small></span><span class="st e">Cubierto</span></li><li><span>Subcuenta de ${L.name}<small>Crece con cada venta trazada.</small></span><b class="num r">${cop(fundOf(L) * 0.75)}</b></li></ul>
-<p class="note">Supuestos: 90 g al mes por título a 400.000 pesos el gramo. Sigue la propuesta de fondos de cierre distritales presentada en el congreso de Ibagué.</p>`;
+<p class="note">Supuestos: ventas de 36 millones de pesos al mes por título, de cualquier mineral. Sigue la propuesta de fondos de cierre distritales presentada en el congreso de Ibagué.</p>`;
   }
   $('panel').innerHTML = h;
 }
 
 /* ---------- Inicio ---------- */
-const movHTML = (p, list) => list.map(t => `<li><button type="button" data-lote="${t.code}"><span class="mi">${ico('gold')}</span><span><b>Venta ${t.code}</b><small>${esc(BUYERS[t.buyer].name)}, ${gr(t.g)}</small></span><span class="r"><b class="amt">+ ${cop(t.s.net)}</b><small>${fmtDate(t.date)}</small></span></button></li>`).join('');
+const movHTML = (p, list) => list.map(t => `<li><button type="button" data-lote="${t.code}"><span class="mi">${ico(MIN[p.min].ico)}</span><span><b>Venta ${t.code}</b><small>${esc(buyersOf(p)[t.buyer].name)}, ${qty(t.g, p.min)}</small></span><span class="r"><b class="amt">+ ${cop(t.s.net)}</b><small>${fmtDate(t.date)}</small></span></button></li>`).join('');
 function renderHome() {
   const p = pf();
   $('avIni').textContent = p.ini;
+  $('hVendI').setAttribute('href', '#i-' + MIN[p.min].ico);
   $('hola').textContent = 'Hola, ' + p.first;
   $('saldo').textContent = cop(saldo(p));
   $('hCupo').textContent = cop(cupoOf(p));
@@ -957,7 +1052,7 @@ function renderHome() {
     $('hFondoN').textContent = 'Cada venta aporta el 3 % y tres cuartas partes son tuyas. Con cierre certificado, lo que sobra vuelve a ti.';
   } else {
     $('hFondoL').hidden = true; $('hFondo').hidden = true;
-    $('hFondoN').textContent = 'No aplica: el barequeo no tiene título ni obligación de cierre. Puedes ahorrar por tu cuenta.';
+    $('hFondoN').textContent = 'No aplica: la minería de subsistencia no tiene título ni obligación de cierre. Puedes ahorrar por tu cuenta.';
   }
   $('hMov').innerHTML = movHTML(p, p.sales.slice(0, 3));
   $('pIni').textContent = p.ini; $('pName').textContent = p.name; $('pSub').textContent = p.role + ', ' + p.sub;
@@ -970,15 +1065,23 @@ function renderAll() {
   if (!$('s-aliados').hidden) renderPanel();
 }
 
+function renderBuyers() {
+  $('buyers').innerHTML = buyersOf(pf()).map((b, i) => `<label class="opt"><input type="radio" name="buyer" value="${i}"${i ? '' : ' checked'}><span><b>${b.name}</b><small${b.ok ? '' : ' class="bad"'}>${b.ok ? 'RUCOM vigente' : 'Sin RUCOM: no se le puede vender'}</small></span></label>`).join('');
+}
 function setProfile(k) {
   if (!PROF[k]) return;
   cur = k;
-  const p = pf();
+  const p = pf(), mi = MIN[p.min];
+  renderBuyers();
   $('g').value = p.inp.g; $('p').value = p.inp.price; $('loan').checked = p.inp.loan;
   $('pReg').value = p.P.reg; $('pFon').value = p.P.fon; $('pCuo').value = p.P.cuo;
   $('pFon').disabled = p.kind !== 'titular';
+  $('vT').textContent = 'Vender ' + mi.n.toLowerCase();
+  $('gU').textContent = mi.ul;
+  $('g').setAttribute('aria-label', 'Cantidad en ' + mi.ul);
+  $('pL').textContent = 'Precio ' + deLa(p.min);
+  $('pN').innerHTML = PNOTE[p.min];
   $('whoV').textContent = 'Como ' + p.name + ', ' + p.role.toLowerCase() + '. Simulación con casos de ejemplo.';
-  $('otroT').textContent = k === 'luis' ? 'Probar con Rosa, barequera' : 'Volver a Luis, minero con título';
   renderAll();
 }
 
@@ -1010,13 +1113,13 @@ function toast(m) {
 const SHEETS = {
   movimientos: () => ['Movimientos', `<p class="sub">Ventas de este mes, con montos de ejemplo. Toca una para ver su liquidación.</p><ul class="mov">${movHTML(pf(), pf().sales)}</ul>`],
   lote: code => { const p = pf(), t = p.sales.find(x => x.code === code); return t ? ['Liquidación ' + code, ticketHTML(t, p, false)] : null; },
-  breb: () => { const p = pf(); return ['Tu llave Bre‑B', `<p>Con tu llave, el comprador te paga al instante desde cualquier banco o billetera, a cualquier hora. La plata llega ya repartida: regalías, ${p.kind === 'titular' ? 'fondo de cierre, ' : ''}cuota del crédito y lo tuyo.</p><div class="key">${ico('key')}<span><b>Celular terminado en ${p.tel}</b><small>Llave de ejemplo</small></span></div><p class="note">Bre‑B es el sistema de pagos inmediatos del Banco de la República: más de 36 millones de usuarios y 245 entidades.</p>`]; },
-  certificados: () => { const p = pf(); return ['Certificados de origen', `<p class="sub">Cada lote lleva su certificado de origen y el código de trazabilidad de la ANM. Códigos de ejemplo.</p><ul class="lst">${p.sales.map(t => `<li><span class="mi">${ico('doc')}</span><span><b>${t.code}, ${gr(t.g)}</b><small>${trz(t.n)}, ${esc(BUYERS[t.buyer].name)}</small></span></li>`).join('')}</ul>`]; },
-  reparto: () => ['Cómo se reparte cada venta', `<p>El comprador paga una sola vez y la plataforma reparte el pago antes de girarlo: regalías, ahorro para el cierre de la mina, cuota del crédito y lo que le queda al minero.</p><div class="rc">${exampleHTML()}</div><p class="note">Ejemplo de un minero con título y crédito activo. En la pestaña Vender puedes cambiar los gramos y el precio.</p>`],
-  fondo: () => { const p = pf(), f = fundOf(p); return ['Fondo de cierre', `<p>Es la propuesta que la APMC llevó al Congreso Nacional de Minería Regenerativa de Ibagué: el 3 % de la producción se liquida con las regalías; el 75 % va a una subcuenta a nombre del título y el 25 % a una bolsa solidaria para minas abandonadas. Si el minero cierra bien su mina, lo que sobra vuelve a él.</p><div class="sbar"><span class="c-fon" style="width:75%"></span><span class="c-bol" style="width:25%"></span></div>${p.kind === 'titular' ? `<dl class="dl"><dt>Tu subcuenta</dt><dd class="num">${cop(f * 0.75)}</dd><dt>Bolsa solidaria</dt><dd class="num">${cop(f * 0.25)}</dd></dl>` : '<p class="note">Rosa es barequera: el barequeo no tiene título ni obligación de cierre.</p>'}<p class="note">Todavía es una propuesta, no una norma; mientras tanto puede funcionar como ahorro voluntario.</p>`]; },
+  breb: () => { const p = pf(); return ['Tu llave Bre‑B', `<p>Con tu llave, el comprador te paga al instante desde cualquier banco o billetera, a cualquier hora. El pago llega ya repartido: regalías, ${p.kind === 'titular' ? 'fondo de cierre, ' : ''}cuota del crédito y lo tuyo.</p><div class="key">${ico('key')}<span><b>Celular terminado en ${p.tel}</b><small>Llave de ejemplo</small></span></div><p class="note">Bre‑B es el sistema de pagos inmediatos del Banco de la República: más de 36 millones de usuarios y 245 entidades.</p>`]; },
+  certificados: () => { const p = pf(); return ['Certificados de origen', `<p class="sub">Cada lote lleva su certificado de origen y el código de trazabilidad de la ANM. Códigos de ejemplo.</p><ul class="lst">${p.sales.map(t => `<li><span class="mi">${ico('doc')}</span><span><b>${t.code}, ${qty(t.g, p.min)}</b><small>${trz(t.n)}, ${esc(buyersOf(p)[t.buyer].name)}</small></span></li>`).join('')}</ul>`]; },
+  reparto: () => ['Cómo se reparte cada venta', `<p>El comprador paga una sola vez y la plataforma reparte el pago antes de girarlo: las regalías del mineral, ahorro para el cierre de la mina, cuota del crédito y lo que le queda al minero.</p><div class="rc">${exampleHTML(pf().min)}</div><p class="note">Ejemplo de un minero con título y crédito activo. En la pestaña Vender puedes cambiar la cantidad y el precio.</p>`],
+  fondo: () => { const p = pf(), f = fundOf(p); return ['Fondo de cierre', `<p>Es la propuesta que la APMC llevó al Congreso Nacional de Minería Regenerativa de Ibagué: el 3 % de la producción se liquida con las regalías; el 75 % va a una subcuenta a nombre del título y el 25 % a una bolsa solidaria para minas abandonadas. Si el minero cierra bien su mina, lo que sobra vuelve a él.</p><div class="sbar"><span class="c-fon" style="width:75%"></span><span class="c-bol" style="width:25%"></span></div>${p.kind === 'titular' ? `<dl class="dl"><dt>Tu subcuenta</dt><dd class="num">${cop(f * 0.75)}</dd><dt>Bolsa solidaria</dt><dd class="num">${cop(f * 0.25)}</dd></dl>` : '<p class="note">' + p.first + ' trabaja en minería de subsistencia: no tiene título ni obligación de cierre.</p>'}<p class="note">Todavía es una propuesta, no una norma; mientras tanto puede funcionar como ahorro voluntario.</p>`]; },
   perfiles: () => ['Cambiar de perfil', `<p class="sub">Mira la app como uno de los mineros de ejemplo.</p><div class="opts">${Object.values(PROF).map(p => `<label class="opt"><input type="radio" name="perfil" value="${p.k}"${p.k === cur ? ' checked' : ''}><span><b>${p.name}</b><small>${p.role}, ${p.sub}</small></span></label>`).join('')}</div>`,
     el => el.querySelectorAll('input[name=perfil]').forEach(r => r.addEventListener('change', () => { setProfile(r.value); closeSheet(); toast('Ahora ves la app como ' + pf().first + '.'); }))],
-  controles: () => ['Controles contra el lavado', `<ul class="checks"><li><span class="ck">${ico('check')}</span><span>Solo entra plata de compradores con RUCOM vigente.</span></li><li><span class="ck">${ico('check')}</span><span>Cada pago va atado a un lote con certificado de origen y código de trazabilidad de la ANM.</span></li><li><span class="ck">${ico('check')}</span><span>Lo vendido tiene que cuadrar con la capacidad de la mina, y la ubicación se cruza con el polígono del título.</span></li><li><span class="ck">${ico('check')}</span><span>Para barequeros, el tope es de 35 g al mes y 420 g al año (Resolución 40103 de 2017): lo que pase de 420 se bloquea.</span></li><li><span class="ck">${ico('check')}</span><span>Si algo no cuadra, la venta queda en revisión. Los reportes a la UIAF los hace la entidad financiera aliada.</span></li></ul>`]
+  controles: () => ['Controles contra el lavado', `<ul class="checks"><li><span class="ck">${ico('check')}</span><span>Solo entra dinero de compradores con RUCOM vigente, el registro de comercializadores de minerales.</span></li><li><span class="ck">${ico('check')}</span><span>Cada pago va atado a un lote con certificado de origen y código de trazabilidad.</span></li><li><span class="ck">${ico('check')}</span><span>Lo vendido tiene que cuadrar con la capacidad de la mina, y la ubicación se cruza con el polígono del título.</span></li><li><span class="ck">${ico('check')}</span><span>La minería de subsistencia tiene topes por mineral (Resolución 40103 de 2017), como 35 g de oro al mes y 420 al año, o 50 quilates de esmeralda al mes y 600 al año: lo que pase del tope del año se bloquea.</span></li><li><span class="ck">${ico('check')}</span><span>Si algo no cuadra, la venta queda en revisión. Los reportes a la UIAF los hace la entidad financiera aliada.</span></li></ul>`]
 };
 function openNamed(name, arg) {
   const f = SHEETS[name], r = f && f(arg);
@@ -1037,16 +1140,17 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet()
 const log = $('log');
 const C = {flow: null, step: null, d: {}, hist: [], busy: false, kind: 'titular', sim: null, timers: [], gen: 0, ctl: null, noTools: false};
 const NOS = 'Saber más de nosotros';
-const FAQL = {credito: '¿Cómo funciona el crédito?', lavado: '¿Y el lavado de activos?', fondo: '¿Qué es el fondo de cierre?', banco: '¿Es un banco?', costo: '¿Cuánto cuesta?', datos: '¿Qué pasa con mis datos?', invertir: '¿Por qué invertir?', quien: '¿Quién está detrás?'};
+const FAQL = {minerales: '¿Qué minerales atienden?', credito: '¿Cómo funciona el crédito?', lavado: '¿Y el lavado de activos?', fondo: '¿Qué es el fondo de cierre?', banco: '¿Es un banco?', costo: '¿Cuánto cuesta?', datos: '¿Qué pasa con mis datos?', invertir: '¿Por qué invertir?', quien: '¿Quién está detrás?'};
 const FAQ = {
+  minerales: 'Todos. Atendemos a la pequeña y mediana minería legal de cualquier mineral: oro, plata y platino; esmeraldas y otras piedras preciosas; carbón; cobre, níquel, coltán, tierras raras y demás minerales críticos; y materiales de construcción, como arenas, gravas y arcillas. Cada venta se reparte con las regalías que fija la ley para su mineral, del 1 % en los materiales de construcción al 12 % en el níquel. Empezamos en Colombia, con un piloto en Tolima, y queremos llegar a toda América Latina.',
   credito: 'La entidad aliada presta con base en tu expediente: meses con ventas, volumen, coherencia con tu mina y antigüedad. La cuota se descuenta de cada venta antes de girarte, como una libranza, así que no tienes que ir a pagar. En la simulación, el cupo sugerido es la mitad de lo que vendes en un mes promedio.',
-  lavado: 'La plata solo entra desde compradores con RUCOM vigente, cada pago va atado a un lote con certificado de origen y lo vendido tiene que cuadrar con la capacidad de la mina. A un barequero no le pasan ventas por encima de 420 gramos al año. Si algo no cuadra, la venta queda en revisión, y los reportes a la UIAF los hace la entidad financiera aliada, como exige la ley.',
+  lavado: 'El dinero solo entra desde compradores con RUCOM vigente, cada pago va atado a un lote con certificado de origen y lo vendido tiene que cuadrar con la capacidad de la mina. A un minero de subsistencia no le pasan ventas por encima de su tope del año, como 420 gramos de oro o 600 quilates de esmeralda. Si algo no cuadra, la venta queda en revisión, y los reportes a la UIAF los hace la entidad financiera aliada, como exige la ley.',
   fondo: 'Es la propuesta que la APMC llevó al congreso de Ibagué: el 3 % de la producción se liquida con las regalías; el 75 % va a una subcuenta a nombre de tu título y el 25 % a una bolsa solidaria para minas abandonadas. Si cierras bien tu mina, lo que sobra vuelve a ti. Todavía es una propuesta, no una norma; mientras tanto puede funcionar como ahorro voluntario.',
-  banco: 'No. No recibimos depósitos ni prestamos plata propia. La cuenta y el crédito los pone una entidad vigilada por la Superfinanciera, como un banco o una cooperativa. Nosotros verificamos al minero, registramos cada venta y armamos el expediente.',
+  banco: 'No. No recibimos depósitos ni prestamos dinero propio. La cuenta y el crédito los pone una entidad vigilada por la Superfinanciera, como un banco o una cooperativa. Nosotros verificamos al minero, registramos cada venta y armamos el expediente.',
   costo: 'Para el minero, registrarse no cuesta. Pagan el comprador, por cada lote que recibe con el origen probado, y la entidad financiera, por cada cliente que le llega verificado.',
   datos: 'Se piden los datos mínimos, se guardan cifrados y nunca se publican ni se listan por zona. Solo se reporta lo que exige la ley, a través de la entidad aliada, y siempre con tu autorización, como manda la Ley 1581 de 2012.',
   quien: 'Quilate lo lidera Juan David Pachón Moya, ingeniero industrial. Cofundó Tecompro.co, una plataforma de pagos digitales para micronegocios, y PriceX, un comparador de precios. Su LinkedIn y su GitHub están en la pestaña Nosotros.',
-  invertir: 'Porque el problema es grande y medible: el 75 % de la minería de oro de aluvión no tiene autorización y solo una cuarta parte de las regalías del oro tiene un origen rastreable. Las piezas ya existen, como Bre‑B y la trazabilidad de la ANM, y el gremio pidió esta solución en Ibagué. Si pasan 5 toneladas al año por la plataforma, una comisión de 0,5 % deja unos 10.000 millones de pesos, antes del crédito. Los detalles están en la pestaña Nosotros.'
+  invertir: 'Porque el problema es grande y medible: la minería colombiana exportó 16.060 millones de dólares en 2025, pero solo el 21 % de los mineros de subsistencia tenía algún crédito, y en el oro apenas una cuarta parte de las regalías tiene un origen rastreable. Las piezas ya existen, como Bre‑B y la trazabilidad de la ANM, y el gremio pidió esta solución en Ibagué. Si pasan 2 billones de pesos al año por la plataforma, de cualquier mineral, una comisión de 0,5 % deja unos 10.000 millones de pesos, antes del crédito. Los detalles están en la pestaña Nosotros.'
 };
 const KEYS = [
   ['lavado', /lav|ilegal|ilicit|sucio|uiaf|sarlaft/],
@@ -1056,68 +1160,75 @@ const KEYS = [
   ['costo', /cuesta|cobran|tarifa|comision|gratis/],
   ['datos', /dato|privacid|habeas|cifrad/],
   ['invertir', /invert|inversi|negocio|mercado|rentab|escala/],
-  ['quien', /quien (esta|lo lidera|lidera|es el fundador)|fundador|detras del proyecto|linkedin/]
+  ['quien', /quien (esta|lo lidera|lidera|es el fundador)|fundador|detras del proyecto|linkedin/],
+  ['minerales', /\bminerale?s?\b|esmerald|carbon|platino|cobre|niquel|hierro|coltan|tierras raras|critic|arena|grava|arcilla|solo oro|regalia/]
 ];
 const SOBRE = /quienes son|nosotros|video|pitch|de que se trata|conocer el proyecto|que es esto/;
 const asked = new Set();
-const SYS = `Eres Mary, la asistente virtual de la página de Quilate, soluciones financieras para mineros: un proyecto fintech colombiano para la industria minera, en etapa de piloto y enfocado en la pequeña minería de oro. Su logo es una Q con tres barras que crecen, de cobre, plata y oro: los tres metales preciosos más comunes y el crecimiento financiero. Lo lidera Juan David Pachón Moya, ingeniero industrial, cofundador de Tecompro.co (pagos digitales para micronegocios) y de PriceX. Hablas en primera persona y en femenino. Si te preguntan si eres una persona, dices con claridad que eres una asistente virtual. Eslogan: «Bancarizamos a los mineros para regenerar sus territorios».
+const SYS = `Eres Mary, la asistente virtual de la página de Quilate, soluciones financieras para mineros: un proyecto fintech colombiano para la industria minera, en etapa de piloto. Atiende a la pequeña y mediana minería legal de cualquier mineral: oro, plata y platino; esmeraldas y otras piedras preciosas; carbón; cobre, níquel, coltán, tierras raras y demás minerales críticos; y materiales de construcción, como arenas, gravas y arcillas. Empieza en Colombia, con un piloto en Tolima, y quiere llegar a la minería de toda América Latina. Su logo es una Q con tres barras que crecen, de cobre, plata y oro: la riqueza mineral y el crecimiento financiero. Lo lidera Juan David Pachón Moya, ingeniero industrial, cofundador de Tecompro.co (pagos digitales para micronegocios) y de PriceX. Hablas en primera persona y en femenino. Si te preguntan si eres una persona, dices con claridad que eres una asistente virtual. Eslogan: «Bancarizamos a los mineros para regenerar sus territorios».
 
 Cómo respondes:
 - En español de Colombia, cercano y claro, como si le hablaras a un minero o a un posible aliado. Palabras sencillas; si usas un término técnico, lo explicas en la misma frase.
 - Entre dos y cinco frases, en texto plano: sin markdown, sin viñetas, sin asteriscos y sin enlaces.
-- Solo con los datos de esta ficha. Si algo no está, lo dices y sugieres escribirle al equipo. No inventas cifras, aliados, tasas de interés ni fechas.
-- Si preguntan cuánto les llega por vender cierta cantidad de oro, usas la herramienta simular_venta y das el neto; no haces la cuenta de memoria.
-- La app de la página es una simulación: personas, asociaciones, compradores y títulos son casos de ejemplo, y las validaciones y los pagos están simulados. Lo dices si preguntan si ya funciona o por un caso concreto.
+- Solo con los datos de esta ficha. Si algo no está, lo dices y sugieres escribirle al equipo. No inventas cifras, precios, aliados, tasas de interés ni fechas.
+- Si preguntan cuánto les llega por una venta de cualquier mineral, usas la herramienta simular_venta y das el neto; no haces la cuenta de memoria. Para el oro, si no dicen el precio, la herramienta usa la referencia de 400.000 pesos el gramo; para los demás minerales, pides el precio antes de usarla.
+- La app de la página es una simulación: personas, asociaciones, compradores, títulos y precios son casos de ejemplo, y las validaciones y los pagos están simulados. Lo dices si preguntan si ya funciona o por un caso concreto.
 - No das asesoría legal, tributaria ni financiera personalizada: orientas en general y recomiendas un profesional.
-- Si piden ayuda para esquivar controles, vender oro sin origen o lavar dinero, te niegas en una frase y explicas que la plataforma existe para lo contrario.
+- Si piden ayuda para esquivar controles, vender minerales sin origen o lavar dinero, te niegas en una frase y explicas que la plataforma existe para lo contrario.
 
 Ficha:
-Qué es: el canal de pagos y trazabilidad entre compradores de oro verificados y mineros legales o en formalización. Cada venta queda atada a un lote con certificado de origen; el pago llega al instante por Bre‑B y se reparte solo en regalías, aporte al fondo de cierre, cuota del crédito y neto para el minero. Ese historial arma un expediente para que una entidad financiera aliada le abra la cuenta y le preste.
-Qué no es: no es un banco, no recibe depósitos ni presta plata propia. La cuenta y el crédito los pone una entidad vigilada por la Superintendencia Financiera (banco, cooperativa, compañía de financiamiento o SEDPE). Recibir plata del público sin licencia es captación ilegal.
+Qué es: el canal de pagos y trazabilidad entre compradores de minerales verificados y mineros legales o en formalización. Cada venta queda atada a un lote con certificado de origen; el pago llega al instante por Bre‑B y se reparte solo en regalías, aporte al fondo de cierre, cuota del crédito y neto para el minero. Ese historial arma un expediente para que una entidad financiera aliada le abra la cuenta y le preste.
+Qué no es: no es un banco, no recibe depósitos ni presta dinero propio. La cuenta y el crédito los pone una entidad vigilada por la Superintendencia Financiera (banco, cooperativa, compañía de financiamiento o SEDPE). Recibir dinero del público sin licencia es captación ilegal.
 Ruta: meses 0 a 6 sin licencia financiera (expediente, registro de ventas y pagos por Bre‑B a cuentas que ya existen; cobra al comprador por lote trazado y a la entidad por cliente verificado); meses 6 a 24 con un aliado regulado (cuenta y crédito del aliado dentro de la app, cuota cobrada en cada venta, comisión por pago y parte del margen del crédito); año 3 en adelante, licencia propia solo si el volumen la justifica. Nequi operó años dentro de Bancolombia y se independizó en septiembre de 2026.
 Para el minero, registrarse no cuesta.
-Controles contra el lavado: solo entra plata de compradores con RUCOM vigente; cada pago va atado a un lote con certificado de origen y código de trazabilidad de la ANM; lo vendido debe cuadrar con la capacidad de la mina; para barequeros y mineros de subsistencia el tope es de 35 gramos al mes y 420 al año (Resolución 40103 de 2017) y el sistema bloquea lo que pase de 420 al año; la ubicación se cruza con el polígono del título; hay oficial de cumplimiento y los reportes a la UIAF los hace la entidad aliada.
+Regalías por mineral (Ley 141 de 1994, modificada por la Ley 756 de 2002), sobre el valor en boca de mina: oro y plata, 4 % (el oro de aluvión en contratos de concesión, 6 %); platino, 5 %; esmeraldas y demás piedras preciosas, 1,5 %; carbón, 5 % si la mina saca menos de 3 millones de toneladas al año y 10 % si saca más; níquel, 12 %; hierro, cobre y demás metálicos, 5 %; sal, 12 %; minerales radiactivos, 10 %; no metálicos, 3 %; calizas, yesos, arcillas, gravas y demás materiales de construcción, 1 %.
+Minería de subsistencia (Resolución 40103 de 2017): sin título, a cielo abierto e inscrita en Génesis; solo cubre metales preciosos, piedras preciosas y semipreciosas, arenas y gravas de río y arcillas. El carbón y los demás minerales siempre van con título. Topes: metales preciosos, 35 gramos al mes y 420 al año; esmeraldas, 50 quilates al mes y 600 al año; morrallas y piedras semipreciosas, 1.000 quilates al mes y 12.000 al año; arenas y gravas de río, 120 metros cúbicos al mes y 1.440 al año; arcillas, 80 toneladas al mes y 960 al año.
+Controles contra el lavado: solo entra dinero de compradores con RUCOM vigente, el registro de comercializadores de minerales; cada pago va atado a un lote con certificado de origen y código de trazabilidad; lo vendido debe cuadrar con la capacidad de la mina; los topes de subsistencia se aplican por mineral y el sistema bloquea lo que pase del tope del año; la ubicación se cruza con el polígono del título; hay oficial de cumplimiento y los reportes a la UIAF los hace la entidad aliada.
 Crédito: la entidad presta según el expediente (meses con ventas, volumen, coherencia con la mina y antigüedad). La cuota se descuenta de cada venta antes de girar, como una libranza; así lo hacen ENAMI en Chile y Minexx en África. En la simulación, el cupo sugerido es la mitad de lo que vende en un mes promedio.
 Fondos de cierre distritales: propuesta de la APMC en el Congreso Nacional de Minería Regenerativa (Ibagué, 3 y 4 de diciembre de 2026). El 3 % de la producción bruta trimestral se liquida con las regalías y entra a un patrimonio del distrito minero administrado por una fiducia: 75 % a una subcuenta por título y 25 % a una bolsa solidaria para abandonos y pasivos huérfanos. Con cierre certificado, el excedente vuelve al minero. En la simulación presentada, un distrito de 40 títulos cubre 7 cierres por abandono en 15 años y le ahorra al Estado 4.900 millones de pesos. Es una propuesta, no una norma; mientras tanto se puede pilotear como ahorro voluntario.
 Cifras con fuente:
-- 75 % de las 118.410 hectáreas con explotación de oro de aluvión en 2025 no tenía autorización (UNODC y MinEnergía).
-- El oro por canales formales bajó de 68,4 toneladas en 2023 a 57,0 en 2025 (Portafolio).
-- Solo se puede rastrear el origen de una cuarta parte de las regalías del oro (Grupo de Diálogo sobre Minería, en El Colombiano).
+- Las exportaciones mineras de Colombia sumaron 16.060 millones de dólares en 2025, 5 % menos que en 2024 (Asociación Colombiana de Minería).
 - A junio de 2021 había 88.169 mineros de subsistencia inscritos en Génesis, 21 % con algún crédito, y 6.898 titulares, 59 % con algún crédito, sobre todo tarjeta (Banca de las Oportunidades).
+- Oro: el 75 % de las 118.410 hectáreas con explotación de oro de aluvión en 2025 no tenía autorización (UNODC y MinEnergía); el oro por canales formales bajó de 68,4 toneladas en 2023 a 57,0 en 2025 (Portafolio); solo se puede rastrear el origen de una cuarta parte de las regalías del oro (Grupo de Diálogo sobre Minería, en El Colombiano).
+- Esmeraldas: Colombia exporta cerca del 95 % de las que produce, unos 3,8 millones de quilates al año, y en 2025 vendió afuera unos 116 millones de dólares (Fedesmeraldas).
+- Carbón: la producción bajó de unos 68 millones de toneladas en 2022 a unos 51 millones en 2025, y las exportaciones de carbón y coque, de 12.000 millones de dólares a menos de 5.000 millones (Fenalcarbón). La caída pone en riesgo más de 25.000 empleos directos y unos 100.000 indirectos. Cundinamarca, Boyacá, Norte de Santander y Córdoba tienen cerca de 900 títulos de pequeña y mediana minería de carbón.
+- Minerales críticos: Colombia tiene 17 grupos de minerales estratégicos y en 2026 la ANM propuso ampliarlos a 28, con el litio, el uranio y algunas tierras raras; el DNP y MinEnergía preparan un CONPES de minerales estratégicos y críticos para 2026 a 2032.
 - Bre‑B, los pagos inmediatos del Banco de la República, suma más de 36 millones de usuarios y 245 entidades, más de 172 de ellas cooperativas.
 - La ANM habilitó en diciembre de 2025 seis operadores de trazabilidad; la plataforma nacional arrancó su piloto en mayo de 2026 con registro voluntario.
 - Bancóldex y MinEnergía abrieron en 2025 una línea de 30.000 millones para mipymes mineras.
-- Por cliente, un pequeño minero con título puede tener entre 60 y 600 veces el saldo de un usuario promedio de Nequi (supuestos: oro a 400.000 pesos el gramo y un saldo de la mitad de lo que vende en el mes). Pero son miles de clientes, no millones: el negocio está en el flujo. Si pasan 5 toneladas al año por la plataforma, son unos 2 billones de pesos, y una comisión de 0,5 % deja unos 10.000 millones al año, antes del crédito.
+- Por cliente, un pequeño minero con título puede tener entre 60 y 600 veces el saldo de un usuario promedio de Nequi (supuesto: un saldo de la mitad de lo que vende en el mes, de cualquier mineral). Pero son miles de clientes, no millones: el negocio está en el flujo. Si pasan 2 billones de pesos al año por la plataforma, una comisión de 0,5 % deja unos 10.000 millones al año, antes del crédito.
 - En Segovia, el 45 % de la producción de Aris Mining viene de asociaciones de pequeña minería.
-- Fairmined paga un premio de 4 dólares por gramo; el Fairmined Ecológico, sin químicos tóxicos y con restauración, paga 6.
+- En el oro, Fairmined paga un premio de 4 dólares por gramo; el Fairmined Ecológico, sin químicos tóxicos y con restauración, paga 6.
 - Minexx registra, traza, paga y presta a pequeños mineros en Ruanda, Congo y Ghana; recibió 20 millones de dólares en 2025 y anunció expansión a América Latina.
 - ENAMI, en Chile, compra mineral a pequeños productores y les presta; tiene 990 productores empadronados.
 - Perú tiene unos 500.000 mineros informales y su producción representó cerca de 11.000 millones de dólares en exportaciones en 2025; su registro de formalización vence el 31 de diciembre de 2026.
-Lo regenerativo se mide en pesos ahorrados para el cierre, hectáreas restauradas verificadas por satélite, gramos con certificado de origen y oro con premio por minería responsable.
-Piloto de 12 semanas: 20 a 50 mineros de una asociación en Tolima, un comprador que ya les compra y una entidad financiera que evalúe los expedientes. Se mide qué porcentaje de expedientes se aprueba y en cuántos días, los gramos con pago trazable, el ahorro para el cierre y cuántos mineros siguen al segundo y tercer mes.
-Qué busca el equipo: asociaciones mineras para el piloto, un comprador con RUCOM, una entidad financiera o cooperativa aliada, un cofundador de cumplimiento financiero, otro con años de campo minero, e inversión pre-semilla cuando el piloto tenga métricas.
+Lo regenerativo se mide en pesos ahorrados para el cierre, hectáreas restauradas verificadas por satélite, ventas con certificado de origen y premios por minería responsable, como Fairmined en el oro.
+Piloto de 12 semanas: 20 a 50 mineros de una asociación en Tolima, un comprador que ya les compra y una entidad financiera que evalúe los expedientes. Se mide qué porcentaje de expedientes se aprueba y en cuántos días, las ventas con pago trazable, el ahorro para el cierre y cuántos mineros siguen al segundo y tercer mes.
+Qué busca el equipo: asociaciones mineras de cualquier mineral para el piloto, compradores con RUCOM, una entidad financiera o cooperativa aliada, un cofundador de cumplimiento financiero, otro con años de campo minero, e inversión pre-semilla cuando el piloto tenga métricas.
 Datos personales: se piden los mínimos, se guardan cifrados y nunca se publican ni se listan por zona; se tratan con autorización del titular, como manda la Ley 1581 de 2012.
-La página es una app de ejemplo con cinco pestañas: Inicio (cuenta, crédito, fondo de cierre y ventas de un minero de ejemplo), Vender (simulador de una venta con sus controles), Crédito (expediente con puntaje y cupo), Mary (este chat) y Nosotros (el proyecto, el video de un minuto, las cifras con fuentes, el modelo de negocio y el fundador). Desde el perfil se cambia entre dos mineros de ejemplo, Luis Carvajal, titular, y Rosa Elena Díaz, barequera, y se ven las vistas de aliados: comprador, entidad financiera y fondo de cierre.`;
+La página es una app de ejemplo con cinco pestañas: Inicio (cuenta, crédito, fondo de cierre y ventas de un minero de ejemplo), Vender (simulador de una venta con sus controles), Crédito (expediente con puntaje y cupo), Mary (este chat) y Nosotros (el proyecto, el video de un minuto, para qué minerales sirve, las cifras con fuentes, el modelo de negocio y el fundador). Desde el perfil se cambia entre cuatro mineros de ejemplo: Luis Carvajal, minero de oro con título en Tolima; Rosa Elena Díaz, barequera de oro en Tolima; Marta Rincón, minera de esmeraldas con título en Boyacá, y Jorge Ruiz, minero de carbón con título en Boyacá. También se ven las vistas de aliados: comprador, entidad financiera y fondo de cierre.`;
 
 const TOOLS = [{
   name: 'simular_venta',
-  description: 'Calcula, con las reglas de reparto del proyecto, cómo se reparte una venta de oro: valor bruto, regalías, aporte al fondo de cierre, cuota del crédito y neto para el minero, con alertas por los topes de subsistencia. Úsala siempre que pregunten cuánto les llega por vender una cantidad de gramos.',
+  description: 'Calcula, con las reglas de reparto del proyecto, cómo se reparte una venta de cualquier mineral: valor bruto, las regalías que fija la ley para ese mineral, aporte al fondo de cierre, cuota del crédito y neto para el minero, con alertas por los topes de subsistencia. Úsala siempre que pregunten cuánto les llega por una venta. Para el oro, si no dicen el precio, usa 400.000 pesos el gramo; para los demás minerales, pide el precio antes de usarla.',
   inputSchema: {type: 'object', properties: {
-    gramos: {type: 'number', description: 'Gramos de oro fino que se venden'},
+    mineral: {type: 'string', enum: Object.keys(MIN), description: 'Mineral que se vende: oro, plata, platino, esmeraldas, gemas (otras piedras preciosas y morrallas), carbon, metalicos (cobre, hierro, zinc, coltán, tierras raras y otros), no_metalicos, arenas (arenas y gravas), arcillas o niquel'},
+    cantidad: {type: 'number', description: 'Cantidad en la unidad del mineral: gramos para oro, plata y platino; quilates para esmeraldas y gemas; metros cúbicos para arenas y gravas; toneladas para los demás'},
+    precio_unidad: {type: 'number', description: 'Precio en pesos colombianos por gramo, quilate, metro cúbico o tonelada'},
     credito_activo: {type: 'boolean', description: 'Si tiene un crédito activo cuya cuota se descuenta de la venta'},
-    tipo: {type: 'string', enum: ['titular', 'barequero'], description: 'Titular de pequeña minería o barequero de subsistencia'},
-    precio_gramo: {type: 'number', description: 'Precio por gramo en pesos colombianos; si no lo dicen, 400000'}
-  }, required: ['gramos']},
+    tipo: {type: 'string', enum: ['titular', 'barequero'], description: 'Minero con título o minero de subsistencia (barequeo, chatarreo, guaqueo)'}
+  }, required: ['mineral', 'cantidad']},
   execute: i => {
-    const g = Number(i && i.gramos);
-    if (!(g > 0) || g > 100000) throw new Error('Los gramos deben estar entre 0 y 100.000');
-    const kind = i.tipo === 'barequero' ? 'barequero' : 'titular';
-    const price = Number(i.precio_gramo) > 0 ? Number(i.precio_gramo) : BASE;
-    const P = kind === 'barequero' ? PROF.rosa.P : PROF.luis.P;
-    const s = split(g, price, !!i.credito_activo, P), alertas = [];
-    if (kind === 'barequero' && g > 420) alertas.push('Pasa el tope de 420 g al año: no se puede registrar');
-    else if (kind === 'barequero' && g > 35) alertas.push('Pasa el tope de 35 g al mes: la venta queda en revisión');
-    return {tipo: kind, gramos: g, precio_gramo: cop(price), bruto: cop(s.gross), regalias: cop(s.reg), fondo_cierre: P.fon ? cop(s.fon) : 'no aplica sin título', cuota_credito: s.cuo ? cop(s.cuo) : 'sin crédito activo', neto: cop(s.net), alertas};
+    const m = MIN[i && i.mineral] ? i.mineral : 'oro', mi = MIN[m], q = Number(i && i.cantidad);
+    if (!(q > 0) || q > mi.max) throw new Error('La cantidad debe estar entre 0 y ' + mi.max.toLocaleString('es-CO') + ' ' + mi.pl);
+    const price = Number(i.precio_unidad) > 0 ? Number(i.precio_unidad) : m === 'oro' ? BASE : 0;
+    if (!price) throw new Error('Falta el precio por ' + mi.s + ': pídeselo a la persona');
+    const sub = i.tipo === 'barequero' && !!mi.tope, P = {reg: mi.reg, fon: sub ? 0 : 3, cuo: sub ? 10 : 12};
+    const s = split(q, price, !!i.credito_activo, P), alertas = [];
+    if (sub && q > mi.tope[1]) alertas.push(`Pasa el tope de ${qty(mi.tope[1], m)} al año: no se puede registrar`);
+    else if (sub && q > mi.tope[0]) alertas.push(`Pasa el tope de ${qty(mi.tope[0], m)} al mes: la venta queda en revisión`);
+    if (i.tipo === 'barequero' && !mi.tope) alertas.push('Este mineral no tiene minería de subsistencia: se simuló con título');
+    return {mineral: mi.n, tipo: sub ? 'subsistencia' : 'titular', cantidad: qty(q, m), precio: cop(price) + ' ' + mi.el, regalias_porcentaje: pct(mi.reg), bruto: cop(s.gross), regalias: cop(s.reg), fondo_cierre: P.fon ? cop(s.fon) : 'no aplica sin título', cuota_credito: s.cuo ? cop(s.cuo) : 'sin crédito activo', neto: cop(s.net), alertas};
   }
 }];
 
@@ -1146,12 +1257,34 @@ const parseG = t => {
   const m = s.match(/\d+(\.\d+)?/);
   return m ? parseFloat(m[0]) : 0;
 };
+const sinTildes = t => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+// Un valor en pesos: «250000», «250.000», «250,000», «250 mil», «1,5 millones»
+const parsePesos = t => {
+  const k = sinTildes(t).replace(/(?<![\d.,])\d{1,3}(,\d{3})+(?![\d,])/g, x => x.replace(/,/g, ''));
+  const n = parseG(k);
+  return /\d\s*(millon|millones|mm\b|m\b)/.test(k) ? n * 1e6 : /\d\s*(mil\b|k\b)/.test(k) ? n * 1e3 : n;
+};
+// El mineral y la cantidad de una pregunta libre, como en el chat de WhatsApp (bot/reparto.py)
+function cantidadEn(t) {
+  const k = sinTildes(t), N = '(\\d[\\d.,]*)\\s*';
+  let x = k.match(new RegExp(N + '(g|gr|grs|gramos?)\\b'));
+  if (x) return {m: /platino/.test(k) ? 'platino' : /\bplata\b/.test(k) ? 'plata' : 'oro', q: parseG(x[1])};
+  x = k.match(new RegExp(N + '(quilates?|kilates?|ct|cts)\\b'));
+  if (x && !/\boro\b/.test(k)) return {m: /gema|morralla|semiprecios/.test(k) && !/esmerald/.test(k) ? 'gemas' : 'esmeraldas', q: parseG(x[1])};
+  x = k.match(new RegExp(N + '(toneladas?|ton|t)\\b'));
+  if (x) {
+    const m = /carbon/.test(k) ? 'carbon' : /arcilla/.test(k) ? 'arcillas' : /niquel/.test(k) ? 'niquel' : /fosfat|baritina|talco|no metalic/.test(k) ? 'no_metalicos' : /cobre|hierro|zinc|coltan|tierras raras|metalic/.test(k) ? 'metalicos' : '';
+    return m ? {m, q: parseG(x[1])} : null;
+  }
+  x = k.match(new RegExp(N + '(m3|m³|metros? cubicos?)'));
+  return x ? {m: 'arenas', q: parseG(x[1])} : null;
+}
 
 function welcome() {
-  bot('Hola, soy Mary, asistente virtual de Quilate, soluciones financieras para mineros. ¿En qué te puedo ayudar?', [NOS, 'Simular una venta', 'Ver el registro', FAQL.credito, FAQL.lavado]);
+  bot('Hola, soy Mary, asistente virtual de Quilate, soluciones financieras para mineros. ¿En qué te puedo ayudar?', [NOS, 'Simular una venta', 'Ver el registro', FAQL.minerales, FAQL.credito]);
 }
 function aboutUs() {
-  bot('Quilate es un proyecto de soluciones financieras para la pequeña minería de oro. Nació en el Congreso Nacional de Minería Regenerativa, en Ibagué, en diciembre de 2026. Queremos que cada minero legal cobre su oro al instante y con soporte, ahorre para el cierre de su mina y arme el historial que le abre el crédito. Mira Quilate en un minuto:');
+  bot('Quilate es un proyecto de soluciones financieras para la pequeña y mediana minería de cualquier mineral: oro, plata, esmeraldas, carbón, minerales críticos y materiales de construcción. Nació en el Congreso Nacional de Minería Regenerativa, en Ibagué, en diciembre de 2026. Queremos que cada minero legal cobre lo que vende al instante y con soporte, ahorre para el cierre de su mina y arme el historial que le abre el crédito. Empezamos con un piloto en Tolima y queremos llegar a toda América Latina. Mira Quilate en un minuto:');
   const v = mk('figure', 'vcard');
   v.innerHTML = '<video src="video-1min.mp4" poster="portada.jpg" controls playsinline preload="none"></video>';
   log.appendChild(v);
@@ -1159,8 +1292,33 @@ function aboutUs() {
   bot('Lo lidera Juan David Pachón Moya, ingeniero industrial, cofundador de Tecompro.co y PriceX. Su LinkedIn y su GitHub están en la pestaña Nosotros.', ['Ver el registro', 'Simular una venta', FAQL.invertir]);
 }
 function startReg() { C.flow = 'reg'; C.step = 'name'; C.d = {}; bot('Te muestro cómo es el registro de un minero, como simulación. ¿Cómo te llamas?'); focusIn(); }
-function startSim() { C.flow = 'sim'; C.step = 'g'; C.d = {}; bot('¿Cuántos gramos de oro fino vas a vender?', ['10 g', '28 g', '60 g']); }
 const KIND_CHIPS = ['Con título minero', 'Barequeo o subsistencia', 'En formalización'];
+const SIM_MIN = ['Oro', 'Plata', 'Esmeraldas', 'Carbón', 'Otro mineral'];
+const MAS_MIN = ['Platino', 'Otras gemas', 'Metálicos y críticos', 'Otros no metálicos', 'Arenas y gravas', 'Arcillas', 'Níquel'];
+const SUB_MIN = ['Oro', 'Plata', 'Esmeraldas', 'Arenas y gravas', 'Otro mineral'];
+const SUB_MAS = ['Platino', 'Otras gemas', 'Arcillas'];
+const PERS = {esmeraldas: 'marta', carbon: 'jorge'};
+const cuantos = m => MIN[m].el.startsWith('la ') ? '¿Cuántas' : '¿Cuántos';
+const nomMin = m => m === 'esmeraldas' ? 'esmeraldas' : MIN[m].t;
+function minDe(t) {
+  const k = norm(t), m = Object.keys(MIN).find(x => norm(MIN[x].n) === k);
+  if (m) return m;
+  return /esmerald/.test(k) ? 'esmeraldas' : /gema|morralla/.test(k) ? 'gemas' : /carbon/.test(k) ? 'carbon' : /platino/.test(k) ? 'platino'
+    : /plata/.test(k) ? 'plata' : /\boro\b/.test(k) ? 'oro' : /niquel/.test(k) ? 'niquel' : /no metalic|fosfat|baritina|talco/.test(k) ? 'no_metalicos'
+    : /cobre|hierro|zinc|coltan|tierras raras|critic|metalic/.test(k) ? 'metalicos' : /arena|grava/.test(k) ? 'arenas' : /arcilla/.test(k) ? 'arcillas' : '';
+}
+function startSim(m) {
+  C.flow = 'sim'; C.d = {};
+  if (typeof m === 'string' && MIN[m]) { C.d.m = m; return askQty(); }
+  C.step = 'm';
+  bot('¿Qué mineral vas a vender?', SIM_MIN);
+}
+function askQty() {
+  const m = C.d.m, mi = MIN[m];
+  C.step = 'q';
+  bot(`${cuantos(m)} ${mi.pl} de ${mi.t} vas a vender?`, [mi.ej / 2, mi.ej, mi.ej * 2].map(x => qty(x, m)));
+}
+function askLoan() { C.step = 'loan'; bot('¿Tienes un crédito activo?', ['Sí', 'No']); }
 
 const FLOW = {
   reg(t) {
@@ -1173,44 +1331,66 @@ const FLOW = {
     }
     if (C.step === 'kind') {
       const k = norm(t);
-      const kind = /titul/.test(k) ? 'titular' : /bareq|subsist|chatarr/.test(k) ? 'barequero' : /formaliz|reserva|subcontrat|solicitud|legaliz/.test(k) ? 'formal' : '';
+      const kind = /titul/.test(k) ? 'titular' : /bareq|subsist|chatarr|guaq/.test(k) ? 'barequero' : /formaliz|reserva|subcontrat|solicitud|legaliz/.test(k) ? 'formal' : '';
       if (!kind) return bot('Elige una de estas opciones:', KIND_CHIPS);
-      C.d.kind = kind; C.step = 'doc';
-      if (kind === 'titular') { bot('Escribe el código de tu título minero. Para probar, usa este:', ['TOL-0042']); return focusIn(); }
-      if (kind === 'barequero') return bot('¿En qué municipio estás inscrito como barequero?', ['Ataco', 'Chaparral']);
+      C.d.kind = kind; C.step = 'min';
+      return bot('¿Qué mineral explotas?', kind === 'barequero' ? SUB_MIN : SIM_MIN);
+    }
+    if (C.step === 'min') {
+      const sub = C.d.kind === 'barequero', m = minDe(t);
+      if (!m) return /^otro/.test(norm(t)) ? bot('¿Cuál?', sub ? SUB_MAS : MAS_MIN) : bot('Elige uno de estos:', sub ? SUB_MIN : SIM_MIN);
+      if (sub && !MIN[m].tope) return bot('La minería de subsistencia no cubre ese mineral: necesita título. Elige uno de estos:', SUB_MIN);
+      C.d.m = m; C.step = 'doc';
+      if (C.d.kind === 'titular') { bot('Escribe el código de tu título minero. Para probar, usa este:', ['TOL-0042']); return focusIn(); }
+      if (sub) return bot('¿En qué municipio estás inscrito como minero de subsistencia?', ['Ataco', 'Chaparral']);
       return bot('¿En qué va tu trámite?', ['Área de reserva especial', 'Subcontrato de formalización', 'Solicitud de legalización']);
     }
     if (C.step === 'doc') {
       C.d.doc = t.slice(0, 60); C.step = 'geo';
-      return bot(C.d.kind === 'barequero' ? 'Comparte la ubicación del sitio donde barequeas y una foto del trabajo.' : 'Comparte la ubicación de la bocamina y una foto del frente de trabajo.', ['Compartir ubicación y foto']);
+      return bot(C.d.kind === 'barequero' ? 'Comparte la ubicación del sitio donde trabajas y una foto del trabajo.' : 'Comparte la ubicación de la bocamina y una foto del frente de trabajo.', ['Compartir ubicación y foto']);
     }
     if (C.step === 'geo') { C.flow = null; return verify(); }
   },
   sim(t) {
-    if (C.step === 'g') {
-      const g = parseG(t);
-      if (!(g > 0)) return bot('Escríbeme solo el número de gramos, por ejemplo 28.');
-      if (g > 5000) return bot('Eso ya es mediana minería; la simulación llega hasta 5.000 gramos.');
-      C.d.g = g; C.step = 'loan';
-      return bot('¿Tienes un crédito activo?', ['Sí', 'No']);
+    if (C.step === 'm') {
+      const m = minDe(t);
+      if (!m) return /^otro/.test(norm(t)) ? bot('¿Cuál?', MAS_MIN) : bot('Elige uno de estos:', SIM_MIN);
+      C.d.m = m;
+      return askQty();
+    }
+    if (C.step === 'q') {
+      const m = C.d.m, mi = MIN[m], q = parseG(t);
+      if (!(q > 0)) return bot(`Escríbeme solo el número de ${mi.pl}, por ejemplo ${mi.ej}.`);
+      if (q > mi.max) return bot(`En esta simulación llego hasta ${mi.max.toLocaleString('es-CO')} ${mi.pl}. Escríbeme una cantidad menor.`);
+      C.d.q = q;
+      if (m === 'oro') { C.d.p = BASE; return askLoan(); }
+      C.step = 'p';
+      return bot(`¿A cuánto te pagan ${mi.el} de ${mi.t}? Escríbeme el valor en pesos.`);
+    }
+    if (C.step === 'p') {
+      const pr = parsePesos(t);
+      if (!(pr >= 1)) return bot('Escríbeme el valor en pesos con números, por ejemplo 250000 o 250 mil.');
+      if (pr > 1e9) return bot(`Ese valor parece el total de la venta. Escríbeme lo que te pagan por ${unaU(C.d.m)}, en pesos.`);
+      C.d.p = pr;
+      return askLoan();
     }
     if (C.step === 'loan') {
       const k = norm(t), loan = /^s/.test(k) ? true : /^no/.test(k) ? false : null;
       if (loan === null) return bot('Respóndeme sí o no.', ['Sí', 'No']);
       C.flow = null;
-      simCard(C.d.g, loan, C.kind);
+      simCard(C.d.m, C.d.q, C.d.p, loan, C.kind);
     }
   }
 };
 
 function verify() {
-  const d = C.d, gen = C.gen;
+  const d = C.d, gen = C.gen, m = d.m || 'oro', mi = MIN[m];
   const L = d.kind === 'titular' ? [
-    ['Identidad y RUT', 'Coinciden con la cédula', 'ok'], ['Título ' + d.doc, 'Vigente en el catastro minero', 'ok'],
+    ['Identidad y RUT', 'Coinciden con la cédula', 'ok'], ['Título ' + d.doc, 'Vigente en el catastro minero, para explotar ' + nomMin(m), 'ok'],
     ['Ubicación de la bocamina', 'Dentro del polígono del título', 'ok'], ['Instrumento ambiental', 'Vigente', 'ok'], ['Listas restrictivas', 'Sin coincidencias', 'ok']
   ] : d.kind === 'barequero' ? [
     ['Identidad y RUT', 'Coinciden con la cédula', 'ok'], ['Inscripción en Génesis', 'Vigente en ' + d.doc, 'ok'],
-    ['Ubicación', 'Dentro del municipio inscrito', 'ok'], ['Tope de subsistencia', '35 g al mes y 420 g al año', 'ok'], ['Listas restrictivas', 'Sin coincidencias', 'ok']
+    ['Ubicación', 'Dentro del municipio inscrito', 'ok'], ['Tope de subsistencia', `De ${nomMin(m)}: ${qty(mi.tope[0], m)} al mes y ${qty(mi.tope[1], m)} al año`, 'ok'], ['Listas restrictivas', 'Sin coincidencias', 'ok']
   ] : [
     ['Identidad y RUT', 'Coinciden con la cédula', 'ok'], ['Trámite: ' + d.doc, 'En curso ante la ANM', 'warn'],
     ['Ubicación', 'Dentro del área del trámite', 'ok'], ['Listas restrictivas', 'Sin coincidencias', 'ok']
@@ -1226,41 +1406,42 @@ function verify() {
     if (n < L.length) { items[n].className = L[n][2] === 'warn' ? 'warn' : 'done'; items[n].firstChild.textContent = L[n][2] === 'warn' ? '!' : '✓'; n++; later(step, 420); return; }
     setBusy(false);
     C.kind = d.kind === 'barequero' ? 'barequero' : 'titular';
-    C.hist.push({role: 'assistant', content: '[Verificación simulada de ' + d.name + ': ' + L.map(x => x[0] + ', ' + x[1]).join('; ') + ']'});
+    C.hist.push({role: 'assistant', content: '[Verificación simulada de ' + d.name + ', ' + nomMin(m) + ': ' + L.map(x => x[0] + ', ' + x[1]).join('; ') + ']'});
     const nm = first(d.name);
     if (d.kind === 'formal') bot(`${nm}, quedarías verificado con condiciones: podrías registrar ventas y armar tu historial, pero el crédito espera a que avance tu trámite.`, ['Simular una venta', FAQL.credito]);
-    else if (d.kind === 'barequero') bot(`Listo, ${nm}: así quedarías verificado como barequero. Cada venta arma tu historial, y el sistema no deja pasar ventas por encima del tope legal.`, ['Simular una venta', 'Ver un expediente de ejemplo']);
+    else if (d.kind === 'barequero') bot(`Listo, ${nm}: así quedarías verificado como minero de subsistencia. Cada venta arma tu historial, y el sistema no deja pasar ventas por encima del tope legal de tu mineral.`, ['Simular una venta', 'Ver un expediente de ejemplo']);
     else bot(`Listo, ${nm}: así quedarías verificado. Cada venta que registres arma tu historial y tu ahorro para el cierre.`, ['Simular una venta', 'Ver un expediente de ejemplo']);
   };
   later(step, 500);
 }
 
-function simCard(g, loan, kind, pre) {
-  const P = kind === 'barequero' ? PROF.rosa.P : PROF.luis.P, s = split(g, BASE, loan, P);
-  bot((pre ? pre + ' ' : '') + `Por ${gr(g)} a ${cop(BASE)} el gramo, te llegan ${cop(s.net)}. Así se reparte:`);
+function simCard(m, q, price, loan, kind, pre) {
+  const mi = MIN[m], sub = kind === 'barequero' && !!mi.tope, P = {reg: mi.reg, fon: sub ? 0 : 3, cuo: sub ? 10 : 12}, s = split(q, price, loan, P);
+  bot((pre ? pre + ' ' : '') + `Por ${qty(q, m)} de ${mi.t} a ${cop(price)} ${mi.el}, te llegan ${cop(s.net)}. Así se reparte:`);
   const card = mk('div', 'tk'), dl = mk('dl');
-  const rows = [['Valor bruto', cop(s.gross)], ['Regalías', '− ' + cop(s.reg)]];
+  const rows = [['Valor bruto', cop(s.gross)], ['Regalías (' + pct(mi.reg) + ')', '− ' + cop(s.reg)]];
   if (P.fon) rows.push(['Fondo de cierre', '− ' + cop(s.fon)]);
   if (loan) rows.push(['Cuota del crédito', '− ' + cop(s.cuo)]);
   rows.forEach(r => dl.append(mk('dt', '', r[0]), mk('dd', 'num', r[1])));
   dl.append(mk('dt', 'tot', 'Neto por Bre‑B'), mk('dd', 'num tot', cop(s.net)));
   card.appendChild(dl);
-  const al = kind !== 'barequero' ? '' : g > 420 ? 'Pasa el tope de 420 g al año: no se podría registrar.' : g > 35 ? 'Pasa el tope de 35 g al mes: quedaría en revisión.' : '';
+  const al = !sub ? (kind === 'barequero' ? 'Este mineral no tiene minería de subsistencia: lo simulé con título.' : '') : q > mi.tope[1] ? `Pasa el tope de ${qty(mi.tope[1], m)} al año: no se podría registrar.` : q > mi.tope[0] ? `Pasa el tope de ${qty(mi.tope[0], m)} al mes: quedaría en revisión.` : '';
   if (al) card.appendChild(mk('p', 'flag', al));
   log.appendChild(card);
-  C.hist.push({role: 'assistant', content: `[Simulación: ${gr(g)}, ${kind}, ${loan ? 'con' : 'sin'} crédito; neto ${cop(s.net)}. ${al}]`});
-  C.sim = {g, loan, kind};
-  addChips(['Registrar esta venta', 'Otra simulación', FAQL.fondo]);
+  C.hist.push({role: 'assistant', content: `[Simulación: ${qty(q, m)} de ${mi.t} a ${cop(price)} ${mi.el}, ${sub ? 'subsistencia' : 'con título'}, ${loan ? 'con' : 'sin'} crédito; neto ${cop(s.net)}. ${al}]`});
+  C.sim = {m, q, price, loan, kind};
+  addChips([m === 'oro' || PERS[m] ? 'Registrar esta venta' : '', 'Otra simulación', FAQL.fondo].filter(Boolean));
 }
 
 function regSim() {
   const s = C.sim;
-  if (!s) return startSim();
-  setProfile(s.kind === 'barequero' ? 'rosa' : 'luis');
+  const k = s && (s.m === 'oro' ? (s.kind === 'barequero' ? 'rosa' : 'luis') : PERS[s.m]);
+  if (!k) return startSim();
+  setProfile(k);
   const b = document.querySelector('input[name=buyer][value="0"]'); if (b) b.checked = true;
-  $('g').value = s.g; $('loan').checked = s.loan;
+  $('g').value = s.q; $('p').value = s.price; $('loan').checked = s.loan;
   renderAll();
-  bot('Te llevé a Vender con esos datos. Revisa los controles y toca Registrar venta.', ['Otra simulación']);
+  bot(`Te llevé a Vender como ${pf().first}, con esos datos. Revisa los controles y toca Registrar venta.`, ['Otra simulación']);
   go('vender');
 }
 
@@ -1297,13 +1478,16 @@ function msgs() {
   return out;
 }
 function offline(q, quiet) {
-  const k = norm(q);
-  const m = k.match(/(\d[\d.,]*)\s*(g|gr|gramos?)\b/);
-  if (m && parseG(m[1]) > 0 && parseG(m[1]) <= 5000) return simCard(parseG(m[1]), false, C.kind, 'Supuse que no tienes un crédito activo.');
+  const k = norm(q), c = cantidadEn(q);
+  if (c && c.q > 0 && c.q <= MIN[c.m].max) {
+    if (c.m === 'oro') return simCard('oro', c.q, BASE, false, C.kind, 'Supuse que no tienes un crédito activo.');
+    C.flow = 'sim'; C.d = {m: c.m, q: c.q}; C.step = 'p';
+    return bot(`Para simular ${qty(c.q, c.m)} de ${MIN[c.m].t}, ¿a cuánto te pagan ${MIN[c.m].el}? Escríbeme el valor en pesos.`);
+  }
   for (const [key, re] of KEYS) if (re.test(k)) return faq(key);
   if (SOBRE.test(k)) return aboutUs();
   if (/registr|inscrib/.test(k)) return startReg();
-  if (/vend|venta|gramo/.test(k)) return startSim();
+  if (/vend|venta|gramo|quilate|tonelad/.test(k)) return startSim();
   if (!quiet) bot('Esa no la tengo en las preguntas frecuentes. Prueba con una de estas:', moreChips().concat([NOS]));
   else addChips(moreChips());
 }
@@ -1366,7 +1550,7 @@ function resetChat() {
 }
 
 /* ---------- Navegación ---------- */
-const SCR = ['inicio', 'vender', 'credito', 'mary', 'nosotros', 'problema', 'funciona', 'negocio', 'cierre', 'regenerar', 'otros-paises', 'ruta', 'buscamos', 'aliados', 'perfil'];
+const SCR = ['inicio', 'vender', 'credito', 'mary', 'nosotros', 'problema', 'minerales', 'funciona', 'negocio', 'cierre', 'regenerar', 'otros-paises', 'ruta', 'buscamos', 'aliados', 'perfil'];
 const TABS = {inicio: 'inicio', vender: 'vender', credito: 'credito', mary: 'mary', aliados: 'inicio', perfil: 'inicio'};
 const ALIAS = {chat: 'mary', registro: 'mary', venta: 'vender', expediente: 'credito', tableros: 'aliados', proyecto: 'nosotros', video: 'nosotros'};
 function show(v) {
@@ -1391,13 +1575,12 @@ function go(v) {
 window.addEventListener('hashchange', () => { show(location.hash.slice(1)); window.scrollTo(0, 0); });
 
 /* ---------- Arranque ---------- */
-$('buyers').innerHTML = BUYERS.map((b, i) => `<label class="opt"><input type="radio" name="buyer" value="${i}"${i ? '' : ' checked'}><span><b>${b.name}</b><small${b.ok ? '' : ' class="bad"'}>${b.ok ? 'RUCOM vigente' : 'Sin RUCOM: no se le puede vender'}</small></span></label>`).join('');
 ['g', 'p', 'pReg', 'pFon', 'pCuo'].forEach(id => $(id).addEventListener('input', renderAll));
 $('loan').addEventListener('change', renderAll);
 $('buyers').addEventListener('change', renderAll);
 ['cT', 'cC'].forEach(id => $(id).addEventListener('input', renderCalc));
 document.querySelectorAll('#panSeg button').forEach(b => b.addEventListener('click', () => { panel = b.dataset.p; renderPanel(); }));
-$('otro').addEventListener('click', () => { setProfile(cur === 'luis' ? 'rosa' : 'luis'); toast('Ahora ves la app como ' + pf().first + '.'); });
+document.querySelectorAll('#exSeg button').forEach(b => b.addEventListener('click', () => { exM = b.dataset.m; renderEx(); }));
 $('hShare').addEventListener('click', copyExp);
 $('copy').addEventListener('click', copyExp);
 $('eye').addEventListener('click', () => {
@@ -1412,8 +1595,8 @@ track.addEventListener('scroll', () => { const i = Math.round(track.scrollLeft /
 $('f').addEventListener('submit', e => {
   e.preventDefault();
   if ($('go').disabled) return;
-  const p = pf(), g = num($('g'), 100000), price = num($('p'), 10000000), loan = $('loan').checked, buyer = buyerIdx();
-  const cks = checks(p, g, BUYERS[buyer]);
+  const p = pf(), g = num($('g'), 1e6), price = num($('p'), 1e9), loan = $('loan').checked, buyer = buyerIdx();
+  const cks = checks(p, g, buyersOf(p)[buyer]);
   const n = lot++;
   const sale = {code: 'LOTE-' + String(n).padStart(4, '0'), n, date: new Date(), buyer, g, price, loan, flag: cks.some(c => c[0] === 'warn'), s: split(g, price, loan, p.P)};
   p.sales.unshift(sale);

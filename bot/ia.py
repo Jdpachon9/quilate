@@ -3,7 +3,7 @@
 1. La ficha: el modelo solo sabe lo que dice textos.FICHA y solo habla del proyecto.
 2. Las cifras: cada número de la respuesta tiene que estar en la ficha o en la pregunta, y con la misma clase: un
    porcentaje solo vale si la ficha lo trae como porcentaje, y una cifra en miles o millones, solo si la trae así
-   («1,2 millones de quilates» no autoriza un «1,2 % mensual»). Si el modelo pone una cifra que no está, la
+   («3,8 millones de quilates» no autoriza un «3,8 % mensual»). Si el modelo pone una cifra que no está, la
    respuesta se descarta y responde la pregunta frecuente que corresponda.
    El modelo pone el tono; las cifras las ponen las reglas.
 

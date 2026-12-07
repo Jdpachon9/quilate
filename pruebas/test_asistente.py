@@ -211,10 +211,10 @@ class Utilidades(unittest.TestCase):
         self.assertFalse(cifras_ok("Con 50 gramos te llegan unos 16 millones.", "si vendo 50 gramos"))  # la IA no calcula
         self.assertFalse(cifras_ok("Prestamos hasta 80 millones al 1,2 % mensual."))
         self.assertFalse(cifras_ok("Ya tenemos 350 mineros inscritos."))
-        # una cifra de la ficha no sirve con otra clase: «1,2 millones de quilates» no autoriza «1,2 % mensual»
+        # una cifra de la ficha no sirve con otra clase: «3,8 millones de quilates» no autoriza «3,8 % mensual»
         self.assertTrue(cifras_ok("Las regalías del carbón son del 5 % y las del níquel, del 12 %."))
-        self.assertTrue(cifras_ok("En 2025 salieron 1,2 millones de quilates de esmeralda en bruto."))
-        self.assertFalse(cifras_ok("Te prestamos al 1,2 % mensual."))
+        self.assertTrue(cifras_ok("Colombia exporta unos 3,8 millones de quilates de esmeralda al año."))
+        self.assertFalse(cifras_ok("Te prestamos al 3,8 % mensual."))
         self.assertFalse(cifras_ok("Te llegan 2 millones por la venta."))
 
     def test_limpiar_formato(self):

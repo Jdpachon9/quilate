@@ -5,8 +5,10 @@ No sale nada a internet: el envío a WhatsApp, la hoja y la IA son falsos. Lo qu
 asistente, solo comprueba que el canal funciona.
 Uso: python3 -m unittest discover -s pruebas
 """
+import contextlib
 import hashlib
 import hmac
+import io
 import json
 import sys
 import tempfile
@@ -24,7 +26,7 @@ from bot.flujo import Asistente, elegir, nombre_de, normal  # noqa: E402
 from bot.hoja import RegistroEnMemoria, resumen  # noqa: E402
 from bot.ia import cifras_ok, limpiar  # noqa: E402
 from bot.reparto import gramos_en_pregunta, leer_gramos, repartir, texto_simulacion  # noqa: E402
-from bot.whatsapp import Canal, crear_servidor, cuerpo_api, firma_valida, mensajes_de  # noqa: E402
+from bot.whatsapp import Canal, conectar_cuentas, crear_servidor, cuerpo_api, firma_valida, mensajes_de  # noqa: E402
 
 TEL = "573001112233"
 OTRO = "573009998877"
@@ -538,6 +540,73 @@ class CanalYServidor(unittest.TestCase):
                 servidor.shutdown()
                 servidor.server_close()
         self.assertEqual(enviados[-1]["tipo"], "lista")
+
+
+class GraphFalso:
+    """La Graph API de Meta, falsa: anota cada llamada y responde como Meta."""
+
+    def __init__(self, cuentas=("1234567890",), ya=False, falla=None):
+        self.cuentas, self.ya, self.falla, self.llamadas = list(cuentas), ya, falla, []
+
+    def __call__(self, ruta, token=None, api=None, metodo="GET", tiempo=15):
+        self.llamadas.append((metodo, ruta))
+        if self.falla and ruta.startswith(self.falla):
+            raise urllib.error.URLError("sin red")
+        if ruta == "app":
+            return {"id": "777"}
+        if ruta.startswith("debug_token"):
+            return {"data": {"granular_scopes": [
+                {"scope": "whatsapp_business_management", "target_ids": self.cuentas},
+                {"scope": "whatsapp_business_messaging", "target_ids": self.cuentas},
+                {"scope": "public_profile"}]}}
+        if metodo == "GET":
+            return {"data": [{"whatsapp_business_api_data": {"id": "777", "name": "Quilate"}}] if self.ya else []}
+        return {"success": True}
+
+
+class ConexionConLaCuenta(unittest.TestCase):
+    """Al arrancar, el servidor suscribe la app a la cuenta de WhatsApp para que Meta le pase los mensajes reales."""
+
+    def conectar(self, graph, extra=()):
+        with contextlib.redirect_stdout(io.StringIO()) as salida:
+            conectadas = conectar_cuentas("EAAfalso123", "secreto", extra, graph=graph)
+        return conectadas, salida.getvalue()
+
+    def test_suscribe_la_cuenta_que_ve_el_token(self):
+        g = GraphFalso()
+        conectadas, registro = self.conectar(g)
+        self.assertEqual(conectadas, ["1234567890"])
+        self.assertIn(("POST", "1234567890/subscribed_apps"), g.llamadas)
+        self.assertIn("access_token=777%7Csecreto", [r for _, r in g.llamadas if r.startswith("debug_token")][0])
+        self.assertIn("…7890", registro)
+        self.assertNotIn("EAAfalso123", registro)
+        self.assertNotIn("secreto", registro)
+
+    def test_no_repite_si_ya_esta_conectada(self):
+        g = GraphFalso(ya=True)
+        conectadas, registro = self.conectar(g)
+        self.assertEqual(conectadas, ["1234567890"])
+        self.assertNotIn("POST", [m for m, _ in g.llamadas])
+        self.assertIn("ya estaba conectada", registro)
+
+    def test_sin_respuesta_de_meta_no_rompe_y_usa_la_variable(self):
+        g = GraphFalso(falla="app")
+        self.assertEqual(self.conectar(g)[0], [])
+        g = GraphFalso(falla="app")
+        conectadas, registro = self.conectar(g, extra=("5550001", ""))
+        self.assertEqual(conectadas, ["5550001"])
+        self.assertIn("No se pudo revisar", registro)
+
+    def test_sin_cuentas_lo_dice(self):
+        conectadas, registro = self.conectar(GraphFalso(cuentas=()))
+        self.assertEqual(conectadas, [])
+        self.assertIn("WHATSAPP_WABA_ID", registro)
+
+    def test_si_falla_la_suscripcion_lo_dice(self):
+        g = GraphFalso(falla="1234567890/subscribed_apps")
+        conectadas, registro = self.conectar(g)
+        self.assertEqual(conectadas, [])
+        self.assertIn("No se pudo conectar la cuenta de WhatsApp …7890", registro)
 
 
 if __name__ == "__main__":

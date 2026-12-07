@@ -26,6 +26,9 @@ Variables de entorno (en Cloud Run)
 - VIDEO_PITCH (opcional): el enlace del video de un minuto que manda «Saber más de nosotros». Por defecto, la
   página del video en GitHub Pages (https://jdpachon9.github.io/quilate/video/).
 - URL_PUBLICA y POLITICA_URL (opcionales): el servidor las deduce de su propia dirección.
+- WHATSAPP_WABA_ID (opcional): el identificador de la cuenta de WhatsApp Business. Al arrancar, el servidor
+  conecta la app con las cuentas que ve su token, porque sin esa conexión Meta comprueba el webhook y manda
+  las pruebas del panel, pero no los mensajes reales. Esta variable solo hace falta si el token no muestra la cuenta.
 
 Uso local: python3 -m bot.whatsapp
 """
@@ -40,7 +43,7 @@ import urllib.request
 from collections import OrderedDict
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, urlencode, urlparse
 
 from . import textos as T
 from .flujo import Asistente, salida_texto
@@ -135,6 +138,56 @@ def motivo(error):
         except Exception:
             return f"HTTP {error.code}"
     return type(error).__name__
+
+
+# ---------------------------------------------------------------- la conexión con la cuenta de WhatsApp
+def _graph(ruta, token=None, api=API, metodo="GET", tiempo=15):
+    """Una llamada a la Graph API de Meta. Devuelve el JSON de la respuesta."""
+    cabeceras = {"Authorization": f"Bearer {token}"} if token else {}
+    pedido = urllib.request.Request(f"{api}/{ruta}", data=b"" if metodo == "POST" else None, method=metodo,
+                                    headers=cabeceras)
+    with urllib.request.urlopen(pedido, timeout=tiempo) as r:
+        return json.loads(r.read() or b"{}")
+
+
+def conectar_cuentas(token, app_secret, extra=(), graph=None, api=API):
+    """Suscribe la app a las cuentas de WhatsApp Business que ve el token (POST /{cuenta}/subscribed_apps).
+
+    Sin esa suscripción, Meta comprueba el webhook y manda las pruebas del panel, pero no le pasa a la app los
+    mensajes reales que llegan al número. Las cuentas salen de debug_token (granular_scopes) y de 'extra'.
+    Nunca lanza errores: escribe en los registros qué hizo, sin claves. Devuelve las cuentas conectadas."""
+    graph = graph or _graph
+    cuentas, app_id = {str(c).strip() for c in extra if str(c).strip()}, None
+    try:
+        app_id = str(graph("app", token=token, api=api)["id"])
+        datos = graph("debug_token?" + urlencode({"input_token": token, "access_token": f"{app_id}|{app_secret}"}),
+                      api=api).get("data", {})
+        for permiso in datos.get("granular_scopes", []):
+            if str(permiso.get("scope", "")).startswith("whatsapp_business"):
+                cuentas.update(str(c) for c in permiso.get("target_ids", []))
+    except Exception as error:
+        print(f"No se pudo revisar qué cuentas de WhatsApp ve el token: {motivo(error)}")
+    if not cuentas:
+        print("El token no muestra ninguna cuenta de WhatsApp. Revisa que quilate-servidor tenga asignada la cuenta "
+              "o pon su identificador en WHATSAPP_WABA_ID.")
+        return []
+    conectadas = []
+    for cuenta in sorted(cuentas):
+        try:
+            ya = graph(f"{cuenta}/subscribed_apps", token=token, api=api).get("data", [])
+            if app_id and any(str((a.get("whatsapp_business_api_data") or {}).get("id")) == app_id for a in ya):
+                print(f"La cuenta de WhatsApp …{cuenta[-4:]} ya estaba conectada con la app.")
+                conectadas.append(cuenta)
+                continue
+        except Exception as error:
+            print(f"No se pudo consultar la cuenta de WhatsApp …{cuenta[-4:]}: {motivo(error)}")
+        try:
+            graph(f"{cuenta}/subscribed_apps", token=token, api=api, metodo="POST")
+            print(f"Conecté la app con la cuenta de WhatsApp …{cuenta[-4:]}: desde ahora le llegan los mensajes.")
+            conectadas.append(cuenta)
+        except Exception as error:
+            print(f"No se pudo conectar la cuenta de WhatsApp …{cuenta[-4:]}: {motivo(error)}")
+    return conectadas
 
 
 # ---------------------------------------------------------------- el canal
@@ -272,6 +325,9 @@ def main():
         print("Faltan estas variables: " + ", ".join(faltan))
         return 2
     token, phone_id = os.environ["WHATSAPP_TOKEN"], os.environ["WHATSAPP_PHONE_ID"]
+    # En segundo plano, para que el servidor arranque sin esperar a Meta
+    threading.Thread(target=conectar_cuentas, daemon=True,
+                     args=(token, os.environ["WHATSAPP_APP_SECRET"], (os.environ.get("WHATSAPP_WABA_ID") or "").split(","))).start()
 
     ia = None
     clave = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")

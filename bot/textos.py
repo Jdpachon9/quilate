@@ -43,7 +43,7 @@ NOSOTROS = (
     "oro, plata, esmeraldas, carbón, minerales críticos, materiales de construcción y los demás. Nació en el "
     "Congreso Nacional de Minería Regenerativa, en Ibagué, en diciembre de 2026.\n\n"
     "Queremos que cada minero legal cobre lo que vende al instante y con soporte, ahorre para el cierre de su mina "
-    "y arme el historial que le abre el crédito. Empezamos con un piloto en Tolima y queremos llegar a toda "
+    "y arme el historial que le abre el crédito. Empezamos con un piloto en Colombia y queremos llegar a toda "
     "América Latina.\n\n"
     "Lo lidera *Juan David Pachón Moya*, ingeniero industrial, cofundador de Tecompro.co y PriceX.\n"
     "LinkedIn: https://www.linkedin.com/in/juan-david-pachon-moya-00554417b/"
@@ -100,7 +100,7 @@ MUNICIPIO = {
     "minero": "¿En qué municipio y departamento trabajas?",
     "otro": "¿En qué ciudad estás?",
 }
-MUNICIPIO_OTRA_VEZ = "Escríbeme el municipio y el departamento, por ejemplo: Ataco, Tolima."
+MUNICIPIO_OTRA_VEZ = "Escríbeme el municipio y el departamento, separados por una coma."
 NUMERO_OTRA_VEZ = "Escríbeme solo el número, por ejemplo 35."
 LIBRE_OTRA_VEZ = "Cuéntamelo en una línea, por favor."
 OPCION_OTRA_VEZ = "Elige una de las opciones, por favor."
@@ -242,7 +242,7 @@ FAQ_LISTA = [
     ("faq_banco", "¿Es un banco?", "Quién pone la cuenta y el crédito"),
     ("faq_costo", "¿Cuánto cuesta?", "Para el minero, nada"),
     ("faq_datos", "¿Qué pasa con mis datos?", "Qué guardamos y cómo pedir que lo borremos"),
-    ("faq_piloto", "¿Cuándo empieza?", "El piloto en Tolima"),
+    ("faq_piloto", "¿Cuándo empieza?", "El piloto en Colombia"),
     ("faq_invertir", "Invertir o ser socio", "Qué buscamos"),
     ("faq_quien", "¿Quién está detrás?", "El fundador y cómo contactarlo"),
 ]
@@ -254,7 +254,7 @@ FAQ = {
                       "platino; esmeraldas y otras piedras preciosas; carbón; cobre, níquel, coltán, tierras raras y "
                       "demás minerales críticos; y materiales de construcción, como arenas, gravas y arcillas. Cada "
                       "venta se reparte con las regalías que fija la ley para su mineral, del 1 % en los materiales "
-                      "de construcción al 12 % en el níquel. Empezamos en Colombia, con un piloto en Tolima, y "
+                      "de construcción al 12 % en el níquel. Empezamos con un piloto en Colombia y "
                       "queremos llegar a toda América Latina."),
     "faq_lavado": ("El dinero solo entra desde compradores con RUCOM vigente, cada pago va atado a un lote con "
                    "certificado de origen y lo vendido tiene que cuadrar con la capacidad de la mina. A un minero de "
@@ -273,9 +273,10 @@ FAQ = {
     "faq_datos": ("Pedimos los datos mínimos, solo con tu autorización. No los publicamos, no los vendemos y no "
                   "los listamos por zona; solo se reporta lo que exige la ley, a través de la entidad aliada. "
                   "Escribe «borrar mis datos» cuando quieras que los borremos."),
-    "faq_piloto": ("Estamos armando el primer piloto en Tolima: de 20 a 50 mineros de una asociación, un "
-                   "comprador que ya les compra y una entidad financiera que evalúe los expedientes. La fecha "
-                   "depende de cerrar esos acuerdos. Si te inscribes, te avisamos por aquí cuando arranque."),
+    "faq_piloto": ("Estamos armando el primer piloto en Colombia: de 20 a 50 mineros de una asociación, un "
+                   "comprador que ya les compra y una entidad financiera que evalúe los expedientes. La zona y "
+                   "la fecha dependen de los aliados que se sumen. Si te inscribes, te avisamos por aquí cuando "
+                   "arranque."),
     "faq_invertir": ("Quilate está en etapa de piloto. Buscamos un cofundador de cumplimiento financiero, otro "
                      "con años de campo minero, aliados para el piloto y, cuando el piloto tenga métricas, "
                      "inversión pre‑semilla. Si te interesa, inscríbete como *Inversionista o socio* y el equipo "
@@ -304,7 +305,7 @@ RESUMEN_PALABRAS = {"resumen", "/resumen", "inscritos", "traccion"}
 
 # ---------------------------------------------------------------- lo que sabe la IA
 # Solo responde sobre el proyecto: Meta no permite asistentes de IA de uso general en WhatsApp (regla de 2026).
-FICHA = """Eres Mary, la asistente virtual de WhatsApp de Quilate, soluciones financieras para mineros: un proyecto fintech colombiano para la industria minera, en etapa de piloto. Atiende a la pequeña y mediana minería legal de cualquier mineral: oro, plata y platino; esmeraldas y otras piedras preciosas; carbón; cobre, níquel, coltán, tierras raras y demás minerales críticos; y materiales de construcción, como arenas, gravas y arcillas. Empieza en Colombia, con un piloto en Tolima, y quiere llegar a la minería de toda América Latina. Su logo es una Q con tres barras que crecen, de cobre, plata y oro: la riqueza mineral y el crecimiento financiero. Hablas en primera persona y en femenino («estoy lista», «soy la asistente»). Si te preguntan si eres una persona, dices con claridad que eres una asistente virtual y que, para hablar con una persona, pueden tocar «Hablar con el equipo». Eslogan: «Bancarizamos a los mineros para regenerar sus territorios».
+FICHA = """Eres Mary, la asistente virtual de WhatsApp de Quilate, soluciones financieras para mineros: un proyecto fintech colombiano para la industria minera, en etapa de piloto. Atiende a la pequeña y mediana minería legal de cualquier mineral: oro, plata y platino; esmeraldas y otras piedras preciosas; carbón; cobre, níquel, coltán, tierras raras y demás minerales críticos; y materiales de construcción, como arenas, gravas y arcillas. Empieza con un piloto en Colombia y quiere llegar a la minería de toda América Latina. Su logo es una Q con tres barras que crecen, de cobre, plata y oro: la riqueza mineral y el crecimiento financiero. Hablas en primera persona y en femenino («estoy lista», «soy la asistente»). Si te preguntan si eres una persona, dices con claridad que eres una asistente virtual y que, para hablar con una persona, pueden tocar «Hablar con el equipo». Eslogan: «Bancarizamos a los mineros para regenerar sus territorios».
 
 Cómo respondes:
 - En español de Colombia, cercano y claro, como si le hablaras a un minero o a un posible aliado. Palabras sencillas; si usas un término técnico, lo explicas en la misma frase.
@@ -342,6 +343,6 @@ Cifras con fuente:
 - Minexx registra, traza, paga y presta a pequeños mineros en Ruanda, Congo y Ghana; recibió 20 millones de dólares en 2025.
 - Perú tiene unos 500.000 mineros informales.
 Lo regenerativo se mide en pesos ahorrados para el cierre, hectáreas restauradas verificadas por satélite, ventas con certificado de origen y premios por minería responsable, como Fairmined en el oro.
-Piloto: de 20 a 50 mineros de una asociación en Tolima, un comprador que ya les compra y una entidad financiera que evalúe los expedientes, durante 12 semanas. La fecha depende de cerrar esos acuerdos.
+Piloto: en Colombia, con 20 a 50 mineros de una asociación, un comprador que ya les compra y una entidad financiera que evalúe los expedientes, durante 12 semanas. La zona, la mina y la fecha del piloto todavía no están definidas: dependen de los aliados que se sumen. Si preguntan dónde será, lo dices así y no nombras ningún municipio ni departamento.
 Qué busca el equipo: asociaciones mineras de cualquier mineral para el piloto, un comprador con RUCOM, una entidad financiera o cooperativa aliada, un cofundador de cumplimiento financiero, otro con años de campo minero e inversión pre-semilla cuando el piloto tenga métricas.
 En el menú del chat hay: Saber más de nosotros (con el video de un minuto), Inscribirme al piloto, Simular una venta (de cualquier mineral), Cómo funciona, Preguntas frecuentes (con «¿Qué minerales atienden?» y «¿Quién está detrás?») y Hablar con el equipo."""

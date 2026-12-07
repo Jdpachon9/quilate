@@ -4,7 +4,7 @@
 
 **Soluciones financieras para mineros.** Bancarizamos a los mineros para regenerar sus territorios.
 
-Proyecto fintech colombiano en etapa de piloto para la pequeña y mediana minería de cualquier mineral: oro, plata y platino, esmeraldas y otras piedras preciosas, carbón, cobre, níquel, coltán, tierras raras y demás minerales críticos, y materiales de construcción. Conecta a compradores de minerales verificados con mineros legales o en formalización: cada venta se paga al instante por Bre‑B, se reparte sola en las regalías de su mineral, ahorro para el cierre de la mina y cuota del crédito, y deja el historial que una entidad financiera aliada necesita para prestarle al minero. Empieza en Colombia, con un piloto en Tolima, y quiere llegar a la minería de toda América Latina.
+Proyecto fintech colombiano en etapa de piloto para la pequeña y mediana minería de cualquier mineral: oro, plata y platino, esmeraldas y otras piedras preciosas, carbón, cobre, níquel, coltán, tierras raras y demás minerales críticos, y materiales de construcción. Conecta a compradores de minerales verificados con mineros legales o en formalización: cada venta se paga al instante por Bre‑B, se reparte sola en las regalías de su mineral, ahorro para el cierre de la mina y cuota del crédito, y deja el historial que una entidad financiera aliada necesita para prestarle al minero. Empieza con un piloto en Colombia y quiere llegar a la minería de toda América Latina.
 
 [La app](https://jdpachon9.github.io/quilate/) · [Quilate en un minuto](https://jdpachon9.github.io/quilate/video/) · [Política de datos](https://jdpachon9.github.io/quilate/privacidad.html)
 
@@ -108,7 +108,7 @@ Con 2 billones de pesos al año en ventas por la plataforma, de cualquier minera
 
 - Un **cofundador de cumplimiento financiero**, idealmente con experiencia como oficial de cumplimiento en un banco o una cooperativa.
 - Un **cofundador con años de campo minero**: líder de asociación o ingeniero de minas.
-- **Aliados para el piloto en Tolima:** una asociación o cooperativa de 20 a 50 mineros, de cualquier mineral, un comprador con RUCOM y una entidad financiera o cooperativa que evalúe los expedientes.
+- **Aliados para el piloto en Colombia:** una asociación o cooperativa de 20 a 50 mineros, de cualquier mineral, un comprador con RUCOM y una entidad financiera o cooperativa que evalúe los expedientes.
 - **Inversión pre‑semilla** cuando el piloto tenga métricas.
 
 ## Quién está detrás

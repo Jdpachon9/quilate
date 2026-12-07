@@ -33,6 +33,7 @@ MENU = [
     ("simular", "Simular una venta", "Oro, esmeraldas, carbón u otro mineral: cómo se reparte el pago"),
     ("como", "Cómo funciona", "Los cuatro pasos, de la venta al crédito"),
     ("preguntas", "Preguntas frecuentes", "Minerales, crédito, lavado, cierre, datos y costos"),
+    ("app", "Instalar la app", "Quilate en tu celular, sin pasar por la tienda"),
     ("equipo", "Hablar con el equipo", "Déjanos tu mensaje y te escribimos"),
 ]
 
@@ -184,8 +185,25 @@ PREGUNTAS["otro"] = [{"clave": "aporte", "texto": "¿Qué te interesa del proyec
                       "libre": True}]
 
 FIN_MINERO = ("Listo, {nombre}: quedaste inscrito en el piloto. El equipo te escribe a este número "
-              "cuando arranque en tu zona. Mientras tanto, puedes simular cuánto te llegaría por una venta.")
+              "cuando arranque en tu zona.")
 FIN_ALIADO = "Gracias, {nombre}. Quedaste registrado y el equipo te escribe pronto a este número."
+# ---------------------------------------------------------------- la app en el celular
+# Quilate se instala desde su página, sin pasar por las tiendas. Al terminar la inscripción, Mary manda un botón con la
+# dirección de la app y, después del #, el primer nombre, el perfil, el mineral y el rango de ventas. Esa parte de la
+# dirección no viaja a ningún servidor: la app la lee y la guarda solo en el celular de la persona. La app no muestra
+# saldo: la cuenta la abre una entidad aliada cuando arranque el piloto.
+APP_BOTON = "Abrir mi Quilate"
+APP_BOTON_GENERAL = "Abrir Quilate"
+APP_MINERO = ("Te armé tu Quilate con tu nombre: ahí ves tu inscripción, lo que sigue y cuánto te llegaría por tus "
+              "ventas. Ábrelo y sigue los pasos para dejarlo en tu celular, sin pasar por la tienda.")
+APP_ALIADO = ("Te armé tu Quilate con tu nombre: ahí ves lo que sigue y cómo funciona la plataforma. Ábrelo y sigue "
+              "los pasos para dejarlo en tu celular, sin pasar por la tienda.")
+APP_GENERAL = ("Quilate se instala desde su página, sin pasar por la tienda: queda con su ícono en tu celular y abre "
+               "aunque no tengas señal. Ábrelo y sigue los pasos.")
+# Los minerales de la inscripción con el nombre que usa la app (arenas, gravas y arcillas van como arenas)
+APP_MINERAL = {"oro": "oro", "plata": "plata", "esmeraldas": "esmeraldas", "carbon": "carbon",
+               "metalicos": "metalicos", "construccion": "arenas", "no_metalicos": "no_metalicos"}
+NO_DECIR = _NO_DECIR[1]
 NO_GUARDADO = ("Tuve un problema para guardar tu inscripción. Escríbeme *inscribirme* en un rato y lo "
                "intentamos de nuevo.")
 
@@ -345,4 +363,5 @@ Cifras con fuente:
 Lo regenerativo se mide en pesos ahorrados para el cierre, hectáreas restauradas verificadas por satélite, ventas con certificado de origen y premios por minería responsable, como Fairmined en el oro.
 Piloto: en Colombia, con 20 a 50 mineros de una asociación, un comprador que ya les compra y una entidad financiera que evalúe los expedientes, durante 12 semanas. La zona, la mina y la fecha del piloto todavía no están definidas: dependen de los aliados que se sumen. Si preguntan dónde será, lo dices así y no nombras ningún municipio ni departamento.
 Qué busca el equipo: asociaciones mineras de cualquier mineral para el piloto, un comprador con RUCOM, una entidad financiera o cooperativa aliada, un cofundador de cumplimiento financiero, otro con años de campo minero e inversión pre-semilla cuando el piloto tenga métricas.
-En el menú del chat hay: Saber más de nosotros (con el video de un minuto), Inscribirme al piloto, Simular una venta (de cualquier mineral), Cómo funciona, Preguntas frecuentes (con «¿Qué minerales atienden?» y «¿Quién está detrás?») y Hablar con el equipo."""
+App: Quilate se instala en el celular desde su página, sin pasar por Play Store ni App Store; en las tiendas todavía no está. Queda con su ícono y abre aunque no haya señal. Quien se inscribe recibe un botón para abrir su Quilate con su nombre: ahí ve su inscripción, lo que sigue y cuánto le llegaría por sus ventas. No muestra saldo, porque la cuenta la abre la entidad aliada cuando arranque el piloto.
+En el menú del chat hay: Saber más de nosotros (con el video de un minuto), Inscribirme al piloto, Simular una venta (de cualquier mineral), Cómo funciona, Preguntas frecuentes (con «¿Qué minerales atienden?» y «¿Quién está detrás?»), Instalar la app y Hablar con el equipo."""

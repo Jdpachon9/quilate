@@ -11,8 +11,8 @@ Qué puede hacer la persona
   trae una cifra que no está en la ficha, la pregunta frecuente que corresponda.
 - Escribir «borrar mis datos» en cualquier momento.
 
-La asistente se llama Mary. Cada salida es un diccionario: {"tipo": "texto"|"botones"|"lista", ...}. El canal
-(whatsapp.py) las convierte en mensajes de la API de Meta.
+La asistente se llama Mary. Cada salida es un diccionario: {"tipo": "texto"|"botones"|"lista"|"enlace", ...}. El
+canal (whatsapp.py) las convierte en mensajes de la API de Meta; «enlace» es un botón que abre una dirección.
 """
 import hashlib
 import os
@@ -21,6 +21,7 @@ import threading
 import time
 import unicodedata
 from datetime import datetime, timedelta, timezone
+from urllib.parse import quote, urlencode
 
 from . import textos as T
 from .hoja import RegistroEnMemoria, resumen
@@ -66,7 +67,7 @@ ATAJOS.update({"inscribirme": "inscribirme", "inscribir": "inscribirme", "regist
                "quienes son": "nosotros", "quienes son ustedes": "nosotros", "video": "nosotros",
                "el video": "nosotros", "ver video": "nosotros", "ver el video": "nosotros", "pitch": "nosotros",
                "video pitch": "nosotros", "conocer el proyecto": "nosotros", "quiero conocer el proyecto": "nosotros"})
-GLOBALES = {"menu", "nosotros", "inscribirme", "simular", "como", "preguntas", "equipo"} | set(T.FAQ)
+GLOBALES = {"menu", "nosotros", "inscribirme", "simular", "como", "preguntas", "equipo", "app"} | set(T.FAQ)
 # Sin IA, estas preguntas libres reciben «Saber más de nosotros»
 SOBRE_NOSOTROS = r"quienes son|saber mas de (ustedes|ti|este proyecto|el proyecto)|de que se trata|que es esto|video|pitch"
 CONECTORES = {"de", "del", "la", "las", "los", "y", "e"}
@@ -82,6 +83,10 @@ def salida_botones(t, botones):
 
 def salida_lista(t, boton, filas, seccion=T.SECCION):
     return {"tipo": "lista", "texto": t[:MAX_CUERPO], "boton": boton, "filas": list(filas)[:10], "seccion": seccion}
+
+
+def salida_enlace(t, boton, url):
+    return {"tipo": "enlace", "texto": t[:MAX_CUERPO], "boton": boton, "url": url}
 
 
 def opciones_de(salida):
@@ -139,6 +144,25 @@ def campos(mineral):
 
 def primer_nombre(nombre):
     return (str(nombre or "").split(" ") or [""])[0]
+
+
+def enlace_app(nombre="", perfil="", mineral="", ventas="", pagina=T.PAGINA):
+    """La dirección de la app. Con nombre y perfil, lleva después del # el primer nombre, el perfil, el mineral y el
+    rango de ventas, para que la app salude a la persona. Esa parte no viaja a ningún servidor: la app la lee y la
+    guarda solo en el celular. Nunca lleva el teléfono, el municipio ni las respuestas libres."""
+    primero = primer_nombre(nombre)
+    if not (primero and perfil):
+        return pagina + "#instalar"
+    datos = [(k, v) for k, v in (("n", primero), ("p", perfil), ("m", mineral), ("v", ventas)) if v]
+    return pagina + "#hola?" + urlencode(datos, quote_via=quote)
+
+
+def codigo_de(preguntas, clave, titulo):
+    """El identificador de una opción a partir del título que quedó guardado, por ejemplo «Carbón» -> carbon."""
+    for q in preguntas:
+        if q.get("clave") == clave:
+            return next((i for i, t, *_ in (q.get("lista") or q.get("botones") or []) if t == titulo), "")
+    return ""
 
 
 def es_pregunta(texto):
@@ -339,9 +363,22 @@ class Asistente:
             return [salida_lista(T.FAQ_TEXTO, T.FAQ_BOTON, T.FAQ_LISTA, "Preguntas")]
         if rid == "equipo":
             return self._iniciar_equipo(est, clave)
+        if rid == "app":
+            return [self._enlace_app(clave)]
         if rid in T.FAQ:
             return self._faq(rid)
         return self._menu()
+
+    def _enlace_app(self, clave):
+        """«Instalar la app»: con su nombre si se inscribió en los últimos días (Mary lo recuerda una semana); si no,
+        la app con los casos de ejemplo."""
+        perfil = self._perfil(clave)
+        with self._candado:
+            nombre = self._nombres.get(clave, "") if perfil else ""
+        if perfil and nombre:
+            texto = T.APP_MINERO if perfil in T.MINEROS else T.APP_ALIADO
+            return salida_enlace(texto, T.APP_BOTON, enlace_app(nombre, perfil))
+        return salida_enlace(T.APP_GENERAL, T.APP_BOTON_GENERAL, enlace_app())
 
     def _nosotros(self):
         """El enlace al video de un minuto (con vista previa) y luego quiénes somos, con botones para seguir."""
@@ -499,9 +536,15 @@ class Asistente:
             self._perfiles[clave] = (self.reloj(), perfil)
             self._nombres[clave] = nombre
         self._reiniciar(est)
+        # El botón para abrir su Quilate: con su nombre, su perfil, su mineral y su rango de ventas
+        mineral = T.APP_MINERAL.get(codigo_de(T.PREGUNTAS[perfil], "mineral", d.get("mineral", "")), "")
+        ventas = "" if d.get("venta_mes") == T.NO_DECIR else d.get("venta_mes", "")
+        url = enlace_app(nombre, perfil, mineral, ventas)
         if perfil in T.MINEROS:
-            return [salida_botones(T.FIN_MINERO.format(nombre=primer_nombre(nombre)), T.BOTONES_FIN_MINERO)]
-        return [salida_botones(T.FIN_ALIADO.format(nombre=primer_nombre(nombre)), T.BOTONES_FIN_ALIADO)]
+            return [salida_botones(T.FIN_MINERO.format(nombre=primer_nombre(nombre)), T.BOTONES_FIN_MINERO),
+                    salida_enlace(T.APP_MINERO, T.APP_BOTON, url)]
+        return [salida_botones(T.FIN_ALIADO.format(nombre=primer_nombre(nombre)), T.BOTONES_FIN_ALIADO),
+                salida_enlace(T.APP_ALIADO, T.APP_BOTON, url)]
 
     # ------------------------------------------------ simulación de una venta
     # Pasos: mineral → cómo trabaja (solo si el mineral tiene minería de subsistencia y no se sabe por su perfil) →

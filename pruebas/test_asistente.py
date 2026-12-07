@@ -23,13 +23,14 @@ RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ))
 
 from bot import textos as T  # noqa: E402
-from bot.flujo import Asistente, campos, elegir, nombre_de, normal  # noqa: E402
+from bot.flujo import Asistente, campos, elegir, enlace_app, nombre_de, normal  # noqa: E402
 from bot.hoja import COLUMNAS, RegistroEnHoja, RegistroEnMemoria, resumen  # noqa: E402
 from bot.ia import cifras_ok, limpiar  # noqa: E402
 from bot.minerales import DESCRIPCIONES, EN_WHATSAPP, MINERALES  # noqa: E402
 from bot.reparto import (cantidad_en_pregunta, gramos_en_pregunta, leer_gramos, leer_pesos, repartir,  # noqa: E402
                          texto_simulacion)
-from bot.whatsapp import Canal, conectar_cuentas, crear_servidor, cuerpo_api, firma_valida, mensajes_de  # noqa: E402
+from bot.whatsapp import (Canal, conectar_cuentas, crear_servidor, cuerpo_api, enviar_por_whatsapp,  # noqa: E402
+                          firma_valida, mensajes_de)
 
 TEL = "573001112233"
 OTRO = "573009998877"
@@ -89,10 +90,12 @@ class Textos(unittest.TestCase):
             self.assertLessEqual(len(botones), 3)
             for _, titulo in botones:
                 self.assertLessEqual(len(titulo), 20, titulo)
-        for boton in [T.MENU_BOTON, T.PERFIL_BOTON, T.FAQ_BOTON, T.SIM_MINERAL_BOTON, "Elegir"]:
+        for boton in [T.MENU_BOTON, T.PERFIL_BOTON, T.FAQ_BOTON, T.SIM_MINERAL_BOTON, "Elegir", T.APP_BOTON,
+                      T.APP_BOTON_GENERAL]:
             self.assertLessEqual(len(boton), 20)
         cuerpos = [T.BIENVENIDA, T.OTRA_VEZ, T.NOSOTROS, T.COMO, T.AUTORIZACION.format(politica="https://x.co/privacidad"),
-                   T.AUTORIZACION_EQUIPO.format(politica="https://x.co/privacidad")] + list(T.FAQ.values())
+                   T.AUTORIZACION_EQUIPO.format(politica="https://x.co/privacidad"), T.APP_MINERO, T.APP_ALIADO,
+                   T.APP_GENERAL] + list(T.FAQ.values())
         for cuerpo in cuerpos:
             self.assertLessEqual(len(cuerpo), 1024)
         for mineral, m in MINERALES.items():
@@ -273,8 +276,14 @@ class Inscripcion(unittest.TestCase):
         toca(a, "v2")
         toca(a, "si")
         fin = toca(a, "capital")
-        self.assertIn("Luis", ultima(fin)["texto"])
-        self.assertIn("quedaste inscrito", ultima(fin)["texto"])
+        self.assertIn("Luis", fin[0]["texto"])
+        self.assertIn("quedaste inscrito", fin[0]["texto"])
+        self.assertEqual(fin[0]["botones"], T.BOTONES_FIN_MINERO)
+        app = ultima(fin)
+        self.assertEqual((app["tipo"], app["boton"]), ("enlace", T.APP_BOTON))
+        self.assertEqual(app["url"], T.PAGINA + "#hola?n=Luis&p=titular&m=oro&v=De%20%245%20a%2020%20millones")
+        self.assertNotIn(TEL, app["url"])
+        self.assertNotIn("Ataco", app["url"])  # ni el teléfono ni el municipio salen del chat
         fila = reg.leer("inscritos")[0]
         self.assertEqual((fila["nombre"], fila["perfil"], fila["municipio"]), ("Luis Carvajal", "Minero con título", "Ataco, Tolima"))
         self.assertEqual((fila["mineral"], fila["pago"], fila["venta_mes"], fila["negado"], fila["credito_para"]),
@@ -298,7 +307,8 @@ class Inscripcion(unittest.TestCase):
         txt(a, "3")                 # De $5 a 15 millones
         txt(a, "no he pedido")
         fin = txt(a, "equipos y maquinaria")
-        self.assertIn("Rosa", ultima(fin)["texto"])
+        self.assertIn("Rosa", fin[0]["texto"])
+        self.assertEqual(ultima(fin)["url"], T.PAGINA + "#hola?n=Rosa&p=barequero&m=esmeraldas&v=De%20%245%20a%2015%20millones")
         fila = reg.leer("inscritos")[0]
         self.assertEqual((fila["perfil"], fila["mineral"], fila["pago"], fila["venta_mes"], fila["negado"],
                           fila["credito_para"]),
@@ -328,8 +338,38 @@ class Inscripcion(unittest.TestCase):
             txt(a, "Ana Lozano"); s = txt(a, "Ibagué")
             for r in respuestas:
                 s = toca(a, r) if r.islower() and " " not in r else txt(a, r)
-            self.assertIn("Quedaste registrado", ultima(s)["texto"], perfil)
+            self.assertIn("Quedaste registrado", s[0]["texto"], perfil)
+            self.assertEqual((ultima(s)["tipo"], ultima(s)["texto"]), ("enlace", T.APP_ALIADO), perfil)
+            self.assertIn("#hola?n=Ana&p=" + perfil, ultima(s)["url"], perfil)
             self.assertEqual(len(reg.leer("inscritos")), 1, perfil)
+            if perfil == "comprador":
+                self.assertTrue(ultima(s)["url"].endswith("&m=esmeraldas"))
+
+    def test_enlace_de_la_app(self):
+        self.assertEqual(enlace_app("María de los Ángeles Ruiz", "barequero", "oro", "De $2 a 5 millones"),
+                         T.PAGINA + "#hola?n=Mar%C3%ADa&p=barequero&m=oro&v=De%20%242%20a%205%20millones")
+        self.assertEqual(enlace_app("Ana Lozano", "financiera"), T.PAGINA + "#hola?n=Ana&p=financiera")
+        self.assertEqual(enlace_app(), T.PAGINA + "#instalar")
+        self.assertEqual(enlace_app("", "titular"), T.PAGINA + "#instalar")
+
+    def test_minero_que_prefiere_no_decir_cuanto_vende(self):
+        a = asistente()
+        txt(a, "hola"); toca(a, "inscribirme"); toca(a, "autorizo"); toca(a, "titular")
+        txt(a, "Jorge Ruiz"); txt(a, "Sogamoso, Boyacá")
+        toca(a, "construccion"); toca(a, "efectivo"); toca(a, "nd"); toca(a, "no")
+        self.assertEqual(ultima(toca(a, "equipos"))["url"], T.PAGINA + "#hola?n=Jorge&p=titular&m=arenas")
+
+    def test_instalar_la_app_desde_el_menu(self):
+        a = asistente()
+        txt(a, "hola")
+        general = ultima(toca(a, "app"))
+        self.assertEqual((general["tipo"], general["boton"], general["url"]),
+                         ("enlace", T.APP_BOTON_GENERAL, T.PAGINA + "#instalar"))
+        self.assertEqual(ultima(txt(a, "Instalar la app"))["tipo"], "enlace")  # escrito, no tocado
+        toca(a, "inscribirme"); toca(a, "autorizo"); toca(a, "otro"); txt(a, "Ana Lozano"); txt(a, "Neiva")
+        txt(a, "Soy periodista")
+        propia = ultima(toca(a, "app"))
+        self.assertEqual((propia["boton"], propia["url"]), (T.APP_BOTON, T.PAGINA + "#hola?n=Ana&p=otro"))
 
     def test_sin_autorizacion_no_guarda_nada(self):
         reg = RegistroEnMemoria()
@@ -668,6 +708,29 @@ class CanalYServidor(unittest.TestCase):
         self.assertTrue(enlace["text"]["preview_url"])  # WhatsApp arma la vista previa del enlace
         sencillo = cuerpo_api(TEL, {"tipo": "texto", "texto": "hola"})
         self.assertEqual((sencillo["text"]["body"], sencillo["text"]["preview_url"]), ("hola", False))
+        url = T.PAGINA + "#hola?n=Luis&p=titular"
+        boton = cuerpo_api(TEL, {"tipo": "enlace", "texto": T.APP_MINERO, "boton": T.APP_BOTON, "url": url})
+        self.assertEqual(boton["interactive"]["type"], "cta_url")
+        self.assertEqual(boton["interactive"]["action"],
+                         {"name": "cta_url", "parameters": {"display_text": "Abrir mi Quilate", "url": url}})
+
+    def test_si_meta_rechaza_el_boton_con_enlace_va_como_texto(self):
+        enviados = []
+
+        def publicar(cuerpo, token, phone_id, api):
+            enviados.append(cuerpo)
+            if cuerpo["type"] == "interactive":
+                raise urllib.error.HTTPError("https://graph.example", 400, "Bad Request", {}, io.BytesIO(b"{}"))
+            return 200
+
+        salida = {"tipo": "enlace", "texto": T.APP_GENERAL, "boton": T.APP_BOTON_GENERAL, "url": T.PAGINA + "#instalar"}
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(enviar_por_whatsapp(TEL, salida, "token", "123", publicar=publicar), 200)
+        self.assertEqual([c["type"] for c in enviados], ["interactive", "text"])
+        self.assertTrue(enviados[1]["text"]["body"].endswith("\n" + T.PAGINA + "#instalar"))
+        with self.assertRaises(urllib.error.HTTPError):  # los demás errores no se esconden
+            enviar_por_whatsapp(TEL, {"tipo": "botones", "texto": "x", "botones": T.BOTONES_MENU}, "t", "1",
+                                publicar=publicar)
 
     def test_firma(self):
         cuerpo = b'{"a":1}'

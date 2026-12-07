@@ -109,6 +109,11 @@ def cuerpo_api(telefono, s):
         return {**base, "type": "interactive", "interactive": {
             "type": "list", "body": {"text": s["texto"][:1024]},
             "action": {"button": s["boton"][:20], "sections": [{"title": s.get("seccion", T.SECCION)[:24], "rows": filas}]}}}
+    if s["tipo"] == "enlace":
+        # Un botón que abre la dirección, sin mostrarla en el texto
+        return {**base, "type": "interactive", "interactive": {
+            "type": "cta_url", "body": {"text": s["texto"][:1024]},
+            "action": {"name": "cta_url", "parameters": {"display_text": s["boton"][:20], "url": s["url"]}}}}
     # Con un enlace, WhatsApp muestra la vista previa de la página (imagen y título)
     return {**base, "type": "text", "text": {"body": s["texto"][:4096], "preview_url": "https://" in s["texto"]}}
 
@@ -120,8 +125,17 @@ def _publicar(cuerpo, token, phone_id, api=API, tiempo=15):
         return r.status
 
 
-def enviar_por_whatsapp(telefono, salida, token, phone_id, api=API):
-    return _publicar(cuerpo_api(telefono, salida), token, phone_id, api)
+def enviar_por_whatsapp(telefono, salida, token, phone_id, api=API, publicar=None):
+    """Manda una salida. Si Meta rechaza el botón con enlace, la manda como texto con la dirección al final."""
+    publicar = publicar or _publicar
+    try:
+        return publicar(cuerpo_api(telefono, salida), token, phone_id, api)
+    except urllib.error.HTTPError as error:
+        if salida.get("tipo") != "enlace":
+            raise
+        print(f"El botón con enlace no salió ({motivo(error)}); lo mando como texto.")
+        texto = {"tipo": "texto", "texto": f"{salida['texto']}\n{salida['url']}"}
+        return publicar(cuerpo_api(telefono, texto), token, phone_id, api)
 
 
 def marcar_leido(id_mensaje, token, phone_id, api=API):

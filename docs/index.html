@@ -84,6 +84,15 @@ h1,h2,h3{margin:0;font-weight:600}
 .row{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:0 16px;margin-top:12px;border-radius:14px;background:var(--fill);font-weight:500;color:var(--ink);text-decoration:none}
 .row .t{flex:1}
 .row .i.c{color:var(--mut);width:20px;height:20px}
+.row2{min-height:68px}
+.row2 b{display:block;font-weight:600}
+.row2 small{display:block;color:var(--mut);font-size:14px;font-weight:400}
+.camino b{display:block;font-weight:600}
+.camino small{display:block;color:var(--mut);font-size:14px;margin-top:2px}
+.checks li.info .ck{background:var(--fill);color:var(--mut);font-weight:600;font-size:14px}
+.lnk{color:var(--g);text-decoration:underline;text-underline-offset:2px;font-weight:500;font-size:inherit}
+.field select{height:46px;max-width:62%;border-radius:12px;border:0;background:var(--fill);padding:0 12px;font-size:16px}
+#traerF input{width:12em;text-align:left}
 .pasos{margin:14px 0 0;padding-left:22px}
 .pasos li{margin:10px 0;padding-left:4px}
 .pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
@@ -401,10 +410,28 @@ div.done .i{width:30px;height:30px;stroke-width:2.4}
 <div><button class="ib" id="eye" type="button" aria-pressed="false" aria-label="Ocultar montos"><svg class="i"><use id="eyeUse" href="#i-eye"/></svg></button><a class="ib" href="#mary" aria-label="Ayuda: habla con Mary"><svg class="i"><use href="#i-help"/></svg></a></div>
 </div>
 <p class="hola" id="hola">Hola, Luis</p>
-<p class="simtag">Simulación con casos de ejemplo</p>
+<p class="simtag" id="simtag">Simulación con casos de ejemplo</p>
 </header>
 
+<div id="yoHome" hidden>
 <div class="blk">
+<h2 class="blk-h" id="yoT">Tu cuenta</h2>
+<p class="big" id="yoBig">Por abrir</p>
+<p class="sub" id="yoSub"></p>
+<ul class="checks camino" id="yoPasos"></ul>
+<div id="yoAcc"></div>
+</div>
+<div class="blk">
+<h2 class="t2">Lo que le contaste a Mary</h2>
+<dl class="dl" id="yoDatos" style="margin-top:12px"></dl>
+<p class="note">Estos datos están solo en este celular: la app no los manda a ningún lado. <button class="lnk" type="button" data-sheet="olvidar">Borrarlos de este celular</button></p>
+</div>
+</div>
+<div class="blk" id="traerB" hidden>
+<button class="row row2" style="margin-top:0" type="button" data-sheet="traer"><svg class="i"><use href="#i-chat"/></svg><span class="t"><b>¿Te inscribiste con Mary?</b><small>Escribe tus datos y ve tu Quilate</small></span><svg class="i c"><use href="#i-chev"/></svg></button>
+</div>
+
+<div class="blk ej">
 <h2 class="blk-h"><button type="button" data-sheet="movimientos">Tu cuenta<svg class="i"><use href="#i-chev"/></svg></button></h2>
 <p class="big amt" id="saldo">$ 0</p>
 <p class="sub">Disponible en la cooperativa aliada</p>
@@ -426,7 +453,7 @@ div.done .i{width:30px;height:30px;stroke-width:2.4}
 </div>
 </div>
 
-<div class="blk">
+<div class="blk ej">
 <h2 class="blk-h"><a href="#credito">Crédito minero<svg class="i"><use href="#i-chev"/></svg></a></h2>
 <p class="lbl">Cupo que sugiere tu expediente</p>
 <p class="big amt" id="hCupo">$ 0</p>
@@ -434,14 +461,14 @@ div.done .i{width:30px;height:30px;stroke-width:2.4}
 <div class="pills"><a class="pill pri" href="#credito">Ver expediente</a><button class="pill" type="button" id="hShare">Compartir</button></div>
 </div>
 
-<div class="blk">
+<div class="blk ej">
 <h2 class="blk-h"><button type="button" data-sheet="fondo">Fondo de cierre<svg class="i"><use href="#i-chev"/></svg></button></h2>
 <p class="lbl" id="hFondoL">Tu subcuenta</p>
 <p class="big amt" id="hFondo">$ 0</p>
 <p class="state" id="hFondoN"></p>
 </div>
 
-<div class="blk">
+<div class="blk ej">
 <h2 class="blk-h"><button type="button" data-sheet="movimientos">Últimas ventas<svg class="i"><use href="#i-chev"/></svg></button></h2>
 <ul class="mov" id="hMov"></ul>
 </div>
@@ -462,6 +489,10 @@ div.done .i{width:30px;height:30px;stroke-width:2.4}
 <section id="s-vender" hidden>
 <div class="ttl"><h1 class="t1" id="vT">Vender</h1><p class="sub" id="whoV"></p></div>
 <form id="f" novalidate>
+<div class="grp" id="minYoG" hidden>
+<h2 class="t2">¿Qué mineral vendes?</h2>
+<label class="field" for="minYo"><span>Mineral</span><select id="minYo"></select></label>
+</div>
 <div class="grp">
 <h2 class="t2">¿A quién le vendes?</h2>
 <div class="opts" id="buyers" role="radiogroup" aria-label="Comprador"></div>
@@ -503,21 +534,22 @@ div.done .i{width:30px;height:30px;stroke-width:2.4}
 <!-- ============================== Crédito ============================== -->
 <section id="s-credito" hidden>
 <div class="ttl"><h1 class="t1">Crédito minero</h1><p class="sub" id="whoE"></p></div>
-<div class="blk" style="border-top:0">
+<div class="blk" id="credYo" hidden style="border-top:0"></div>
+<div class="blk ej" style="border-top:0">
 <p>Puntaje del expediente</p>
 <p class="big num"><span id="sc">0</span><small> de 100</small></p>
 <div class="meter"><i id="scbar"></i></div>
 <span class="badge" id="verdict"></span>
 </div>
-<div class="blk">
+<div class="blk ej">
 <p>Cupo sugerido</p>
 <p class="big amt" id="cupo"></p>
 <p class="sub" id="cupoN"></p>
 <div class="pills"><button class="pill pri" type="button" id="copy"><svg class="i"><use href="#i-copy"/></svg>Copiar para la entidad</button></div>
 </div>
-<div class="blk"><h2 class="t2">Cómo se calcula</h2><ul class="bars" id="comp"></ul></div>
-<div class="blk"><h2 class="t2">Lo vendido cada mes</h2><ul class="bars" id="months"></ul><p class="note" id="capN"></p></div>
-<div class="blk"><h2 class="t2" id="subL">Subcuenta para el cierre</h2><p class="big amt" id="sub"></p><p class="sub" id="subN"></p></div>
+<div class="blk ej"><h2 class="t2">Cómo se calcula</h2><ul class="bars" id="comp"></ul></div>
+<div class="blk ej"><h2 class="t2">Lo vendido cada mes</h2><ul class="bars" id="months"></ul><p class="note" id="capN"></p></div>
+<div class="blk ej"><h2 class="t2" id="subL">Subcuenta para el cierre</h2><p class="big amt" id="sub"></p><p class="sub" id="subN"></p></div>
 </section>
 
 <!-- ============================== Mary ============================== -->
@@ -760,7 +792,7 @@ div.done .i{width:30px;height:30px;stroke-width:2.4}
 <header class="bar"><a class="ib" href="#inicio" aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></a><a class="ib" href="#mary" aria-label="Ayuda: habla con Mary"><svg class="i"><use href="#i-help"/></svg></a></header>
 <div class="who"><span class="avatar lg" id="pIni">LC</span><div><b id="pName">Luis Carvajal</b><span id="pSub"></span></div></div>
 <div class="tiles">
-<button class="row" type="button" data-sheet="breb"><svg class="i"><use href="#i-key"/></svg><span class="t"><b>Cobra al instante con Bre‑B</b><small>Ver tu llave</small></span></button>
+<button class="row" type="button" id="pBreb" data-sheet="breb"><svg class="i"><use href="#i-key"/></svg><span class="t"><b>Cobra al instante con Bre‑B</b><small>Ver tu llave</small></span></button>
 <button class="row" type="button" data-sheet="perfiles"><svg class="i"><use href="#i-swap"/></svg><span class="t"><b>Cambiar de perfil</b><small>Cuatro mineros de ejemplo: oro, esmeraldas y carbón</small></span><svg class="i c"><use href="#i-chev"/></svg></button>
 </div>
 <ul class="menu">
@@ -835,7 +867,9 @@ const BUYERS = {
   esmeraldas: [{name: 'Comercializadora Piedra Verde', ok: true}, {name: 'Taller de talla El Cerro', ok: true}, {name: 'Comprador sin registro', ok: false}],
   carbon: [{name: 'Coquizadora del Altiplano', ok: true}, {name: 'Acopio Carbones del Centro', ok: true}, {name: 'Patio de acopio sin registro', ok: false}]
 };
-const buyersOf = p => BUYERS[p.min];
+// La persona no tiene compradores de ejemplo: elige entre uno con RUCOM y otro sin registro
+const BUY_YO = [{name: 'Tu comprador', ok: true}, {name: 'Otro comprador', ok: false}];
+const buyersOf = p => p.yo ? BUY_YO : (BUYERS[p.min] || BUY_YO);
 const now = new Date(), Y = now.getFullYear(), M = now.getMonth(), D = now.getDate();
 const day = d => new Date(Y, M, Math.min(d, D));
 const fmtDate = d => d.getDate() + ' ' + MES[d.getMonth()];
@@ -876,6 +910,96 @@ const split = (g, price, loan, P) => {
   return {gross, reg, fon, cuo, net: gross - reg - fon - cuo};
 };
 Object.values(PROF).forEach(p => { p.inp = {g: p.g0, price: REF[p.min], loan: p.loan}; p.sales.forEach(s => { s.s = split(s.g, s.price, s.loan, p.P); }); });
+
+/* ---------- Tu Quilate: la app con el nombre de quien se inscribió con Mary ---------- */
+// Al terminar la inscripción, Mary manda un botón con una dirección como …/quilate/#hola?n=María&p=barequero&m=oro.
+// Lo que va después del # no viaja a ningún servidor: la app lo lee, lo guarda solo en este celular y lo quita de la
+// dirección. No hay saldo: Quilate no recibe depósitos y la cuenta la abre una entidad aliada cuando arranque el piloto.
+const YO_KEY = 'quilate.yo';
+const PERFIL_YO = {titular: 'Minería con título', formalizacion: 'Minería en formalización', barequero: 'Barequeo o subsistencia', asociacion: 'Asociación o cooperativa minera', comprador: 'Comprador de minerales', financiera: 'Entidad financiera', inversionista: 'Inversionista o socio', institucion: 'Gremio o entidad pública', otro: 'Aliado del piloto'};
+const MINEROS_YO = ['titular', 'formalizacion', 'barequero', 'asociacion'];
+function leerYo(q) {
+  const s = new URLSearchParams(q), p = s.get('p') || '', m = s.get('m') || '';
+  const n = (s.get('n') || '').replace(/[^\p{L}\p{M}'’ -]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 30);
+  if (!n || !PERFIL_YO[p]) return null;
+  return {n, p, m: MIN[m] ? m : '', v: (s.get('v') || '').replace(/[^\p{L}\p{N}$., -]/gu, '').slice(0, 40), f: new Date().toISOString().slice(0, 10)};
+}
+function guardarYo() { try { if (YO) localStorage.setItem(YO_KEY, JSON.stringify(YO)); else localStorage.removeItem(YO_KEY); } catch (e) {} }
+let YO = null, llegada = '';
+try { YO = JSON.parse(localStorage.getItem(YO_KEY) || 'null'); if (!YO || !YO.n || !PERFIL_YO[YO.p]) YO = null; } catch (e) { YO = null; }
+if (/^#(hola\?|instalar$)/.test(location.hash)) {
+  if (location.hash.startsWith('#hola?')) { const y = leerYo(location.hash.slice(6)); if (y) { YO = y; guardarYo(); } }
+  llegada = location.hash.slice(1, 6);
+  try { history.replaceState(null, '', location.pathname + location.search + '#inicio'); } catch (e) {}
+}
+const esMinero = () => !!YO && MINEROS_YO.includes(YO.p);
+let modoYo = !!YO;
+function crearYo() {
+  delete PROF.yo;
+  if (!esMinero()) return;
+  const sub = YO.p === 'barequero', m = YO.m && (!sub || MIN[YO.m].tope) ? YO.m : '';
+  PROF.yo = {k: 'yo', yo: true, name: YO.n, first: YO.n, ini: YO.n.slice(0, 1).toUpperCase(), kind: sub ? 'barequero' : 'titular', min: m,
+    role: PERFIL_YO[YO.p], sub: 'tu inscripción al piloto', ver: '', cap: 0, P: {reg: m ? MIN[m].reg : 0, fon: sub ? 0 : 3, cuo: 12}, g0: m ? MIN[m].ej : 0, loan: false,
+    hist: [0, 0, 0, 0, 0], prev: 0, sen: 0, saldo0: 0, tel: '', sales: []};
+  PROF.yo.inp = {g: PROF.yo.g0, price: REF[m] || '', loan: false};
+}
+crearYo();
+const ejemploDe = () => YO && YO.m === 'oro' ? (YO.p === 'barequero' ? 'rosa' : 'luis') : (YO && PERS[YO.m]) || 'luis';
+const minYoOpts = p => '<option value="">Elige tu mineral</option>' + Object.keys(MIN).filter(k => p.kind !== 'barequero' || MIN[k].tope).map(k => `<option value="${k}"${k === p.min ? ' selected' : ''}>${MIN[k].n}</option>`).join('');
+const filaYo = (attr, icono, titulo, detalle) => `<button class="row row2" type="button" ${attr}><svg class="i"><use href="#${icono}"/></svg><span class="t"><b>${titulo}</b><small>${detalle}</small></span><svg class="i c"><use href="#i-chev"/></svg></button>`;
+function renderYo() {
+  const min = esMinero(), m = MIN[YO.m];
+  const docs = {titular: 'tu título minero', formalizacion: 'tu trámite de formalización', barequero: 'tu inscripción en Génesis', asociacion: 'los documentos de la asociación y de sus asociados'}[YO.p];
+  const pasos = min ? [
+    ['Inscripción con Mary', 'Lista. Te avisamos por WhatsApp cuando arranque el piloto en tu zona.', true],
+    ['Verificación', 'Tu cédula, ' + docs + ' y la ubicación de la mina.'],
+    ['Cuenta y llave Bre‑B', 'Las abre una entidad aliada, vigilada por la Superfinanciera.'],
+    ['Primera venta', 'Le vendes a un comprador con RUCOM y te llega el pago al instante, ya repartido.']
+  ] : [
+    ['Registro con Mary', 'Listo.', true],
+    ['Conversación con el equipo', 'Te escribimos a tu WhatsApp para conocerte.'],
+    ['Acuerdo para el piloto', 'Definimos juntos cómo participas.']
+  ];
+  $('yoT').textContent = min ? 'Tu cuenta' : 'Lo que sigue';
+  $('yoBig').textContent = min ? 'Por abrir' : 'El equipo te escribe';
+  $('yoSub').textContent = min ? 'Quilate no recibe depósitos: la cuenta la abre una entidad financiera aliada cuando arranque el piloto. Hasta entonces no hay saldo.' : 'Gracias por sumarte al piloto. Mientras tanto, mira cómo funciona la plataforma.';
+  $('yoPasos').innerHTML = pasos.map((x, i) => `<li class="${x[2] ? 'ok' : 'info'}"><span class="ck">${x[2] ? ico('check') : i + 1}</span><span><b>${x[0]}</b><small>${x[1]}</small></span></li>`).join('');
+  const ir = min ? ['data-ir="vender"', 'i-' + (m ? m.ico : 'gold'), m ? 'Simula una venta de ' + m.n.toLowerCase() : 'Simula una venta', 'Cuánto te llegaría, ya repartido']
+    : YO.p === 'comprador' ? ['data-ir="aliados:comprador"', 'i-store', 'Mira lo que vería un comprador', 'Lotes con origen verificado y pagos por Bre‑B']
+    : YO.p === 'financiera' ? ['data-ir="aliados:banco"', 'i-file', 'Mira lo que vería una entidad', 'Expedientes con puntaje y cupo sugerido']
+    : YO.p === 'inversionista' ? ['data-ir="negocio"', 'i-chart', 'Mira el modelo de negocio', 'Cómo gana dinero Quilate']
+    : ['data-ir="nosotros"', 'i-team', 'Conoce el proyecto', 'El video de un minuto y quién está detrás'];
+  $('yoAcc').innerHTML = filaYo(...ir)
+    + (enApp() ? '' : filaYo('data-sheet="instalar"', 'i-phone', 'Instala Quilate en tu celular', 'Sin pasar por la tienda'))
+    + filaYo('data-ejemplo', 'i-swap', 'Mira la app con un minero de ejemplo', 'Con saldo, ventas y crédito simulados');
+  const datos = [['Nombre', YO.n], ['Perfil', PERFIL_YO[YO.p]]];
+  if (m) datos.push(['Mineral', m.n]);
+  if (YO.v) datos.push(['Ventas al mes', YO.v]);
+  $('yoDatos').innerHTML = datos.map(d => `<dt>${d[0]}</dt><dd>${esc(d[1])}</dd>`).join('');
+}
+function credYoHTML(p) {
+  const sub = p.kind === 'barequero';
+  const comp = [[sub ? 'Identidad, inscripción en Génesis y ubicación verificadas' : 'Identidad, título y ubicación verificados', 30], ['Meses con ventas trazadas', 25], ['Volumen de lo que vendes', 20],
+    [sub ? 'Ventas dentro del tope de subsistencia' : 'Ventas que cuadran con la capacidad de la mina', 15], ['Antigüedad del historial', 10]];
+  return '<p class="big">Empieza con tu primera venta</p><p class="sub">Cuando arranque el piloto, cada venta trazada suma a tu expediente. Con él, una entidad aliada decide si te presta y cuánto, y la cuota sale de cada venta.</p>'
+    + `<ul class="checks camino">${comp.map((c, i) => `<li class="info"><span class="ck">${i + 1}</span><span><b>${c[0]}</b><small>Hasta ${c[1]} de 100 puntos</small></span></li>`).join('')}</ul>`
+    + '<div class="pills"><button class="pill pri" type="button" data-ejemplo>Ver un expediente de ejemplo</button></div>';
+}
+function olvidarHTML() {
+  return ['Borrar tus datos de este celular', '<p>La app deja de mostrar tu nombre y vuelve a los casos de ejemplo. Tu inscripción sigue con Mary: para borrarla también, escríbele «borrar mis datos» por WhatsApp.</p><div class="pills"><button class="pill pri" type="button" id="olvidarYa">Borrar de este celular</button><button class="pill" type="button" data-close>Cancelar</button></div>',
+    () => $('olvidarYa').addEventListener('click', () => { YO = null; guardarYo(); crearYo(); closeSheet(); setProfile('luis'); go('inicio'); toast('Listo: borré tus datos de este celular.'); })];
+}
+function traerHTML() {
+  const per = Object.keys(PERFIL_YO).map(k => `<option value="${k}">${PERFIL_YO[k]}</option>`).join('');
+  const min = '<option value="">Prefiero no decir</option>' + Object.keys(MIN).map(k => `<option value="${k}">${MIN[k].n}</option>`).join('');
+  return ['¿Te inscribiste con Mary?', `<p class="sub">Escribe lo mismo que le contaste por WhatsApp y ve tu Quilate. Estos datos se quedan en este celular.</p><form id="traerF" novalidate><label class="field" for="tN"><span>Tu nombre</span><input id="tN" type="text" maxlength="30" autocomplete="given-name"></label><label class="field" for="tP"><span>Tu perfil</span><select id="tP">${per}</select></label><label class="field" for="tM"><span>Tu mineral</span><select id="tM">${min}</select></label><div class="pills"><button class="pill pri" type="submit">Ver mi Quilate</button></div></form>`,
+    () => $('traerF').addEventListener('submit', e => {
+      e.preventDefault();
+      const y = leerYo(new URLSearchParams({n: $('tN').value, p: $('tP').value, m: $('tM').value}).toString());
+      if (!y) { toast('Escribe tu nombre.'); return; }
+      YO = y; guardarYo(); crearYo(); closeSheet(); setProfile('yo'); go('inicio');
+    })];
+}
 const saldo = p => p.saldo0 + p.sales.reduce((a, s) => a + s.s.net, 0);
 const parts = (s, kind, P) => [
   ['Regalías', s.reg, 'c-reg', 'Tasa de referencia: ' + pct(P.reg)],
@@ -912,7 +1036,7 @@ function checks(p, g, b) {
   const m = p.min, out = [b.ok ? ['ok', 'Comprador con RUCOM vigente'] : ['no', 'Comprador sin RUCOM: la venta no se puede registrar']];
   const tot = monthG(p) + g;
   if (p.kind === 'titular') {
-    out.push(tot <= p.cap ? ['ok', `Cuadra con la mina: ${qty(tot, m)} de ${qty(p.cap, m)} este mes`] : ['warn', `Supera la capacidad declarada: ${qty(tot, m)} de ${qty(p.cap, m)} este mes; se registra en revisión`]);
+    out.push(p.yo ? ['info', 'La capacidad de tu mina se verifica cuando arranque el piloto'] : tot <= p.cap ? ['ok', `Cuadra con la mina: ${qty(tot, m)} de ${qty(p.cap, m)} este mes`] : ['warn', `Supera la capacidad declarada: ${qty(tot, m)} de ${qty(p.cap, m)} este mes; se registra en revisión`]);
   } else {
     const [tm, ta] = MIN[m].tope, y = year12(p) + g;
     out.push(y <= ta ? ['ok', `Tope anual: ${qty(y, m)} de ${qty(ta, m)} en los últimos 12 meses`] : ['no', `Pasa el tope de ${qty(ta, m)} al año (${qty(y, m)} en 12 meses): la venta no se puede registrar`]);
@@ -924,6 +1048,8 @@ function checks(p, g, b) {
 const fitG = () => { $('g').style.width = Math.min(7, Math.max(1.4, String($('g').value).length + 0.25)) + 'ch'; };
 function renderVenta() {
   const p = pf(), mi = MIN[p.min];
+  document.querySelectorAll('#f > .grp:not(#minYoG), #f > .stick').forEach(el => { el.hidden = !mi || (!!p.yo && el.classList.contains('stick')); });
+  if (!mi) return;
   fitG();
   p.P.reg = num($('pReg'), 20); p.P.fon = p.kind === 'titular' ? num($('pFon'), 20) : 0; p.P.cuo = num($('pCuo'), 50);
   const g = num($('g'), 1e6), price = num($('p'), 1e9), loan = $('loan').checked;
@@ -965,7 +1091,11 @@ const cupoOf = p => score(p).avg * REF[p.min] * 0.5;
 const fundOf = p => p.kind !== 'titular' ? 0 : p.hist.reduce((a, g) => a + g * REF[p.min], 0) * p.P.fon / 100 + p.sales.reduce((a, s) => a + s.s.fon, 0);
 const verdictOf = (p, t) => t >= 75 ? 'Apto para ' + (p.kind === 'titular' ? 'crédito de capital de trabajo' : 'microcrédito') : t >= 50 ? 'Apto con condiciones' : 'Aún le falta historial';
 function renderExp() {
-  const p = pf(), r = score(p);
+  const p = pf(), yo = !!p.yo;
+  $('credYo').hidden = !yo;
+  document.querySelectorAll('#s-credito .blk.ej').forEach(b => { b.hidden = yo; });
+  if (yo) { $('whoE').textContent = 'Expediente de ' + p.first + '. Todavía no hay ventas.'; $('credYo').innerHTML = credYoHTML(p); return; }
+  const r = score(p);
   $('whoE').textContent = 'Expediente de ' + p.name + '. ' + p.ver + '. Simulación con casos de ejemplo.';
   $('sc').textContent = r.total;
   $('scbar').style.width = r.total + '%';
@@ -1012,7 +1142,7 @@ function renderPanel() {
   document.querySelectorAll('#panSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.p === panel)));
   let h = '';
   if (panel === 'comprador') {
-    const m = pf().min, B = BUYERS[m][0], rows = [];
+    const m0 = modoYo && YO && BUYERS[YO.m] ? YO.m : pf().min, m = BUYERS[m0] ? m0 : 'oro', B = BUYERS[m][0], rows = [];
     Object.values(PROF).filter(p => p.min === m).forEach(p => p.sales.filter(s => s.buyer === 0).forEach(s => rows.push({who: p.name, g: s.g, date: s.date, v: s.g * s.price, code: s.code})));
     OTHERS[m].forEach((o, i) => rows.push({who: o.who, g: o.g, date: o.date, v: o.g * REF[m], code: 'LOTE-' + String(101 + i).padStart(4, '0')}));
     rows.sort((a, b) => b.date - a.date);
@@ -1049,6 +1179,20 @@ function renderPanel() {
 /* ---------- Inicio ---------- */
 const movHTML = (p, list) => list.map(t => `<li><button type="button" data-lote="${t.code}"><span class="mi">${ico(MIN[p.min].ico)}</span><span><b>Venta ${t.code}</b><small>${esc(buyersOf(p)[t.buyer].name)}, ${qty(t.g, p.min)}</small></span><span class="r"><b class="amt">+ ${cop(t.s.net)}</b><small>${fmtDate(t.date)}</small></span></button></li>`).join('');
 function renderHome() {
+  const yo = !!(modoYo && YO);
+  $('yoHome').hidden = !yo;
+  document.querySelectorAll('#s-inicio .blk.ej').forEach(b => { b.hidden = yo; });
+  $('traerB').hidden = !!YO || !enApp();
+  $('pBreb').hidden = yo && !esMinero();
+  $('simtag').textContent = yo ? (esMinero() ? 'Inscripción al piloto lista' : 'Registro en el piloto listo') : 'Simulación con casos de ejemplo';
+  if (yo) {
+    const ini = YO.n.slice(0, 1).toUpperCase();
+    $('avIni').textContent = ini; $('hola').textContent = 'Hola, ' + YO.n;
+    $('pIni').textContent = ini; $('pName').textContent = YO.n;
+    $('pSub').textContent = PERFIL_YO[YO.p] + (esMinero() ? ', inscripción al piloto lista' : ', registro en el piloto listo');
+    renderYo();
+    return;
+  }
   const p = pf();
   $('avIni').textContent = p.ini;
   $('hVendI').setAttribute('href', '#i-' + MIN[p.min].ico);
@@ -1079,19 +1223,23 @@ function renderBuyers() {
   $('buyers').innerHTML = buyersOf(pf()).map((b, i) => `<label class="opt"><input type="radio" name="buyer" value="${i}"${i ? '' : ' checked'}><span><b>${b.name}</b><small${b.ok ? '' : ' class="bad"'}>${b.ok ? 'RUCOM vigente' : 'Sin RUCOM: no se le puede vender'}</small></span></label>`).join('');
 }
 function setProfile(k) {
+  if (k === 'yo' && YO && !PROF.yo) { modoYo = true; renderAll(); return; }  // aliado: cambia el inicio; lo demás sigue con un ejemplo
   if (!PROF[k]) return;
+  modoYo = k === 'yo';
   cur = k;
   const p = pf(), mi = MIN[p.min];
+  $('minYoG').hidden = !p.yo;
+  if (p.yo) $('minYo').innerHTML = minYoOpts(p);
   renderBuyers();
   $('g').value = p.inp.g; $('p').value = p.inp.price; $('loan').checked = p.inp.loan;
   $('pReg').value = p.P.reg; $('pFon').value = p.P.fon; $('pCuo').value = p.P.cuo;
   $('pFon').disabled = p.kind !== 'titular';
-  $('vT').textContent = 'Vender ' + mi.n.toLowerCase();
-  $('gU').textContent = mi.ul;
-  $('g').setAttribute('aria-label', 'Cantidad en ' + mi.ul);
-  $('pL').textContent = 'Precio ' + deLa(p.min);
-  $('pN').innerHTML = PNOTE[p.min];
-  $('whoV').textContent = 'Como ' + p.name + ', ' + p.role.toLowerCase() + '. Simulación con casos de ejemplo.';
+  $('vT').textContent = mi ? 'Vender ' + mi.n.toLowerCase() : 'Simula una venta';
+  $('gU').textContent = mi ? mi.ul : '';
+  $('g').setAttribute('aria-label', 'Cantidad en ' + (mi ? mi.ul : 'unidades'));
+  $('pL').textContent = mi ? 'Precio ' + deLa(p.min) : 'Precio';
+  $('pN').innerHTML = PNOTE[p.min] || 'Escribe lo que te pagan, en pesos.';
+  $('whoV').textContent = p.yo ? 'Simulación para ' + p.first + ', con montos de ejemplo. Cuando arranque el piloto, aquí registrarás tus ventas.' : 'Como ' + p.name + ', ' + p.role.toLowerCase() + '. Simulación con casos de ejemplo.';
   renderAll();
 }
 
@@ -1108,7 +1256,7 @@ function instalarHTML() {
   if (enApp()) return ['Ya tienes Quilate', '<p>Estás usando Quilate como app: la abres desde su ícono en la pantalla de inicio, aunque no tengas señal.</p>'];
   if (pedido) return ['Instala Quilate en tu celular', intro + '<div class="pills"><button class="pill pri" type="button" id="instalarYa">Instalar</button></div>',
     () => $('instalarYa').addEventListener('click', () => { const p = pedido; pedido = null; closeSheet(); if (p) p.prompt().catch(() => {}); })];
-  if (IOS) return ['Instala Quilate en tu iPhone', intro + '<ol class="pasos"><li>Abre esta página en Safari.</li><li>Toca Compartir, el cuadro con la flecha hacia arriba. Si no lo ves, está en el botón de los tres puntos.</li><li>Elige «Agregar a inicio» y toca «Agregar».</li></ol>'];
+  if (IOS) return ['Instala Quilate en tu iPhone', intro + '<ol class="pasos"><li>Abre esta página en Safari.</li><li>Toca Compartir, el cuadro con la flecha hacia arriba. Si no lo ves, está en el botón de los tres puntos.</li><li>Elige «Agregar a inicio» y toca «Agregar».</li></ol>' + (YO ? '<p class="note">En iPhone, la app instalada guarda sus datos aparte de Safari: si al abrirla no ves tu nombre, toca «¿Te inscribiste con Mary?» en el inicio.</p>' : '')];
   if (ANDROID) return ['Instala Quilate en tu celular', intro + '<ol class="pasos"><li>Abre esta página en Chrome. Si la abriste desde WhatsApp, toca los tres puntos y «Abrir en Chrome».</li><li>Toca el menú de los tres puntos.</li><li>Elige «Instalar app» o «Agregar a la pantalla principal».</li></ol>'];
   return ['Instala Quilate en tu celular', intro + '<p>Abre <b>jdpachon9.github.io/quilate</b> en tu celular:</p><ul class="pasos"><li>En Android, con Chrome: menú de los tres puntos y «Instalar app».</li><li>En iPhone, con Safari: Compartir y «Agregar a inicio».</li></ul>'];
 }
@@ -1140,14 +1288,20 @@ function toast(m) {
 }
 const SHEETS = {
   instalar: instalarHTML,
-  movimientos: () => ['Movimientos', `<p class="sub">Ventas de este mes, con montos de ejemplo. Toca una para ver su liquidación.</p><ul class="mov">${movHTML(pf(), pf().sales)}</ul>`],
+  olvidar: olvidarHTML,
+  traer: traerHTML,
+  movimientos: () => !pf().sales.length ? ['Movimientos', '<p class="sub">Aquí verás tus ventas cuando arranque el piloto.</p>'] : ['Movimientos', `<p class="sub">Ventas de este mes, con montos de ejemplo. Toca una para ver su liquidación.</p><ul class="mov">${movHTML(pf(), pf().sales)}</ul>`],
   lote: code => { const p = pf(), t = p.sales.find(x => x.code === code); return t ? ['Liquidación ' + code, ticketHTML(t, p, false)] : null; },
-  breb: () => { const p = pf(); return ['Tu llave Bre‑B', `<p>Con tu llave, el comprador te paga al instante desde cualquier banco o billetera, a cualquier hora. El pago llega ya repartido: regalías, ${p.kind === 'titular' ? 'fondo de cierre, ' : ''}cuota del crédito y lo tuyo.</p><div class="key">${ico('key')}<span><b>Celular terminado en ${p.tel}</b><small>Llave de ejemplo</small></span></div><p class="note">Bre‑B es el sistema de pagos inmediatos del Banco de la República: más de 36 millones de usuarios y 245 entidades.</p>`]; },
-  certificados: () => { const p = pf(); return ['Certificados de origen', `<p class="sub">Cada lote lleva su certificado de origen y el código de trazabilidad de la ANM. Códigos de ejemplo.</p><ul class="lst">${p.sales.map(t => `<li><span class="mi">${ico('doc')}</span><span><b>${t.code}, ${qty(t.g, p.min)}</b><small>${trz(t.n)}, ${esc(buyersOf(p)[t.buyer].name)}</small></span></li>`).join('')}</ul>`]; },
+  breb: () => { const p = pf(); if (p.yo) return ['Tu llave Bre‑B', '<p>Tu llave se activa cuando abras tu cuenta con la entidad aliada, al arrancar el piloto. Con ella, el comprador te paga al instante desde cualquier banco o billetera, a cualquier hora, y el pago llega ya repartido.</p><p class="note">Bre‑B es el sistema de pagos inmediatos del Banco de la República.</p>']; return ['Tu llave Bre‑B', `<p>Con tu llave, el comprador te paga al instante desde cualquier banco o billetera, a cualquier hora. El pago llega ya repartido: regalías, ${p.kind === 'titular' ? 'fondo de cierre, ' : ''}cuota del crédito y lo tuyo.</p><div class="key">${ico('key')}<span><b>Celular terminado en ${p.tel}</b><small>Llave de ejemplo</small></span></div><p class="note">Bre‑B es el sistema de pagos inmediatos del Banco de la República: más de 36 millones de usuarios y 245 entidades.</p>`]; },
+  certificados: () => { const p = pf(); if (!p.sales.length) return ['Certificados de origen', '<p class="sub">Aquí verás el certificado de origen de cada venta cuando arranque el piloto.</p>']; return ['Certificados de origen', `<p class="sub">Cada lote lleva su certificado de origen y el código de trazabilidad de la ANM. Códigos de ejemplo.</p><ul class="lst">${p.sales.map(t => `<li><span class="mi">${ico('doc')}</span><span><b>${t.code}, ${qty(t.g, p.min)}</b><small>${trz(t.n)}, ${esc(buyersOf(p)[t.buyer].name)}</small></span></li>`).join('')}</ul>`]; },
   reparto: () => ['Cómo se reparte cada venta', `<p>El comprador paga una sola vez y la plataforma reparte el pago antes de girarlo: las regalías del mineral, ahorro para el cierre de la mina, cuota del crédito y lo que le queda al minero.</p><div class="rc">${exampleHTML(pf().min)}</div><p class="note">Ejemplo de un minero con título y crédito activo. En la pestaña Vender puedes cambiar la cantidad y el precio.</p>`],
   fondo: () => { const p = pf(), f = fundOf(p); return ['Fondo de cierre', `<p>Es la propuesta que la APMC llevó al Congreso Nacional de Minería Regenerativa de Ibagué: el 3 % de la producción se liquida con las regalías; el 75 % va a una subcuenta a nombre del título y el 25 % a una bolsa solidaria para minas abandonadas. Si el minero cierra bien su mina, lo que sobra vuelve a él.</p><div class="sbar"><span class="c-fon" style="width:75%"></span><span class="c-bol" style="width:25%"></span></div>${p.kind === 'titular' ? `<dl class="dl"><dt>Tu subcuenta</dt><dd class="num">${cop(f * 0.75)}</dd><dt>Bolsa solidaria</dt><dd class="num">${cop(f * 0.25)}</dd></dl>` : '<p class="note">' + p.first + ' trabaja en minería de subsistencia: no tiene título ni obligación de cierre.</p>'}<p class="note">Todavía es una propuesta, no una norma; mientras tanto puede funcionar como ahorro voluntario.</p>`]; },
-  perfiles: () => ['Cambiar de perfil', `<p class="sub">Mira la app como uno de los mineros de ejemplo.</p><div class="opts">${Object.values(PROF).map(p => `<label class="opt"><input type="radio" name="perfil" value="${p.k}"${p.k === cur ? ' checked' : ''}><span><b>${p.name}</b><small>${p.role}, ${p.sub}</small></span></label>`).join('')}</div>`,
-    el => el.querySelectorAll('input[name=perfil]').forEach(r => r.addEventListener('change', () => { setProfile(r.value); closeSheet(); toast('Ahora ves la app como ' + pf().first + '.'); }))],
+  perfiles: () => {
+    const ops = (YO ? [{k: 'yo', name: YO.n, role: PERFIL_YO[YO.p], sub: 'tu inicio'}] : []).concat(['luis', 'rosa', 'marta', 'jorge'].map(k => PROF[k]));
+    const on = k => k === 'yo' ? modoYo : !modoYo && k === cur;
+    return ['Cambiar de perfil', `<p class="sub">${YO ? 'Vuelve a tu inicio o mira' : 'Mira'} la app como uno de los mineros de ejemplo.</p><div class="opts">${ops.map(p => `<label class="opt"><input type="radio" name="perfil" value="${p.k}"${on(p.k) ? ' checked' : ''}><span><b>${esc(p.name)}</b><small>${p.role}, ${p.sub}</small></span></label>`).join('')}</div>`,
+      el => el.querySelectorAll('input[name=perfil]').forEach(r => r.addEventListener('change', () => { setProfile(r.value); closeSheet(); toast(r.value === 'yo' ? 'Volviste a tu inicio, ' + YO.n + '.' : 'Ahora ves la app como ' + pf().first + '.'); }))];
+  },
   controles: () => ['Controles contra el lavado', `<ul class="checks"><li><span class="ck">${ico('check')}</span><span>Solo entra dinero de compradores con RUCOM vigente, el registro de comercializadores de minerales.</span></li><li><span class="ck">${ico('check')}</span><span>Cada pago va atado a un lote con certificado de origen y código de trazabilidad.</span></li><li><span class="ck">${ico('check')}</span><span>Lo vendido tiene que cuadrar con la capacidad de la mina, y la ubicación se cruza con el polígono del título.</span></li><li><span class="ck">${ico('check')}</span><span>La minería de subsistencia tiene topes por mineral (Resolución 40103 de 2017), como 35 g de oro al mes y 420 al año, o 50 quilates de esmeralda al mes y 600 al año: lo que pase del tope del año se bloquea.</span></li><li><span class="ck">${ico('check')}</span><span>Si algo no cuadra, la venta queda en revisión. Los reportes a la UIAF los hace la entidad financiera aliada.</span></li></ul>`]
 };
 function openNamed(name, arg) {
@@ -1157,6 +1311,9 @@ function openNamed(name, arg) {
 document.addEventListener('click', e => {
   const s = e.target.closest('[data-sheet]');
   if (s) { e.preventDefault(); openNamed(s.dataset.sheet); return; }
+  const ir = e.target.closest('[data-ir]');
+  if (ir) { const [v, pn] = ir.dataset.ir.split(':'); if (pn) panel = pn; go(v); return; }
+  if (e.target.closest('[data-ejemplo]')) { closeSheet(); setProfile(ejemploDe()); toast('Ahora ves la app como ' + pf().first + ', con datos de ejemplo.'); return; }
   const l = e.target.closest('[data-lote]');
   if (l) { openNamed('lote', l.dataset.lote); return; }
   if (e.target.closest('[data-close]')) closeSheet();
@@ -1235,6 +1392,7 @@ Lo regenerativo se mide en pesos ahorrados para el cierre, hectáreas restaurada
 Piloto de 12 semanas en Colombia: 20 a 50 mineros de una asociación, un comprador que ya les compra y una entidad financiera que evalúe los expedientes. La zona, la mina y la fecha del piloto todavía no están definidas: dependen de los aliados que se sumen. Si preguntan dónde será, lo dices así y no nombras ningún municipio ni departamento. Se mide qué porcentaje de expedientes se aprueba y en cuántos días, las ventas con pago trazable, el ahorro para el cierre y cuántos mineros siguen al segundo y tercer mes.
 Qué busca el equipo: asociaciones mineras de cualquier mineral para el piloto, compradores con RUCOM, una entidad financiera o cooperativa aliada, un cofundador de cumplimiento financiero, otro con años de campo minero, e inversión pre-semilla cuando el piloto tenga métricas.
 Datos personales: se piden los mínimos, se guardan cifrados y nunca se publican ni se listan por zona; se tratan con autorización del titular, como manda la Ley 1581 de 2012.
+App: Quilate se instala en el celular desde esta página, sin pasar por las tiendas; en Play Store y App Store todavía no está. Quien se inscribe con Mary por WhatsApp recibe un botón para abrir su Quilate con su nombre, su inscripción y lo que sigue. No muestra saldo, porque la cuenta la abre la entidad aliada cuando arranque el piloto.
 La página es una app de ejemplo con cinco pestañas: Inicio (cuenta, crédito, fondo de cierre y ventas de un minero de ejemplo), Vender (simulador de una venta con sus controles), Crédito (expediente con puntaje y cupo), Mary (este chat) y Nosotros (el proyecto, el video de un minuto, para qué minerales sirve, las cifras con fuentes, el modelo de negocio y el fundador). Desde el perfil se cambia entre cuatro mineros de ejemplo: Luis Carvajal, minero de oro con título; Rosa Elena Díaz, barequera de oro; Marta Rincón, minera de esmeraldas con título, y Jorge Ruiz, minero de carbón con título. Son casos de ejemplo, sin zona. También se ven las vistas de aliados: comprador, entidad financiera y fondo de cierre.`;
 
 const TOOLS = [{
@@ -1310,7 +1468,9 @@ function cantidadEn(t) {
 }
 
 function welcome() {
-  bot('Hola, soy Mary, asistente virtual de Quilate, soluciones financieras para mineros. ¿En qué te puedo ayudar?', [NOS, 'Simular una venta', 'Ver el registro', FAQL.minerales, FAQL.credito]);
+  const app = enApp() ? [] : ['Instalar la app'];
+  if (YO) return bot(`Hola, ${YO.n}. Soy Mary, asistente virtual de Quilate. ¿En qué te puedo ayudar?`, [NOS, 'Simular una venta', FAQL.minerales, FAQL.credito].concat(app));
+  bot('Hola, soy Mary, asistente virtual de Quilate, soluciones financieras para mineros. ¿En qué te puedo ayudar?', [NOS, 'Simular una venta', 'Ver el registro', FAQL.minerales, FAQL.credito].concat(app));
 }
 function aboutUs() {
   bot('Quilate es un proyecto de soluciones financieras para la pequeña y mediana minería de cualquier mineral: oro, plata, esmeraldas, carbón, minerales críticos y materiales de construcción. Nació en el Congreso Nacional de Minería Regenerativa, en Ibagué, en diciembre de 2026. Queremos que cada minero legal cobre lo que vende al instante y con soporte, ahorre para el cierre de su mina y arme el historial que le abre el crédito. Empezamos con un piloto en Colombia y queremos llegar a toda América Latina. Mira Quilate en un minuto:');
@@ -1483,6 +1643,7 @@ const CMD = {
   'simular una venta': startSim,
   'otra simulacion': startSim,
   'registrar esta venta': regSim,
+  'instalar la app': () => openNamed('instalar'),
   'ver un expediente de ejemplo': () => { setProfile(C.kind === 'barequero' ? 'rosa' : 'luis'); bot('Te muestro un expediente de ejemplo en la pestaña Crédito.'); go('credito'); }
 };
 Object.keys(FAQL).forEach(k => { CMD[norm(FAQL[k])] = () => faq(k); });
@@ -1612,6 +1773,13 @@ document.querySelectorAll('#panSeg button').forEach(b => b.addEventListener('cli
 document.querySelectorAll('#exSeg button').forEach(b => b.addEventListener('click', () => { exM = b.dataset.m; renderEx(); }));
 $('hShare').addEventListener('click', copyExp);
 $('copy').addEventListener('click', copyExp);
+$('minYo').addEventListener('change', e => {
+  const p = PROF.yo; if (!p) return;
+  const m = MIN[e.target.value] ? e.target.value : '';
+  p.min = m; p.P.reg = m ? MIN[m].reg : 0; p.g0 = m ? MIN[m].ej : 0; p.inp = {g: p.g0, price: REF[m] || '', loan: false};
+  YO.m = m; guardarYo();
+  setProfile('yo');
+});
 $('eye').addEventListener('click', () => {
   const on = document.body.classList.toggle('oculto');
   $('eye').setAttribute('aria-pressed', String(on));
@@ -1624,7 +1792,7 @@ track.addEventListener('scroll', () => { const i = Math.round(track.scrollLeft /
 
 $('f').addEventListener('submit', e => {
   e.preventDefault();
-  if ($('go').disabled) return;
+  if ($('go').disabled || pf().yo) return;
   const p = pf(), g = num($('g'), 1e6), price = num($('p'), 1e9), loan = $('loan').checked, buyer = buyerIdx();
   const cks = checks(p, g, buyersOf(p)[buyer]);
   const n = lot++;
@@ -1638,13 +1806,21 @@ $('cf').addEventListener('submit', e => { e.preventDefault(); if (send($('ci').v
 $('reset').addEventListener('click', resetChat);
 
 if (WHATSAPP) document.querySelectorAll('[data-wa]').forEach(a => { a.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('Hola, quiero conocer el proyecto'); a.hidden = false; });
-setProfile('luis');
+setProfile(PROF.yo ? 'yo' : 'luis');
+if (YO && !PROF.yo) setProfile('yo');
 renderEx();
 renderCalc();
 welcome();
 aiStatus();
 aiInit();
 show(location.hash.slice(1));
+// Quien llega desde el botón de Mary ve de una vez cómo instalarla
+if (llegada && !enApp()) {
+  let abierto = false;
+  const abrir = () => { if (!abierto) { abierto = true; openNamed('instalar'); } };
+  addEventListener('beforeinstallprompt', () => setTimeout(abrir, 200), {once: true});
+  setTimeout(abrir, 2500);
+}
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 }
 </script>

@@ -18,6 +18,11 @@
 <meta name="theme-color" content="#1A5E52">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"%3E%3Crect width="512" height="512" rx="112" fill="%231A5E52"/%3E%3Cg transform="translate%28130.6 106.0%29 scale%280.7463%29 translate%28-40 -20%29"%3E%3Cpath d="M40 85 L207 20 L376 84 L376 300 L207 420 L40 320 Z M107 132 L207 95 L309 131 L309 270 L207 342 L107 282 Z" fill="%23FFFFFF" fill-rule="evenodd"/%3E%3Cpath d="M305 289 L376 345 L376 402 L332 402 L270 354 Z" fill="%23FFFFFF"/%3E%3Cpath d="M127 270.7 L127 249 L171 249 L171 296.7 Z" fill="%23B97A4E"/%3E%3Cpath d="M207 318 L185 305 L185 199 L231 199 L231 300.8 Z" fill="%23A3A6A5"/%3E%3Cpath d="M245 290.8 L245 152 L289 152 L289 259.3 Z" fill="%23CDA235"/%3E%3C/g%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="marca/quilate-icono-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Quilate">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
 /* Quilate. Una app de banco, no una página de presentación: fondo blanco, el verde del logo donde Nu usa morado, la letra del
    sistema (San Francisco en iPhone, Roboto en Android) para que se vea nativa, secciones separadas por líneas,
@@ -79,6 +84,8 @@ h1,h2,h3{margin:0;font-weight:600}
 .row{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:0 16px;margin-top:12px;border-radius:14px;background:var(--fill);font-weight:500;color:var(--ink);text-decoration:none}
 .row .t{flex:1}
 .row .i.c{color:var(--mut);width:20px;height:20px}
+.pasos{margin:14px 0 0;padding-left:22px}
+.pasos li{margin:10px 0;padding-left:4px}
 .pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:23px;background:var(--fill);color:var(--ink);font-weight:600;text-decoration:none}
 .pill.pri{background:var(--g);color:#fff}
@@ -376,6 +383,7 @@ div.done .i{width:30px;height:30px;stroke-width:2.4}
 <symbol id="i-plus" viewBox="0 0 24 24"><circle cx="10" cy="8.5" r="3.5"/><path d="M3.5 19.5c.7-3.4 3.3-5.5 6.5-5.5 1.5 0 2.9.4 4 1.3M18 14v6M15 17h6"/></symbol>
 <symbol id="i-warn" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.6v5.2"/><circle cx="12" cy="16.2" r="1" fill="currentColor" stroke="none"/></symbol>
 <symbol id="i-steps" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><path d="M6 8v8M11 6h9M11 12h7M11 18h9"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.2"/><path d="M12 7v6.5M9.2 10.8l2.8 2.8 2.8-2.8M10.5 18h3"/></symbol>
 <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5v-3a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/></symbol>
 <symbol id="marca" viewBox="40 20 336 402"><path d="M40 85 L207 20 L207 95 L107 132 Z" fill="#2E8B6E" stroke="#2E8B6E" stroke-width=".6" stroke-linejoin="round"/><path d="M207 20 L376 84 L309 131 L207 95 Z" fill="#2E8B6E" stroke="#2E8B6E" stroke-width=".6" stroke-linejoin="round"/><path d="M376 84 L376 300 L309 270 L309 131 Z" fill="#1A5E52" stroke="#1A5E52" stroke-width=".6" stroke-linejoin="round"/><path d="M376 300 L207 420 L207 342 L309 270 Z" fill="#1A5E52" stroke="#1A5E52" stroke-width=".6" stroke-linejoin="round"/><path d="M207 420 L40 320 L107 282 L207 342 Z" fill="#1A5E52" stroke="#1A5E52" stroke-width=".6" stroke-linejoin="round"/><path d="M40 320 L40 85 L107 132 L107 282 Z" fill="#1A5E52" stroke="#1A5E52" stroke-width=".6" stroke-linejoin="round"/><path d="M305 289 L376 345 L376 402 L332 402 L270 354 Z" fill="#1A5E52"/><path d="M127 270.7 L127 249 L171 249 L171 296.7 Z" fill="#B97A4E"/><path d="M207 318 L185 305 L185 199 L231 199 L231 300.8 Z" fill="#A3A6A5"/><path d="M245 290.8 L245 152 L289 152 L289 259.3 Z" fill="#CDA235"/></symbol>
 <symbol id="marca-b" viewBox="40 20 336 402"><path d="M40 85 L207 20 L376 84 L376 300 L207 420 L40 320 Z M107 132 L207 95 L309 131 L309 270 L207 342 L107 282 Z" fill="#FFFFFF" fill-rule="evenodd"/><path d="M305 289 L376 345 L376 402 L332 402 L270 354 Z" fill="#FFFFFF"/><path d="M127 270.7 L127 249 L171 249 L171 296.7 Z" fill="#B97A4E"/><path d="M207 318 L185 305 L185 199 L231 199 L231 300.8 Z" fill="#A3A6A5"/><path d="M245 290.8 L245 152 L289 152 L289 259.3 Z" fill="#CDA235"/></symbol>
@@ -412,8 +420,9 @@ div.done .i{width:30px;height:30px;stroke-width:2.4}
 <a href="#vender"><span>Simula cuánto te llega por lo que vendes, ya repartido</span><svg viewBox="0 0 54 54" aria-hidden="true"><rect x="11" y="30" width="9" height="14" rx="2" fill="#B97A4E"/><rect x="22.5" y="21" width="9" height="23" rx="2" fill="#A3A6A5"/><rect x="34" y="11" width="9" height="33" rx="2" fill="#CDA235"/></svg></a>
 <a href="#credito"><span>Así se arma tu expediente para pedir crédito</span><svg viewBox="0 0 54 54" aria-hidden="true"><rect x="12" y="8" width="30" height="38" rx="4" fill="#fff"/><rect x="18" y="30" width="4" height="9" rx="1" fill="#1A5E52"/><rect x="25" y="24" width="4" height="15" rx="1" fill="#1A5E52"/><rect x="32" y="19" width="4" height="20" rx="1" fill="#D9A520"/><rect x="18" y="14" width="12" height="3" rx="1.5" fill="#B9CFC1"/></svg></a>
 <a href="#buscamos"><span>¿Eres minero o aliado? Súmate al piloto en Colombia</span><svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="19" fill="#fff"/><path d="M27 15c-5 0-8.5 3.8-8.5 8.6C18.5 30 27 39 27 39s8.5-9 8.5-15.4C35.5 18.8 32 15 27 15z" fill="#1A5E52"/><circle cx="27" cy="23.5" r="3.2" fill="#fff"/></svg></a>
+<a href="#" data-sheet="instalar" data-instalar><span>Instala Quilate en tu celular, sin pasar por las tiendas</span><svg viewBox="0 0 54 54" aria-hidden="true"><rect x="15" y="6" width="24" height="42" rx="5" fill="#fff"/><rect x="19" y="12" width="16" height="26" rx="2" fill="#1A5E52"/><path d="M27 17v11M22.5 24l4.5 4.5 4.5-4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="23.5" y="42" width="7" height="2.4" rx="1.2" fill="#B9CFC1"/></svg></a>
 </div>
-<div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+<div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i data-instalar></i></div>
 </div>
 </div>
 
@@ -755,6 +764,7 @@ div.done .i{width:30px;height:30px;stroke-width:2.4}
 <button class="row" type="button" data-sheet="perfiles"><svg class="i"><use href="#i-swap"/></svg><span class="t"><b>Cambiar de perfil</b><small>Cuatro mineros de ejemplo: oro, esmeraldas y carbón</small></span><svg class="i c"><use href="#i-chev"/></svg></button>
 </div>
 <ul class="menu">
+<li data-instalar><button type="button" data-sheet="instalar"><svg class="i"><use href="#i-phone"/></svg><span class="tx"><b>Instalar Quilate</b><small>Tenerla en tu celular como app</small></span><svg class="i c"><use href="#i-chev"/></svg></button></li>
 <li><a href="#aliados"><svg class="i"><use href="#i-store"/></svg><span class="tx"><b>Vistas de aliados</b><small>Comprador, entidad financiera y fondo de cierre</small></span><svg class="i c"><use href="#i-chev"/></svg></a></li>
 <li><button type="button" data-sheet="controles"><svg class="i"><use href="#i-shield"/></svg><span class="tx"><b>Controles contra el lavado</b><small>RUCOM, certificado de origen y topes</small></span><svg class="i c"><use href="#i-chev"/></svg></button></li>
 <li><a href="privacidad.html"><svg class="i"><use href="#i-lock"/></svg><span class="tx"><b>Datos y privacidad</b><small>Política de datos, Ley 1581 de 2012</small></span><svg class="i c"><use href="#i-chev"/></svg></a></li>
@@ -1085,6 +1095,24 @@ function setProfile(k) {
   renderAll();
 }
 
+/* ---------- Instalar como app, sin pasar por las tiendas ---------- */
+const UA = navigator.userAgent;
+const IOS = /iPhone|iPad|iPod/.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const ANDROID = /Android/i.test(UA);
+const enApp = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+let pedido = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); pedido = e; });
+addEventListener('appinstalled', () => { pedido = null; toast('Listo: Quilate quedó en tu pantalla de inicio.'); });
+function instalarHTML() {
+  const intro = '<p>Queda con su ícono en la pantalla de inicio, se abre como cualquier app y funciona aunque no tengas señal. Se instala desde aquí, sin pasar por las tiendas.</p>';
+  if (enApp()) return ['Ya tienes Quilate', '<p>Estás usando Quilate como app: la abres desde su ícono en la pantalla de inicio, aunque no tengas señal.</p>'];
+  if (pedido) return ['Instala Quilate en tu celular', intro + '<div class="pills"><button class="pill pri" type="button" id="instalarYa">Instalar</button></div>',
+    () => $('instalarYa').addEventListener('click', () => { const p = pedido; pedido = null; closeSheet(); if (p) p.prompt().catch(() => {}); })];
+  if (IOS) return ['Instala Quilate en tu iPhone', intro + '<ol class="pasos"><li>Abre esta página en Safari.</li><li>Toca Compartir, el cuadro con la flecha hacia arriba. Si no lo ves, está en el botón de los tres puntos.</li><li>Elige «Agregar a inicio» y toca «Agregar».</li></ol>'];
+  if (ANDROID) return ['Instala Quilate en tu celular', intro + '<ol class="pasos"><li>Abre esta página en Chrome. Si la abriste desde WhatsApp, toca los tres puntos y «Abrir en Chrome».</li><li>Toca el menú de los tres puntos.</li><li>Elige «Instalar app» o «Agregar a la pantalla principal».</li></ol>'];
+  return ['Instala Quilate en tu celular', intro + '<p>Abre <b>jdpachon9.github.io/quilate</b> en tu celular:</p><ul class="pasos"><li>En Android, con Chrome: menú de los tres puntos y «Instalar app».</li><li>En iPhone, con Safari: Compartir y «Agregar a inicio».</li></ul>'];
+}
+
 /* ---------- Hojas que suben desde abajo ---------- */
 const sheet = $('sheet'), sheetBg = $('sheetBg');
 let lastFocus = null, toastT = 0;
@@ -1111,6 +1139,7 @@ function toast(m) {
   clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 3000);
 }
 const SHEETS = {
+  instalar: instalarHTML,
   movimientos: () => ['Movimientos', `<p class="sub">Ventas de este mes, con montos de ejemplo. Toca una para ver su liquidación.</p><ul class="mov">${movHTML(pf(), pf().sales)}</ul>`],
   lote: code => { const p = pf(), t = p.sales.find(x => x.code === code); return t ? ['Liquidación ' + code, ticketHTML(t, p, false)] : null; },
   breb: () => { const p = pf(); return ['Tu llave Bre‑B', `<p>Con tu llave, el comprador te paga al instante desde cualquier banco o billetera, a cualquier hora. El pago llega ya repartido: regalías, ${p.kind === 'titular' ? 'fondo de cierre, ' : ''}cuota del crédito y lo tuyo.</p><div class="key">${ico('key')}<span><b>Celular terminado en ${p.tel}</b><small>Llave de ejemplo</small></span></div><p class="note">Bre‑B es el sistema de pagos inmediatos del Banco de la República: más de 36 millones de usuarios y 245 entidades.</p>`]; },
@@ -1589,6 +1618,7 @@ $('eye').addEventListener('click', () => {
   $('eye').setAttribute('aria-label', on ? 'Mostrar montos' : 'Ocultar montos');
   $('eyeUse').setAttribute('href', on ? '#i-eyeoff' : '#i-eye');
 });
+if (enApp()) document.querySelectorAll('[data-instalar]').forEach(el => el.remove());
 const track = $('promoT'), dots = document.querySelectorAll('.dots i');
 track.addEventListener('scroll', () => { const i = Math.round(track.scrollLeft / Math.max(track.clientWidth, 1)); dots.forEach((d, j) => d.classList.toggle('on', i === j)); }, {passive: true});
 
@@ -1615,6 +1645,7 @@ welcome();
 aiStatus();
 aiInit();
 show(location.hash.slice(1));
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 }
 </script>
 </body>

@@ -1,0 +1,30 @@
+{
+  "id": "/quilate/",
+  "name": "Quilate: soluciones financieras para mineros",
+  "short_name": "Quilate",
+  "description": "Cada venta de oro, esmeraldas, carbón o cualquier mineral, pagada al instante y con soporte. Ahorro para el cierre de la mina e historial para acceder a crédito. Simulación con casos de ejemplo.",
+  "lang": "es-CO",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFFFF",
+  "theme_color": "#1A5E52",
+  "categories": ["finance", "business"],
+  "icons": [
+    {"src": "marca/app/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "marca/app/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "marca/app/icono-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "marca/app/icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Simular una venta", "short_name": "Vender", "url": "./#vender", "icons": [{"src": "marca/app/icono-192.png", "sizes": "192x192", "type": "image/png"}]},
+    {"name": "Hablar con Mary", "short_name": "Mary", "url": "./#mary", "icons": [{"src": "marca/app/icono-192.png", "sizes": "192x192", "type": "image/png"}]}
+  ],
+  "screenshots": [
+    {"src": "marca/app/pantalla-inicio.jpg", "sizes": "1080x2160", "type": "image/jpeg", "form_factor": "narrow", "label": "Inicio: la cuenta del minero y cómo se reparte cada venta"},
+    {"src": "marca/app/pantalla-vender.jpg", "sizes": "1080x2160", "type": "image/jpeg", "form_factor": "narrow", "label": "Vender: cuánto te llega, ya repartido"},
+    {"src": "marca/app/pantalla-mary.jpg", "sizes": "1080x2160", "type": "image/jpeg", "form_factor": "narrow", "label": "Mary, la asistente virtual"}
+  ]
+}

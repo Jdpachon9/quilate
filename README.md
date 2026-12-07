@@ -63,7 +63,7 @@ El proyecto no recibe depósitos ni presta dinero propio: la cuenta y el crédit
 |---|---|---|
 | Mary, la asistente de WhatsApp | Saluda, cuenta quiénes somos con el enlace al video de un minuto, inscribe al piloto con autorización de datos (Ley 1581 de 2012), hace preguntas de validación según el perfil y el mineral, simula ventas de cualquier mineral con sus regalías, responde dudas con IA acotada al proyecto y guarda todo en una hoja de Google | [`bot/`](bot) |
 | Tablero de tracción | La hoja de inscritos y el comando «resumen» por WhatsApp para el fundador: inscritos por perfil y por mineral, cuántos cobran en efectivo y a cuántos les negaron crédito | [`bot/hoja.py`](bot/hoja.py) |
-| La app | Arquitectura de app bancaria con cuatro mineros de ejemplo, de oro, esmeraldas y carbón: inicio con cuenta, crédito y fondo de cierre; vender con los controles de cada mineral; expediente de crédito; Mary; vistas del comprador, la entidad y el fondo; y Nosotros, con los minerales, las cifras con fuente, el modelo de negocio y el fundador | [`docs/index.html`](docs/index.html) |
+| La app | Arquitectura de app bancaria con cuatro mineros de ejemplo, de oro, esmeraldas y carbón: inicio con cuenta, crédito y fondo de cierre; vender con los controles de cada mineral; expediente de crédito; Mary; vistas del comprador, la entidad y el fondo; y Nosotros, con los minerales, las cifras con fuente, el modelo de negocio y el fundador. Se instala en el celular desde la misma página, sin pasar por las tiendas, y abre aunque no haya señal | [`docs/index.html`](docs/index.html), [`docs/manifest.webmanifest`](docs/manifest.webmanifest), [`docs/sw.js`](docs/sw.js) |
 | Video de un minuto | Vertical, para WhatsApp y LinkedIn, con su página para compartir | [`docs/video/`](docs/video/index.html), código en [`video/`](video) |
 
 Lo que cuida Mary:
@@ -130,7 +130,9 @@ bot/            Mary, la asistente de WhatsApp (Python, sin frameworks)
   whatsapp.py   servidor para Cloud Run: webhook de Meta y política de datos
 pruebas/        pruebas automáticas, sin internet
 docs/           la app, la página del video, la política de datos y el video (GitHub Pages)
+  sw.js         la copia de la app en el celular, para abrirla sin señal
   marca/        el logo en SVG y PNG: a color, en blanco, ícono y foto de perfil para WhatsApp
+    app/        íconos y pantallas de la app instalable, que sirven también para las tiendas
 video/          código del video (HTML, Playwright y ffmpeg) y su música
 ```
 

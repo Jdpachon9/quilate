@@ -7,6 +7,10 @@
 La hoja es el tablero de tracción: se abre en Google Sheets, Excel o Power BI. Con una regla de notificación
 (Herramientas > Reglas de notificación) llega un correo cada vez que alguien se inscribe.
 
+Si cambian las columnas de una pestaña (por ejemplo, cuando el formulario pasó de gramos de oro a ventas en pesos
+de cualquier mineral), la pestaña vieja se guarda con otro nombre, «inscritos hasta 2026-12-07», y se crea una
+nueva con el encabezado nuevo: nada se borra ni queda en la columna equivocada.
+
 Se configura con dos variables de Cloud Run:
 - HOJA_URL: el enlace de la hoja.
 - HOJA_CUENTA: el contenido del archivo JSON de la cuenta de servicio, que debe tener acceso de editor a la hoja.
@@ -14,9 +18,10 @@ Se configura con dos variables de Cloud Run:
 import json
 import threading
 from collections import Counter
+from datetime import datetime, timedelta, timezone
 
 COLUMNAS = {
-    "inscritos": ["fecha", "telefono", "nombre", "perfil", "municipio", "pago", "gramos_mes", "negado",
+    "inscritos": ["fecha", "telefono", "nombre", "perfil", "mineral", "municipio", "pago", "venta_mes", "negado",
                   "credito_para", "asociados", "compra_mes", "origen_util", "atiende_mineros", "requisitos",
                   "interes", "experiencia", "entidad", "aporte", "autorizacion", "canal"],
     "mensajes": ["fecha", "telefono", "nombre", "mensaje", "autorizacion"],
@@ -43,23 +48,46 @@ class RegistroEnMemoria:
 
 
 class RegistroEnHoja:
-    """Las tres pestañas de una hoja de Google (gspread). Si falta una pestaña, la crea con su encabezado."""
+    """Las tres pestañas de una hoja de Google (gspread). Si falta una pestaña, la crea con su encabezado; si su
+    encabezado ya no coincide con las columnas, la guarda con otro nombre y crea una nueva."""
 
-    def __init__(self, libro):
+    def __init__(self, libro, hoy=None):
         self.libro = libro
+        self.hoy = hoy or datetime.now(timezone(timedelta(hours=-5))).date().isoformat()
         self._candado = threading.Lock()
         self._pestañas = {}
         for nombre, columnas in COLUMNAS.items():
             self._pestañas[nombre] = self._abrir(nombre, columnas)
 
+    def _nueva(self, nombre, columnas):
+        hoja = self.libro.add_worksheet(title=nombre, rows=1000, cols=len(columnas))
+        hoja.append_row(columnas, value_input_option="RAW")
+        return hoja
+
     def _abrir(self, nombre, columnas):
         try:
             hoja = self.libro.worksheet(nombre)
         except Exception:
-            hoja = self.libro.add_worksheet(title=nombre, rows=1000, cols=len(columnas))
-        if not any(hoja.row_values(1)):
+            return self._nueva(nombre, columnas)
+        encabezado = [str(c).strip() for c in hoja.row_values(1)]
+        if not any(encabezado):
             hoja.append_row(columnas, value_input_option="RAW")
+            return hoja
+        if encabezado[:len(columnas)] != columnas:
+            self._guardar_aparte(hoja, nombre)
+            print(f"La pestaña «{nombre}» tenía otras columnas: quedó guardada aparte y se creó una nueva.")
+            return self._nueva(nombre, columnas)
         return hoja
+
+    def _guardar_aparte(self, hoja, nombre):
+        titulo = f"{nombre} hasta {self.hoy}"
+        for n in range(2, 12):
+            try:
+                hoja.update_title(titulo)
+                return
+            except Exception:
+                titulo = f"{nombre} hasta {self.hoy} ({n})"
+        raise RuntimeError(f"No se pudo renombrar la pestaña «{nombre}»")
 
     def agregar(self, pestaña, datos):
         fila = [str(datos.get(c, "") if datos.get(c) is not None else "") for c in COLUMNAS[pestaña]]
@@ -91,6 +119,9 @@ def resumen(inscritos, mensajes=()):
     perfiles = Counter(str(f.get("perfil") or "Sin perfil") for f in inscritos)
     lineas = ["*Resumen del piloto*", f"Inscritos: *{total}*"]
     lineas += [f"• {p}: {n}" for p, n in perfiles.most_common()]
+    minerales = Counter(str(f.get("mineral")) for f in inscritos if f.get("mineral"))
+    if minerales:
+        lineas += ["", "Por mineral:"] + [f"• {m}: {n}" for m, n in minerales.most_common()]
     mineros = [f for f in inscritos if f.get("perfil") in PERFILES_MINEROS]
     if mineros:
         efectivo = sum(1 for f in mineros if f.get("pago") in ("Efectivo", "Los dos"))

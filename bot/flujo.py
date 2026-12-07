@@ -3,7 +3,8 @@
 Qué puede hacer la persona
 - Inscribirse al piloto: autorización de datos, perfil, nombre, municipio y unas preguntas cortas según el perfil.
   Esas respuestas son la tracción del proyecto: cuántos cobran en efectivo, a cuántos les negaron crédito, etc.
-- Simular una venta: cuánto le llega por cierta cantidad de gramos, con las cifras puestas por código.
+- Simular una venta de oro, plata, esmeraldas, carbón u otro mineral: cuánto le llega, con las regalías de ese
+  mineral y las cifras puestas por código.
 - Saber más del proyecto: el enlace al video de un minuto y quién está detrás.
 - Ver cómo funciona, leer las preguntas frecuentes o dejarle un mensaje al equipo.
 - Preguntar lo que quiera sobre el proyecto: responde la IA con la ficha del proyecto o, si no hay IA o la respuesta
@@ -24,7 +25,8 @@ from datetime import datetime, timedelta, timezone
 from . import textos as T
 from .hoja import RegistroEnMemoria, resumen
 from .ia import cifras_ok, limpiar
-from .reparto import MAX_GRAMOS, PRECIO_GRAMO, gramos_en_pregunta, leer_gramos, texto_simulacion
+from .minerales import DESCRIPCIONES, EN_WHATSAPP, MINERALES, con_subsistencia, cuantos, un
+from .reparto import PRECIO_GRAMO, cantidad_en_pregunta, leer_numero, leer_pesos, texto_simulacion
 
 COLOMBIA = timezone(timedelta(hours=-5))
 MINUTOS_DE_CONVERSACION = 30
@@ -33,6 +35,7 @@ MAX_POR_PERSONA = 60
 MAX_IA_AL_DIA = 300
 MAX_CARACTERES = 500
 MAX_CUERPO = 1024
+MAX_PRECIO = 1_000_000_000  # pesos por unidad: más que eso parece el total de la venta
 TIPOS_LEIDOS = {"text", "interactive", "button"}
 
 SALUDOS = {"hola", "holi", "ola", "buenas", "buenos dias", "buenas tardes", "buenas noches", "buen dia", "hey",
@@ -124,6 +127,14 @@ def nombre_de(texto):
         return ""
     palabras = t.lower().split(" ")
     return " ".join(p if (i and p in CONECTORES) else p[:1].upper() + p[1:] for i, p in enumerate(palabras))
+
+
+def campos(mineral):
+    """Lo que llena las plantillas de la simulación: «¿Cuántos gramos de oro…?», «¿A cuánto te pagan la tonelada
+    de carbón?»."""
+    m = MINERALES[mineral]
+    return {"cuantos": cuantos(mineral), "plural": m["plural"], "texto": m["texto"], "ejemplo": m["ejemplo"],
+            "el": m["el"], "un": un(mineral), "maximo": f"{m['maximo']:,}".replace(",", ".")}
 
 
 def primer_nombre(nombre):
@@ -262,7 +273,8 @@ class Asistente:
     def _es_saludo(corto):
         """El primer mensaje es solo un saludo (o el texto que trae el enlace de WhatsApp): basta con la bienvenida."""
         palabras = corto.split()
-        if re.search(r"inscrib|registr|simul|credit|prest|invert|socio|vend|gramo|borrar|equipo", corto):
+        if re.search(r"inscrib|registr|simul|credit|prest|invert|socio|vend|gramo|quilate|tonelad|mineral|esmerald|"
+                     r"carbon|borrar|equipo", corto):
             return False
         return (corto in SALUDOS or not palabras
                 or (len(palabras) <= 8 and ("hola" in palabras or "informacion" in palabras or "proyecto" in palabras)))
@@ -293,9 +305,9 @@ class Asistente:
             return self._paso(est, clave, telefono, crudo, rid)
         if rid:  # un botón viejo de una conversación que ya se cerró
             return self._menu()
-        g = gramos_en_pregunta(crudo)
-        if 0 < g <= MAX_GRAMOS:
-            return self._iniciar_simulacion(est, clave, g)
+        mineral, cant = cantidad_en_pregunta(crudo)
+        if mineral and 0 < cant <= MINERALES[mineral]["maximo"]:
+            return self._iniciar_simulacion(est, clave, mineral, cant)
         return self._pregunta_libre(est, crudo)
 
     def _paso_libre(self, est):
@@ -358,10 +370,15 @@ class Asistente:
                 otra = T.NUMERO_OTRA_VEZ if q.get("numero") else T.LIBRE_OTRA_VEZ
                 return [salida_texto(otra if aviso else q["texto"])]
             salidas = self._preguntar(est, q)
+        elif paso == "sim_mineral":
+            salidas = [self._lista_minerales()]
         elif paso == "sim_tipo":
             salidas = [salida_botones(T.SIM_TIPO, T.BOTONES_SIM_TIPO)]
-        elif paso == "sim_gramos":
-            return [salida_texto(T.SIM_GRAMOS_OTRA_VEZ if aviso else T.SIM_GRAMOS)]
+        elif paso == "sim_cantidad":
+            plantilla = T.SIM_CANTIDAD_OTRA_VEZ if aviso else T.SIM_CANTIDAD
+            return [salida_texto(plantilla.format(**campos(est["datos"]["mineral"])))]
+        elif paso == "sim_precio":
+            return [salida_texto(T.SIM_PRECIO_OTRA_VEZ if aviso else T.SIM_PRECIO.format(**campos(est["datos"]["mineral"])))]
         elif paso == "sim_credito":
             salidas = [salida_botones(T.SIM_CREDITO, T.BOTONES_SIM_CREDITO)]
         elif paso == "mensaje":
@@ -458,7 +475,7 @@ class Asistente:
         if q.get("lista"):
             return next((titulo for i, titulo, _ in q["lista"] if i == rid), None)
         if q.get("numero"):
-            n = leer_gramos(crudo)
+            n = leer_numero(crudo)
             return str(int(n)) if 1 <= n <= 100000 else None
         texto = re.sub(r"\s+", " ", crudo).strip()
         return texto[:300] if len(texto) >= 2 else None
@@ -487,49 +504,88 @@ class Asistente:
         return [salida_botones(T.FIN_ALIADO.format(nombre=primer_nombre(nombre)), T.BOTONES_FIN_ALIADO)]
 
     # ------------------------------------------------ simulación de una venta
-    def _iniciar_simulacion(self, est, clave, g=0.0):
+    # Pasos: mineral → cómo trabaja (solo si el mineral tiene minería de subsistencia y no se sabe por su perfil) →
+    # cantidad → precio (el oro usa el de referencia) → crédito → resultado.
+    def _iniciar_simulacion(self, est, clave, mineral=None, cant=0.0):
         self._reiniciar(est)
-        est.update(flujo="simulacion", datos={"gramos": g} if g else {})
-        perfil = self._perfil(clave)
-        if perfil == "barequero":
-            est["datos"]["tipo"] = "barequero"
-        elif perfil in ("titular", "formalizacion", "asociacion"):
-            est["datos"]["tipo"] = "titular"
-        if "tipo" not in est["datos"]:
-            est["paso"] = "sim_tipo"
-            return [salida_botones(T.SIM_TIPO, T.BOTONES_SIM_TIPO)]
-        return self._sim_siguiente(est)
+        est.update(flujo="simulacion", datos={})
+        if mineral:
+            est["datos"]["mineral"] = mineral
+            if cant:
+                est["datos"]["cantidad"] = cant
+        return self._sim_siguiente(est, clave)
 
     @staticmethod
-    def _sim_siguiente(est):
-        if not est["datos"].get("gramos"):
-            est["paso"], est["opciones"] = "sim_gramos", []
-            return [salida_texto(T.SIM_GRAMOS)]
+    def _lista_minerales():
+        filas = [(c, MINERALES[c]["nombre"], DESCRIPCIONES[c]) for c in EN_WHATSAPP]
+        return salida_lista(T.SIM_MINERAL, T.SIM_MINERAL_BOTON, filas, "Minerales")
+
+    def _sim_siguiente(self, est, clave):
+        d = est["datos"]
+        if not d.get("mineral"):
+            est["paso"] = "sim_mineral"
+            return [self._lista_minerales()]
+        if not d.get("tipo"):
+            perfil = self._perfil(clave)
+            if not con_subsistencia(d["mineral"]):
+                d["tipo"] = "titular"
+                if perfil == "barequero":
+                    d["nota"] = T.SIM_SIN_SUBSISTENCIA
+            elif perfil == "barequero":
+                d["tipo"] = "barequero"
+            elif perfil in ("titular", "formalizacion", "asociacion"):
+                d["tipo"] = "titular"
+            else:
+                est["paso"] = "sim_tipo"
+                return [salida_botones(T.SIM_TIPO, T.BOTONES_SIM_TIPO)]
+        if not d.get("cantidad"):
+            est["paso"], est["opciones"] = "sim_cantidad", []
+            return [salida_texto(T.SIM_CANTIDAD.format(**campos(d["mineral"])))]
+        if not d.get("precio"):
+            if d["mineral"] == "oro":
+                d["precio"] = self.precio
+            else:
+                est["paso"], est["opciones"] = "sim_precio", []
+                return [salida_texto(T.SIM_PRECIO.format(**campos(d["mineral"])))]
         est["paso"] = "sim_credito"
         return [salida_botones(T.SIM_CREDITO, T.BOTONES_SIM_CREDITO)]
 
     def _paso_simulacion(self, est, clave, crudo, rid):
         d, paso = est["datos"], est["paso"]
+        if paso == "sim_mineral":
+            if rid not in MINERALES:
+                return self._repetir(est)
+            d["mineral"] = rid
+            return self._sim_siguiente(est, clave)
         if paso == "sim_tipo":
             if rid not in ("sim_titular", "sim_barequero", "sim_otro"):
                 return self._repetir(est)
             d["tipo"] = "barequero" if rid == "sim_barequero" else "titular"
-            return self._sim_siguiente(est)
-        if paso == "sim_gramos":
-            g = leer_gramos(crudo)
-            if g <= 0:
+            return self._sim_siguiente(est, clave)
+        if paso == "sim_cantidad":
+            cant = leer_numero(crudo)
+            if cant <= 0:
                 return self._repetir(est)
-            if g > MAX_GRAMOS:
-                return [salida_texto(T.SIM_GRAMOS_MUCHO)]
-            d["gramos"] = g
-            return self._sim_siguiente(est)
+            if cant > MINERALES[d["mineral"]]["maximo"]:
+                return [salida_texto(T.SIM_CANTIDAD_MUCHO.format(**campos(d["mineral"])))]
+            d["cantidad"] = cant
+            return self._sim_siguiente(est, clave)
+        if paso == "sim_precio":
+            precio = leer_pesos(crudo)
+            if precio < 1:
+                return self._repetir(est)
+            if precio > MAX_PRECIO:
+                return [salida_texto(T.SIM_PRECIO_MUCHO.format(**campos(d["mineral"])))]
+            d["precio"] = precio
+            return self._sim_siguiente(est, clave)
         if paso == "sim_credito":
             if rid not in ("sim_si", "sim_no"):
                 return self._repetir(est)
-            g, tipo = d["gramos"], d["tipo"]
+            texto = texto_simulacion(d["cantidad"], d["precio"], rid == "sim_si", d["tipo"], d.get("nota", ""),
+                                     d["mineral"])
             self._reiniciar(est)
             despues = T.BOTONES_DESPUES_SIM_INSCRITO if self._perfil(clave) else T.BOTONES_DESPUES_SIM
-            return [salida_botones(texto_simulacion(g, self.precio, rid == "sim_si", tipo), despues)]
+            return [salida_botones(texto, despues)]
         return self._repetir(est)
 
     # ------------------------------------------------ mensaje para el equipo

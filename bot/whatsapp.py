@@ -20,7 +20,8 @@ Variables de entorno (en Cloud Run)
 - GEMINI_API_KEY (opcional): con ella responde preguntas libres con IA. MODELO cambia el modelo.
 - ADMIN_TELEFONOS (opcional): números, separados por comas y con indicativo (573001112233), que pueden escribir
   «resumen» para ver la tracción.
-- PRECIO_GRAMO (opcional): precio de referencia del gramo en pesos para la simulación (400000 por defecto).
+- PRECIO_GRAMO (opcional): precio de referencia del gramo de oro en pesos para la simulación (400000 por defecto);
+  los demás minerales se simulan con el precio que escribe la persona.
 - MAX_MENSAJES_DIA (opcional): respuestas con IA al día entre todas las personas (300 por defecto).
 - SAL_TELEFONOS (opcional): una frase al azar para disfrazar los teléfonos en la memoria del servidor.
 - VIDEO_PITCH (opcional): el enlace del video de un minuto que manda «Saber más de nosotros». Por defecto, la

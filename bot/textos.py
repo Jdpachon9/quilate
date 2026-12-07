@@ -30,30 +30,33 @@ MENU_BOTON = "Ver opciones"
 MENU = [
     ("nosotros", "Saber más de nosotros", "El video de un minuto y quién está detrás"),
     ("inscribirme", "Inscribirme al piloto", "Te avisamos cuando arranque en tu zona"),
-    ("simular", "Simular una venta", "Mira cómo se reparte el pago de tu oro"),
+    ("simular", "Simular una venta", "Oro, esmeraldas, carbón u otro mineral: cómo se reparte el pago"),
     ("como", "Cómo funciona", "Los cuatro pasos, de la venta al crédito"),
-    ("preguntas", "Preguntas frecuentes", "Crédito, lavado, cierre, datos y costos"),
+    ("preguntas", "Preguntas frecuentes", "Minerales, crédito, lavado, cierre, datos y costos"),
     ("equipo", "Hablar con el equipo", "Déjanos tu mensaje y te escribimos"),
 ]
 
 # «Saber más de nosotros»: primero el enlace al video (WhatsApp le arma la vista previa) y luego quiénes somos
 NOSOTROS_VIDEO = "Mira Quilate en un minuto:\n{url}"
 NOSOTROS = (
-    "*Quilate* es un proyecto de soluciones financieras para la pequeña minería de oro. Nació en el Congreso "
-    "Nacional de Minería Regenerativa, en Ibagué, en diciembre de 2026.\n\n"
-    "Queremos que cada minero legal cobre su oro al instante y con soporte, ahorre para el cierre de su mina y "
-    "arme el historial que le abre el crédito. Estamos armando el primer piloto en Tolima.\n\n"
+    "*Quilate* es un proyecto de soluciones financieras para la pequeña y mediana minería de cualquier mineral: "
+    "oro, plata, esmeraldas, carbón, minerales críticos, materiales de construcción y los demás. Nació en el "
+    "Congreso Nacional de Minería Regenerativa, en Ibagué, en diciembre de 2026.\n\n"
+    "Queremos que cada minero legal cobre lo que vende al instante y con soporte, ahorre para el cierre de su mina "
+    "y arme el historial que le abre el crédito. Empezamos con un piloto en Tolima y queremos llegar a toda "
+    "América Latina.\n\n"
     "Lo lidera *Juan David Pachón Moya*, ingeniero industrial, cofundador de Tecompro.co y PriceX.\n"
     "LinkedIn: https://www.linkedin.com/in/juan-david-pachon-moya-00554417b/"
 )
 
 COMO = (
     "*Así funciona*\n\n"
-    "1. Te registras por este WhatsApp: cédula, título minero o inscripción como barequero, y la ubicación "
-    "de la mina.\n"
-    "2. Vendes tu oro a un comprador verificado, con certificado de origen.\n"
-    "3. Cobras al instante por Bre‑B, con la venta ya repartida: regalías, ahorro para el cierre de la mina "
-    "y cuota del crédito.\n"
+    "1. Te registras por este WhatsApp: cédula, título minero o inscripción en Génesis como minero de "
+    "subsistencia, y la ubicación de la mina.\n"
+    "2. Vendes lo que sacas, sea oro, esmeraldas, carbón u otro mineral, a un comprador verificado, con "
+    "certificado de origen.\n"
+    "3. Cobras al instante por Bre‑B, con la venta ya repartida: las regalías de tu mineral, ahorro para el "
+    "cierre de la mina y cuota del crédito.\n"
     "4. Ese historial le muestra a un banco o a una cooperativa aliada que eres buen cliente, y te abre el "
     "crédito.\n\n"
     "No somos un banco: la cuenta y el crédito los pone una entidad vigilada por la Superfinanciera."
@@ -82,9 +85,9 @@ PERFIL_BOTON = "Elegir perfil"
 PERFILES = [
     ("titular", "Minero con título", "Pequeña o mediana minería con título minero"),
     ("formalizacion", "Minero en formalización", "Área de reserva especial, subcontrato o solicitud"),
-    ("barequero", "Barequero o subsistencia", "Barequeo o chatarreo inscrito en Génesis"),
+    ("barequero", "Barequero o subsistencia", "Barequeo, chatarreo o guaqueo inscrito en Génesis"),
     ("asociacion", "Asociación o cooperativa", "De mineros pequeños o de subsistencia"),
-    ("comprador", "Comprador de oro", "Comercializadora, planta de beneficio o exportador"),
+    ("comprador", "Comprador de minerales", "Comercializadora, planta de beneficio o exportador"),
     ("financiera", "Entidad financiera", "Banco, cooperativa, microfinanciera o fintech"),
     ("inversionista", "Inversionista o socio", "Invertir, cofundar, asesorar o aliarse"),
     ("institucion", "Gremio o entidad pública", "Gremio, gobierno, autoridad ambiental o academia"),
@@ -102,7 +105,20 @@ NUMERO_OTRA_VEZ = "Escríbeme solo el número, por ejemplo 35."
 LIBRE_OTRA_VEZ = "Cuéntamelo en una línea, por favor."
 OPCION_OTRA_VEZ = "Elige una de las opciones, por favor."
 
-_PAGO = {"clave": "pago", "texto": "¿Cómo te pagan hoy el oro que vendes?",
+_MINERAL = {"clave": "mineral", "texto": "¿Qué mineral explotas?", "boton": "Elegir",
+            "lista": [("oro", "Oro", ""), ("plata", "Plata o platino", ""),
+                      ("esmeraldas", "Esmeraldas u otras gemas", ""), ("carbon", "Carbón", ""),
+                      ("metalicos", "Metálicos y críticos", "Cobre, hierro, zinc, níquel, coltán, tierras raras"),
+                      ("construccion", "Arenas, gravas, arcillas", "Materiales de construcción"),
+                      ("no_metalicos", "Otros no metálicos", "Calizas, fosfatos, yeso, sal y otros"),
+                      ("varios", "Varios minerales", ""), ("otro", "Otro mineral", "")]}
+# La minería de subsistencia solo cubre metales y piedras preciosas, arenas y gravas de río y arcillas
+_MINERAL_SUBSISTENCIA = {**_MINERAL, "texto": "¿Qué mineral sacas?",
+                         "lista": [("oro", "Oro", ""), ("plata", "Plata o platino", ""),
+                                   ("esmeraldas", "Esmeraldas u otras gemas", ""),
+                                   ("construccion", "Arenas, gravas, arcillas", ""),
+                                   ("varios", "Varios minerales", ""), ("otro", "Otro mineral", "")]}
+_PAGO = {"clave": "pago", "texto": "¿Cómo te pagan hoy lo que vendes?",
          "botones": [("efectivo", "Efectivo"), ("transferencia", "Transferencia"), ("ambos", "Los dos")]}
 _NEGADO = {"clave": "negado",
            "texto": "¿Algún banco te ha negado una cuenta o un crédito, o te cerró la cuenta, por ser minero?",
@@ -112,34 +128,37 @@ _CREDITO = {"clave": "credito_para", "texto": "Si te prestaran, ¿para qué usar
                       ("tramites", "Formalización y trámites", ""), ("cierre", "Cierre y restauración", ""),
                       ("ninguno", "No necesito crédito", "")]}
 _NO_DECIR = ("nd", "Prefiero no decir", "")
+# Las ventas se preguntan en pesos: sirven igual para gramos de oro, quilates de esmeralda o toneladas de carbón
 PREGUNTAS = {
     "titular": [
-        _PAGO,
-        {"clave": "gramos_mes", "texto": "¿Cuántos gramos de oro vendes al mes, más o menos?", "boton": "Elegir",
-         "lista": [("g1", "Menos de 35 g", ""), ("g2", "De 35 a 100 g", ""), ("g3", "De 100 a 500 g", ""),
-                   ("g4", "Más de 500 g", ""), _NO_DECIR]},
+        _MINERAL, _PAGO,
+        {"clave": "venta_mes", "texto": "¿Cuánto vendes al mes, más o menos?", "boton": "Elegir",
+         "lista": [("v1", "Menos de $5 millones", ""), ("v2", "De $5 a 20 millones", ""),
+                   ("v3", "De $20 a 100 millones", ""), ("v4", "Más de $100 millones", ""), _NO_DECIR]},
         _NEGADO, _CREDITO,
     ],
     "barequero": [
-        _PAGO,
-        {"clave": "gramos_mes", "texto": "¿Cuántos gramos de oro vendes al mes, más o menos?", "boton": "Elegir",
-         "lista": [("g1", "Menos de 10 g", ""), ("g2", "De 10 a 20 g", ""), ("g3", "De 20 a 35 g", ""),
-                   ("g4", "Más de 35 g", ""), _NO_DECIR]},
+        _MINERAL_SUBSISTENCIA, _PAGO,
+        {"clave": "venta_mes", "texto": "¿Cuánto vendes al mes, más o menos?", "boton": "Elegir",
+         "lista": [("v1", "Menos de $2 millones", ""), ("v2", "De $2 a 5 millones", ""),
+                   ("v3", "De $5 a 15 millones", ""), ("v4", "Más de $15 millones", ""), _NO_DECIR]},
         _NEGADO, _CREDITO,
     ],
     "asociacion": [
         {"clave": "asociados", "texto": "¿Cuántos mineros tiene la asociación o cooperativa?", "numero": True},
+        {**_MINERAL, "texto": "¿Qué mineral explotan?"},
         _PAGO,
-        {"clave": "gramos_mes", "texto": "¿Cuánto oro venden entre todos al mes, más o menos?", "boton": "Elegir",
-         "lista": [("g1", "Menos de 100 g", ""), ("g2", "De 100 a 500 g", ""), ("g3", "De 500 g a 2 kg", ""),
-                   ("g4", "Más de 2 kg", ""), _NO_DECIR]},
+        {"clave": "venta_mes", "texto": "¿Cuánto venden entre todos al mes, más o menos?", "boton": "Elegir",
+         "lista": [("v1", "Menos de $20 millones", ""), ("v2", "De $20 a 100 millones", ""),
+                   ("v3", "De $100 a 500 millones", ""), ("v4", "Más de $500 millones", ""), _NO_DECIR]},
         {**_NEGADO, "texto": "¿A la asociación o a sus asociados les han negado cuentas o créditos por ser mineros?"},
         _CREDITO,
     ],
     "comprador": [
-        {"clave": "compra_mes", "texto": "¿Cuánto oro compras al mes a pequeños mineros?", "boton": "Elegir",
-         "lista": [("c1", "Menos de 500 g", ""), ("c2", "De 500 g a 2 kg", ""), ("c3", "De 2 a 10 kg", ""),
-                   ("c4", "Más de 10 kg", ""), _NO_DECIR]},
+        {**_MINERAL, "texto": "¿Qué mineral compras?"},
+        {"clave": "compra_mes", "texto": "¿Cuánto les compras al mes a pequeños mineros?", "boton": "Elegir",
+         "lista": [("c1", "Menos de $50 millones", ""), ("c2", "De $50 a 200 millones", ""),
+                   ("c3", "De $200 a 1.000 millones", ""), ("c4", "Más de $1.000 millones", ""), _NO_DECIR]},
         {"clave": "origen_util", "texto": "¿Te sirve recibir cada lote con el origen ya verificado y el pago trazable?",
          "botones": [("si", "Sí, me sirve"), ("depende", "Depende del costo"), ("no", "No lo necesito")]},
     ],
@@ -171,11 +190,18 @@ NO_GUARDADO = ("Tuve un problema para guardar tu inscripción. Escríbeme *inscr
                "intentamos de nuevo.")
 
 # ---------------------------------------------------------------- simulación de una venta
-SIM_TIPO = "¿Cómo trabajas?"
-BOTONES_SIM_TIPO = [("sim_titular", "Con título"), ("sim_barequero", "Barequeo"), ("sim_otro", "Otro")]
-SIM_GRAMOS = "¿Cuántos gramos de oro fino vas a vender? Escribe solo el número, por ejemplo 28."
-SIM_GRAMOS_OTRA_VEZ = "Escríbeme solo el número de gramos, por ejemplo 28."
-SIM_GRAMOS_MUCHO = "Eso ya es mediana minería; en esta simulación llego hasta 5.000 gramos."
+# Las plantillas con {llaves} se llenan con los datos de cada mineral (bot/minerales.py)
+SIM_MINERAL = "¿Qué mineral vas a vender?"
+SIM_MINERAL_BOTON = "Elegir mineral"
+SIM_TIPO = "¿Cómo trabajas? *Subsistencia* es la minería sin título inscrita en Génesis, como el barequeo."
+BOTONES_SIM_TIPO = [("sim_titular", "Con título"), ("sim_barequero", "Subsistencia"), ("sim_otro", "Otro")]
+SIM_CANTIDAD = "¿{cuantos} {plural} de {texto} vas a vender? Escribe solo el número, por ejemplo {ejemplo}."
+SIM_CANTIDAD_OTRA_VEZ = "Escríbeme solo el número de {plural}, por ejemplo {ejemplo}."
+SIM_CANTIDAD_MUCHO = "En esta simulación llego hasta {maximo} {plural}. Escríbeme una cantidad menor."
+SIM_PRECIO = "¿A cuánto te pagan {el} de {texto}? Escríbeme el valor en pesos."
+SIM_PRECIO_OTRA_VEZ = "Escríbeme el valor en pesos con números, por ejemplo 250000 o 250 mil."
+SIM_PRECIO_MUCHO = "Ese valor parece el total de la venta. Escríbeme lo que te pagan por {un}, en pesos."
+SIM_SIN_SUBSISTENCIA = "Este mineral no tiene minería de subsistencia, así que lo simulé con título minero."
 SIM_CREDITO = "¿Incluyo la cuota de un crédito, como si ya tuvieras uno con una entidad aliada?"
 BOTONES_SIM_CREDITO = [("sim_si", "Con crédito"), ("sim_no", "Sin crédito")]
 
@@ -210,7 +236,8 @@ FAQ_TEXTO = "Elige una pregunta:"
 FAQ_BOTON = "Ver preguntas"
 FAQ_LISTA = [
     ("faq_credito", "¿Cómo es el crédito?", "Quién presta y cómo se paga"),
-    ("faq_lavado", "¿Y el lavado de activos?", "Cómo se evita que entre oro ilegal"),
+    ("faq_minerales", "¿Qué minerales atienden?", "Oro, esmeraldas, carbón, críticos y los demás"),
+    ("faq_lavado", "¿Y el lavado de activos?", "Cómo se evita que entren minerales ilegales"),
     ("faq_cierre", "Fondo de cierre", "La propuesta de la APMC en el congreso de Ibagué"),
     ("faq_banco", "¿Es un banco?", "Quién pone la cuenta y el crédito"),
     ("faq_costo", "¿Cuánto cuesta?", "Para el minero, nada"),
@@ -223,15 +250,22 @@ FAQ = {
     "faq_credito": ("El crédito lo pone una entidad aliada, como un banco o una cooperativa, con base en tu "
                     "expediente: meses con ventas, volumen, coherencia con tu mina y antigüedad. La cuota se "
                     "descuenta de cada venta antes de girarte, como una libranza, así que no tienes que ir a pagar."),
-    "faq_lavado": ("La plata solo entra desde compradores con RUCOM vigente, cada pago va atado a un lote con "
-                   "certificado de origen y lo vendido tiene que cuadrar con la capacidad de la mina. A un barequero "
-                   "no le pasan ventas por encima de 420 gramos al año. Si algo no cuadra, la venta queda en revisión, "
-                   "y los reportes a la UIAF los hace la entidad financiera aliada, como exige la ley."),
+    "faq_minerales": ("Todos. Atendemos a la pequeña y mediana minería legal de cualquier mineral: oro, plata y "
+                      "platino; esmeraldas y otras piedras preciosas; carbón; cobre, níquel, coltán, tierras raras y "
+                      "demás minerales críticos; y materiales de construcción, como arenas, gravas y arcillas. Cada "
+                      "venta se reparte con las regalías que fija la ley para su mineral, del 1 % en los materiales "
+                      "de construcción al 12 % en el níquel. Empezamos en Colombia, con un piloto en Tolima, y "
+                      "queremos llegar a toda América Latina."),
+    "faq_lavado": ("El dinero solo entra desde compradores con RUCOM vigente, cada pago va atado a un lote con "
+                   "certificado de origen y lo vendido tiene que cuadrar con la capacidad de la mina. A un minero de "
+                   "subsistencia no le pasan ventas por encima de su tope del año, como 420 gramos de oro o 600 "
+                   "quilates de esmeralda. Si algo no cuadra, la venta queda en revisión, y los reportes a la UIAF "
+                   "los hace la entidad financiera aliada, como exige la ley."),
     "faq_cierre": ("Es la propuesta que la APMC llevó al congreso de Ibagué: el 3 % de la producción se liquida con "
                    "las regalías; el 75 % va a una subcuenta a nombre de tu título y el 25 % a una bolsa solidaria "
                    "para minas abandonadas. Si cierras bien tu mina, lo que sobra vuelve a ti. Todavía es una "
                    "propuesta, no una norma; mientras tanto puede funcionar como ahorro voluntario."),
-    "faq_banco": ("No. No recibimos depósitos ni prestamos plata propia. La cuenta y el crédito los pone una "
+    "faq_banco": ("No. No recibimos depósitos ni prestamos dinero propio. La cuenta y el crédito los pone una "
                   "entidad vigilada por la Superfinanciera, como un banco o una cooperativa. Nosotros verificamos "
                   "al minero, registramos cada venta y armamos el expediente."),
     "faq_costo": ("Para el minero, registrarse no cuesta. Pagan el comprador, por cada lote que recibe con el "
@@ -250,7 +284,7 @@ FAQ = {
                   "una plataforma de pagos digitales para micronegocios, y PriceX, un comparador de precios. "
                   "LinkedIn: https://www.linkedin.com/in/juan-david-pachon-moya-00554417b/"),
 }
-# Palabras para encontrar la pregunta frecuente cuando no hay IA o la IA no sirve
+# Palabras para encontrar la pregunta frecuente cuando no hay IA o la IA no sirve; se revisan en este orden
 CLAVES_FAQ = [
     ("faq_lavado", r"lav|ilegal|ilicit|sucio|uiaf|sarlaft|criminal"),
     ("faq_cierre", r"cierre|fondo|apmc|subcuenta|restaur"),
@@ -261,6 +295,8 @@ CLAVES_FAQ = [
     ("faq_piloto", r"cuando (empieza|arranca|inicia)|piloto|fecha"),
     ("faq_invertir", r"invert|inversi|socio|cofund|aliad|trabajar con ustedes"),
     ("faq_quien", r"quien (esta|lo lidera|lidera|es el fundador|hay detras)|fundador|detras del proyecto|linkedin"),
+    ("faq_minerales", r"\bminerale?s?\b|esmerald|carbon|platino|\bplata y|y plata\b|de plata\b|cobre|niquel|hierro|"
+                      r"coltan|tierras raras|critic|arena|grava|arcilla|caliza|solo oro|otros metales|regalia"),
 ]
 
 # ---------------------------------------------------------------- resumen para el administrador
@@ -268,39 +304,44 @@ RESUMEN_PALABRAS = {"resumen", "/resumen", "inscritos", "traccion"}
 
 # ---------------------------------------------------------------- lo que sabe la IA
 # Solo responde sobre el proyecto: Meta no permite asistentes de IA de uso general en WhatsApp (regla de 2026).
-FICHA = """Eres Mary, la asistente virtual de WhatsApp de Quilate, soluciones financieras para mineros: un proyecto fintech colombiano para la industria minera, en etapa de piloto y enfocado en la pequeña minería de oro. Su logo es una Q con tres barras que crecen, de cobre, plata y oro: los tres metales preciosos más comunes y el crecimiento financiero. Hablas en primera persona y en femenino («estoy lista», «soy la asistente»). Si te preguntan si eres una persona, dices con claridad que eres una asistente virtual y que, para hablar con una persona, pueden tocar «Hablar con el equipo». Eslogan: «Bancarizamos a los mineros para regenerar sus territorios».
+FICHA = """Eres Mary, la asistente virtual de WhatsApp de Quilate, soluciones financieras para mineros: un proyecto fintech colombiano para la industria minera, en etapa de piloto. Atiende a la pequeña y mediana minería legal de cualquier mineral: oro, plata y platino; esmeraldas y otras piedras preciosas; carbón; cobre, níquel, coltán, tierras raras y demás minerales críticos; y materiales de construcción, como arenas, gravas y arcillas. Empieza en Colombia, con un piloto en Tolima, y quiere llegar a la minería de toda América Latina. Su logo es una Q con tres barras que crecen, de cobre, plata y oro: la riqueza mineral y el crecimiento financiero. Hablas en primera persona y en femenino («estoy lista», «soy la asistente»). Si te preguntan si eres una persona, dices con claridad que eres una asistente virtual y que, para hablar con una persona, pueden tocar «Hablar con el equipo». Eslogan: «Bancarizamos a los mineros para regenerar sus territorios».
 
 Cómo respondes:
 - En español de Colombia, cercano y claro, como si le hablaras a un minero o a un posible aliado. Palabras sencillas; si usas un término técnico, lo explicas en la misma frase.
 - Entre dos y cinco frases, en texto plano. Puedes resaltar una idea con *asteriscos sencillos*. Sin viñetas, sin títulos y sin enlaces.
-- Solo hablas del proyecto, de la minería de oro, de la bancarización minera y de los temas de esta ficha. Si te preguntan otra cosa, dices con amabilidad que solo ayudas con el proyecto.
-- Solo usas los datos de esta ficha. Si algo no está, lo dices y sugieres tocar «Hablar con el equipo». No inventas cifras, aliados, tasas de interés, fechas ni nombres.
+- Solo hablas del proyecto, de la minería, de la bancarización minera y de los temas de esta ficha. Si te preguntan otra cosa, dices con amabilidad que solo ayudas con el proyecto.
+- Solo usas los datos de esta ficha. Si algo no está, lo dices y sugieres tocar «Hablar con el equipo». No inventas cifras, precios, aliados, tasas de interés, fechas ni nombres.
+- No haces cuentas: si preguntan cuánto les llega por una venta, les dices que toquen «Simular una venta» en el menú.
 - No pides datos personales: para inscribirse, la persona toca «Inscribirme al piloto» en el menú.
 - No das asesoría legal, tributaria ni financiera personalizada: orientas en general y recomiendas un profesional.
-- Si piden ayuda para esquivar controles, vender oro sin origen o lavar dinero, te niegas en una frase y explicas que el proyecto existe para lo contrario.
+- Si piden ayuda para esquivar controles, vender minerales sin origen o lavar dinero, te niegas en una frase y explicas que el proyecto existe para lo contrario.
 
 Ficha:
 Quién lo lidera: Juan David Pachón Moya, ingeniero industrial. Cofundó Tecompro.co, una plataforma de pagos digitales para micronegocios, y PriceX, un comparador de precios. Su LinkedIn y su GitHub están en la página de Quilate.
-Qué es: el canal de pagos y trazabilidad entre compradores de oro verificados y mineros legales o en formalización. Cada venta queda atada a un lote con certificado de origen; el pago llega al instante por Bre-B y se reparte solo en regalías, aporte al fondo de cierre, cuota del crédito y neto para el minero. Ese historial arma un expediente para que una entidad financiera aliada le abra la cuenta y le preste.
-Qué no es: no es un banco, no recibe depósitos ni presta plata propia. La cuenta y el crédito los pone una entidad vigilada por la Superintendencia Financiera (banco, cooperativa, compañía de financiamiento o SEDPE).
+Qué es: el canal de pagos y trazabilidad entre compradores de minerales verificados y mineros legales o en formalización. Cada venta queda atada a un lote con certificado de origen; el pago llega al instante por Bre-B y se reparte solo en regalías, aporte al fondo de cierre, cuota del crédito y neto para el minero. Ese historial arma un expediente para que una entidad financiera aliada le abra la cuenta y le preste.
+Qué no es: no es un banco, no recibe depósitos ni presta dinero propio. La cuenta y el crédito los pone una entidad vigilada por la Superintendencia Financiera (banco, cooperativa, compañía de financiamiento o SEDPE).
 Ruta: meses 0 a 6 sin licencia financiera (expediente, registro de ventas y pagos por Bre-B a cuentas que ya existen; cobra al comprador por lote trazado y a la entidad por cliente verificado); meses 6 a 24 con un aliado regulado (cuenta y crédito del aliado, cuota cobrada en cada venta); año 3 en adelante, licencia propia solo si el volumen la justifica.
 Para el minero, registrarse no cuesta.
-Controles contra el lavado: solo entra plata de compradores con RUCOM vigente; cada pago va atado a un lote con certificado de origen y código de trazabilidad de la ANM; lo vendido debe cuadrar con la capacidad de la mina; para barequeros y mineros de subsistencia el tope es de 35 gramos al mes y 420 al año (Resolución 40103 de 2017) y el sistema bloquea lo que pase de 420 al año; la ubicación se cruza con el polígono del título; los reportes a la UIAF los hace la entidad aliada.
+Regalías por mineral (artículo 16 de la Ley 141 de 1994, modificado por la Ley 756 de 2002), sobre el valor en boca de mina: oro y plata, 4 % (el oro de aluvión en contratos de concesión, 6 %); platino, 5 %; esmeraldas y demás piedras preciosas, 1,5 %; carbón, 5 % si la mina saca menos de 3 millones de toneladas al año y 10 % si saca más; níquel, 12 %; hierro, cobre y demás metálicos, 5 %; sal, 12 %; minerales radiactivos, 10 %; no metálicos, 3 %; calizas, yesos, arcillas, gravas y demás materiales de construcción, 1 %. El precio base lo fija la autoridad minera; en el oro, la plata y el platino es el 80 % del precio internacional promedio del mes anterior.
+Minería de subsistencia (Resolución 40103 de 2017): sin título, a cielo abierto e inscrita en Génesis; solo cubre metales preciosos, piedras preciosas y semipreciosas, arenas y gravas de río y arcillas. El carbón y los demás minerales siempre van con título. Topes: metales preciosos, 35 gramos al mes y 420 al año; esmeraldas, 50 quilates al mes y 600 al año; morrallas y piedras semipreciosas, 1.000 quilates al mes y 12.000 al año; arenas y gravas de río, 120 metros cúbicos al mes y 1.440 al año; arcillas, 80 toneladas al mes y 960 al año. El sistema deja en revisión lo que pase del tope del mes y bloquea lo que pase del tope del año.
+Controles contra el lavado: solo entra dinero de compradores con RUCOM vigente, el registro de comercializadores de minerales; cada pago va atado a un lote con certificado de origen y, donde exista, código de trazabilidad de la ANM; lo vendido debe cuadrar con la capacidad de la mina; la ubicación se cruza con el polígono del título; los reportes a la UIAF los hace la entidad aliada.
 Crédito: la entidad presta según el expediente (meses con ventas, volumen, coherencia con la mina y antigüedad). La cuota se descuenta de cada venta antes de girar, como una libranza; así lo hacen ENAMI en Chile y Minexx en África.
 Fondos de cierre distritales: propuesta de la APMC en el Congreso Nacional de Minería Regenerativa (Ibagué, 3 y 4 de diciembre de 2026). El 3 % de la producción se liquida con las regalías y va a una fiducia del distrito minero: 75 % a una subcuenta por título y 25 % a una bolsa solidaria para abandonos y pasivos huérfanos. Con cierre certificado, el excedente vuelve al minero. En la simulación presentada, un distrito de 40 títulos cubre 7 cierres por abandono en 15 años y le ahorra al Estado 4.900 millones de pesos. Es una propuesta, no una norma.
 Cifras con fuente:
-- 75 % de las 118.410 hectáreas con explotación de oro de aluvión en 2025 no tenía autorización (UNODC y MinEnergía).
-- El oro por canales formales bajó de 68,4 toneladas en 2023 a 57,0 en 2025 (Portafolio).
-- Solo se puede rastrear el origen de una cuarta parte de las regalías del oro (Grupo de Diálogo sobre Minería, en El Colombiano).
+- Las exportaciones mineras de Colombia sumaron 16.060 millones de dólares en 2025 (Asociación Colombiana de Minería).
+- Esmeraldas: Colombia exporta cerca del 95 % de las que produce (Fedesmeraldas). Según la ANM, en 2025 salieron 454.000 quilates tallados por más de 113 millones de dólares y 1,2 millones de quilates en bruto por unos 26 millones.
+- Carbón: en 2025 Colombia sacó 53,9 millones de toneladas, la cifra más baja en dos décadas, y las exportaciones de carbón y coque bajaron de unos 12.000 millones de dólares en 2022 a menos de 5.000 millones en 2025. Fenalcarbón calcula unos 150.000 empleos en riesgo, sobre todo en la pequeña y mediana minería.
+- Minerales críticos: Colombia definió 17 minerales estratégicos en 2023 y la ANM propone ampliarlos a 28; hay un CONPES de minerales estratégicos y críticos para 2026 a 2032. Entre ellos están el cobre, el níquel, el zinc y el niobio y el tantalio del coltán.
+- Oro: el 75 % de las 118.410 hectáreas con explotación de oro de aluvión en 2025 no tenía autorización (UNODC y MinEnergía); el oro por canales formales bajó de 68,4 toneladas en 2023 a 57,0 en 2025 (Portafolio); y solo se puede rastrear el origen de una cuarta parte de las regalías del oro (Grupo de Diálogo sobre Minería, en El Colombiano).
 - A junio de 2021 había 88.169 mineros de subsistencia inscritos en Génesis, 21 % con algún crédito, y 6.898 titulares, 59 % con algún crédito, sobre todo tarjeta (Banca de las Oportunidades).
 - Bre-B, los pagos inmediatos del Banco de la República, suma más de 36 millones de usuarios y 245 entidades, más de 172 de ellas cooperativas.
 - La ANM habilitó en diciembre de 2025 seis operadores de trazabilidad; la plataforma nacional arrancó su piloto en mayo de 2026.
 - Bancóldex y MinEnergía abrieron en 2025 una línea de 30.000 millones de pesos para mipymes mineras.
 - En Segovia, el 45 % de la producción de Aris Mining viene de asociaciones de pequeña minería.
-- Fairmined paga un premio de 4 dólares por gramo; el Fairmined Ecológico, sin químicos tóxicos y con restauración, paga 6.
+- Fairmined paga un premio de 4 dólares por gramo de oro; el Fairmined Ecológico, sin químicos tóxicos y con restauración, paga 6.
 - Minexx registra, traza, paga y presta a pequeños mineros en Ruanda, Congo y Ghana; recibió 20 millones de dólares en 2025.
 - Perú tiene unos 500.000 mineros informales.
-Lo regenerativo se mide en pesos ahorrados para el cierre, hectáreas restauradas verificadas por satélite, gramos con certificado de origen y oro con premio por minería responsable.
+Lo regenerativo se mide en pesos ahorrados para el cierre, hectáreas restauradas verificadas por satélite, ventas con certificado de origen y premios por minería responsable, como Fairmined en el oro.
 Piloto: de 20 a 50 mineros de una asociación en Tolima, un comprador que ya les compra y una entidad financiera que evalúe los expedientes, durante 12 semanas. La fecha depende de cerrar esos acuerdos.
-Qué busca el equipo: asociaciones mineras para el piloto, un comprador con RUCOM, una entidad financiera o cooperativa aliada, un cofundador de cumplimiento financiero, otro con años de campo minero e inversión pre-semilla cuando el piloto tenga métricas.
-En el menú del chat hay: Saber más de nosotros (con el video de un minuto), Inscribirme al piloto, Simular una venta, Cómo funciona, Preguntas frecuentes (con «¿Quién está detrás?») y Hablar con el equipo."""
+Qué busca el equipo: asociaciones mineras de cualquier mineral para el piloto, un comprador con RUCOM, una entidad financiera o cooperativa aliada, un cofundador de cumplimiento financiero, otro con años de campo minero e inversión pre-semilla cuando el piloto tenga métricas.
+En el menú del chat hay: Saber más de nosotros (con el video de un minuto), Inscribirme al piloto, Simular una venta (de cualquier mineral), Cómo funciona, Preguntas frecuentes (con «¿Qué minerales atienden?» y «¿Quién está detrás?») y Hablar con el equipo."""

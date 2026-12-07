@@ -1,8 +1,10 @@
 """Respuestas con IA (Gemini) para las preguntas libres, con dos controles.
 
 1. La ficha: el modelo solo sabe lo que dice textos.FICHA y solo habla del proyecto.
-2. Las cifras: cada número de la respuesta tiene que estar en la ficha o en la pregunta. Si el modelo pone una
-   cifra que no está, la respuesta se descarta y responde la pregunta frecuente que corresponda.
+2. Las cifras: cada número de la respuesta tiene que estar en la ficha o en la pregunta, y con la misma clase: un
+   porcentaje solo vale si la ficha lo trae como porcentaje, y una cifra en miles o millones, solo si la trae así
+   («1,2 millones de quilates» no autoriza un «1,2 % mensual»). Si el modelo pone una cifra que no está, la
+   respuesta se descarta y responde la pregunta frecuente que corresponda.
    El modelo pone el tono; las cifras las ponen las reglas.
 
 A la IA solo van la pregunta y las últimas preguntas y respuestas libres de la conversación. Los datos de la
@@ -68,20 +70,34 @@ def _normal(numero):
 
 
 def cifras_de(texto):
-    return {_normal(m) for m in re.findall(r"\d+(?:[.,  ]\d+)*", str(texto or ""))}
+    """Cada cifra con su clase: «%» si es un porcentaje, «M» si va en miles o millones y «» si no."""
+    t = str(texto or "")
+    cifras = set()
+    for m in re.finditer(r"\d+(?:[.,  ]\d+)*", t):
+        despues = t[m.end():m.end() + 12].lower()
+        if re.match(r"\W{0,2}(%|por ciento)", despues):
+            clase = "%"
+        elif re.match(r"\W{0,2}(mil\b|millon|millón|billon|billón)", despues):
+            clase = "M"
+        else:
+            clase = ""
+        cifras.add((_normal(m.group(0)), clase))
+    return cifras
 
 
 CIFRAS_FICHA = cifras_de(FICHA)
 
 
 def cifras_ok(respuesta, pregunta=""):
-    """True si cada cifra de la respuesta está en la ficha o en la pregunta. Los números del 0 al 12 se aceptan
-    siempre: se usan para contar pasos, meses o semanas."""
+    """True si cada cifra de la respuesta está en la ficha o en la pregunta, con la misma clase. Una cifra sin clase
+    vale si el número aparece en la ficha de cualquier forma, y los números del 0 al 12 sin clase se aceptan siempre:
+    se usan para contar pasos, meses o semanas."""
     permitidas = CIFRAS_FICHA | cifras_de(pregunta)
-    for c in cifras_de(respuesta):
-        if c in permitidas:
+    numeros = {n for n, _ in permitidas}
+    for n, clase in cifras_de(respuesta):
+        if (n, clase) in permitidas or (not clase and n in numeros):
             continue
-        if re.fullmatch(r"\d+", c) and int(c) <= 12:
+        if not clase and re.fullmatch(r"\d+", n) and int(n) <= 12:
             continue
         return False
     return True

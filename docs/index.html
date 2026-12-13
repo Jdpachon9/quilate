@@ -884,7 +884,6 @@ div.done .i{width:30px;height:30px;stroke-width:2.4}
 </div>
 <div class="blk" id="pYo" hidden style="border-top:0;padding-top:0"></div>
 <ul class="menu">
-<li data-instalar><button type="button" data-sheet="instalar"><svg class="i"><use href="#i-phone"/></svg><span class="tx"><b>Instalar Quilate</b><small>Tenerla en tu celular como app</small></span><svg class="i c"><use href="#i-chev"/></svg></button></li>
 <li><a href="#aliados"><svg class="i"><use href="#i-store"/></svg><span class="tx"><b>Vistas de aliados</b><small>Comprador, entidad financiera y fondo de cierre</small></span><svg class="i c"><use href="#i-chev"/></svg></a></li>
 <li><button type="button" data-sheet="controles"><svg class="i"><use href="#i-shield"/></svg><span class="tx"><b>Controles contra el lavado</b><small>RUCOM, certificado de origen y topes</small></span><svg class="i c"><use href="#i-chev"/></svg></button></li>
 <li><a href="privacidad.html"><svg class="i"><use href="#i-lock"/></svg><span class="tx"><b>Datos y privacidad</b><small>Política de datos, Ley 1581 de 2012</small></span><svg class="i c"><use href="#i-chev"/></svg></a></li>
@@ -1015,12 +1014,11 @@ function leerYo(q) {
   return {n, p, m: MIN[m] ? m : '', v: (s.get('v') || '').replace(/[^\p{L}\p{N}$., -]/gu, '').slice(0, 40), f: new Date().toISOString().slice(0, 10), ventas: [], vio: {}};
 }
 function guardarYo() { try { if (YO) localStorage.setItem(YO_KEY, JSON.stringify(YO)); else localStorage.removeItem(YO_KEY); } catch (e) {} }
-let YO = null, llegada = '';
+let YO = null;
 try { YO = JSON.parse(localStorage.getItem(YO_KEY) || 'null'); if (!YO || !YO.n || !PERFIL_YO[YO.p]) YO = null; } catch (e) { YO = null; }
 if (YO && !Array.isArray(YO.ventas)) YO.ventas = [];
 if (/^#(hola\?|instalar$)/.test(location.hash)) {
   if (location.hash.startsWith('#hola?')) { const y = leerYo(location.hash.slice(6)); if (y) { YO = y; guardarYo(); } }
-  llegada = location.hash.slice(1, 6);
   try { history.replaceState(null, '', location.pathname + location.search + (YO ? '#inicio' : '#nosotros')); } catch (e) {}
 }
 const esMinero = () => !!YO && MINEROS_YO.includes(YO.p);
@@ -1064,7 +1062,6 @@ function renderYo() {
     ['data-ir="credito"', !!v.credito, 'Mira tu expediente de crédito', 'Cada venta suma puntos para pedir un crédito'],
     [sub ? 'data-sheet="reparto"' : 'data-sheet="fondo"', !!v.fondo, sub ? 'Mira cómo se reparte cada venta' : 'Revisa tu ahorro para el cierre', sub ? 'Regalías, cuota y lo que te queda' : 'El 3 % de cada venta va al fondo, y tres cuartas partes son tuyas']
   ];
-  if (!enApp()) pasos.push(['data-sheet="instalar"', false, 'Instala Quilate en tu celular', 'Sin pasar por la tienda']);
   $('yoT').textContent = pasos.filter(x => x[1]).length >= 3 ? '¡Vas muy bien, ' + p.first + '!' : 'Empieza a simular';
   $('yoSub').textContent = p.sales.length ? 'Ya simulaste ' + (p.sales.length === 1 ? 'una venta' : p.sales.length + ' ventas') + '. Sigue probando lo que haría la app con tus números:' : 'Tu Quilate arranca en cero. Prueba con tus propios números lo que haría la app:';
   $('yoPasos').innerHTML = pasos.map((x, i) => `<button class="row row2${x[1] ? ' ok' : ''}" type="button" ${x[0]}><span class="ck">${x[1] ? ico('check') : i + 1}</span><span class="t"><b>${x[2]}</b><small>${x[3]}</small></span><svg class="i c"><use href="#i-chev"/></svg></button>`).join('');
@@ -1158,7 +1155,7 @@ const PROPS = [
       'Datos personales tratados con autorización del minero, como manda la Ley 1581 de 2012.',
       'Nunca recibir dinero del público: eso es captación ilegal (Decreto 1981 de 1988).'],
     equipo: [['Fundador y director de producto', 'Juan David Pachón: producto, pagos y relación con aliados.'], ['Desarrollador de pagos y servidor', 'Bre‑B, trazabilidad, listas restrictivas y seguridad.'],
-      ['Desarrollador de la app', 'La app que se instala desde la página y el chat de WhatsApp.'], ['Oficial de cumplimiento', 'Prevención del lavado de activos y verificación de mineros y compradores.'],
+      ['Desarrollador de la app', 'La app de la página y el chat de WhatsApp con Mary.'], ['Oficial de cumplimiento', 'Prevención del lavado de activos y verificación de mineros y compradores.'],
       ['Gestor de campo minero', 'Años de trabajo con asociaciones; acompaña el piloto en la mina.'], ['Abogado minero y financiero', 'Asesor por horas para contratos y permisos.']],
     inv: 480e6, uso: [['Equipo durante 9 meses', 265e6], ['Tecnología e integraciones', 85e6, 'Bre‑B, trazabilidad, listas restrictivas y servidores'], ['Piloto en campo', 60e6, 'Viajes, capacitación y acompañamiento a 40 mineros'], ['Cumplimiento y legal', 40e6], ['Reserva', 30e6]],
     sim: ['#vender', 'Simula una venta']},
@@ -1309,10 +1306,10 @@ const PROMO = [
   ['href="#vender"', 'Simula cuánto te llega por lo que vendes, ya repartido', '<rect x="11" y="30" width="9" height="14" rx="2" fill="#B97A4E"/><rect x="22.5" y="21" width="9" height="23" rx="2" fill="#A3A6A5"/><rect x="34" y="11" width="9" height="33" rx="2" fill="#CDA235"/>'],
   ['href="#credito"', 'Así se arma tu expediente para pedir crédito', '<rect x="12" y="8" width="30" height="38" rx="4" fill="#fff"/><rect x="18" y="30" width="4" height="9" rx="1" fill="#1A5E52"/><rect x="25" y="24" width="4" height="15" rx="1" fill="#1A5E52"/><rect x="32" y="19" width="4" height="20" rx="1" fill="#D9A520"/><rect x="18" y="14" width="12" height="3" rx="1.5" fill="#B9CFC1"/>'],
   ['href="#buscamos"', '¿Eres minero o aliado? Súmate al piloto en Colombia', '<circle cx="27" cy="27" r="19" fill="#fff"/><path d="M27 15c-5 0-8.5 3.8-8.5 8.6C18.5 30 27 39 27 39s8.5-9 8.5-15.4C35.5 18.8 32 15 27 15z" fill="#1A5E52"/><circle cx="27" cy="23.5" r="3.2" fill="#fff"/>'],
-  ['href="#" data-sheet="instalar" data-instalar', 'Instala Quilate en tu celular, sin pasar por las tiendas', '<rect x="15" y="6" width="24" height="42" rx="5" fill="#fff"/><rect x="19" y="12" width="16" height="26" rx="2" fill="#1A5E52"/><path d="M27 17v11M22.5 24l4.5 4.5 4.5-4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="23.5" y="42" width="7" height="2.4" rx="1.2" fill="#B9CFC1"/>']
+  ['href="#que-hacemos"', 'Conoce los cinco negocios que propone Quilate', '<rect x="7" y="35" width="8" height="10" rx="2" fill="#fff"/><rect x="16.5" y="28" width="8" height="17" rx="2" fill="#B97A4E"/><rect x="26" y="21" width="8" height="24" rx="2" fill="#A3A6A5"/><rect x="35.5" y="12" width="8" height="33" rx="2" fill="#CDA235"/><rect x="45" y="6" width="3" height="39" rx="1.5" fill="#1A5E52"/>']
 ];
 function armarPromos() {
-  const ops = PROMO.filter(x => !(enApp() && x[0].includes('data-instalar')));
+  const ops = PROMO;
   document.querySelectorAll('[data-promo]').forEach(box => {
     box.innerHTML = `<div class="promo-t">${ops.map(x => `<a ${x[0]}><span>${x[1]}</span><svg viewBox="0 0 54 54" aria-hidden="true">${x[2]}</svg></a>`).join('')}</div><div class="dots">${ops.map((x, i) => `<button type="button" class="${i ? '' : 'on'}" aria-label="Opción ${i + 1} de ${ops.length}"><i></i></button>`).join('')}</div>`;
     const t = box.querySelector('.promo-t'), ds = box.querySelectorAll('.dots button');
@@ -1528,23 +1525,12 @@ function setProfile(k) {
   renderAll();
 }
 
-/* ---------- Instalar como app, sin pasar por las tiendas ---------- */
-const UA = navigator.userAgent;
-const IOS = /iPhone|iPad|iPod/.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-const ANDROID = /Android/i.test(UA);
+/* ---------- Quilate se usa en la página y por WhatsApp, sin descargar nada ---------- */
+// Las apps instaladas desde la página no se actualizan bien y obligan a borrarlas y volver a bajarlas. La página no
+// ofrece instalarla y frena el aviso automático del navegador. Quien la instale a mano, desde el menú del navegador
+// (para una demostración, por ejemplo), la abre directo en su inicio.
 const enApp = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-let pedido = null;
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); pedido = e; });
-addEventListener('appinstalled', () => { pedido = null; toast('Listo: Quilate quedó en tu pantalla de inicio.'); });
-function instalarHTML() {
-  const intro = '<p>Queda con su ícono en la pantalla de inicio, se abre como cualquier app y funciona aunque no tengas señal. Se instala desde aquí, sin pasar por las tiendas.</p>';
-  if (enApp()) return ['Ya tienes Quilate', '<p>Estás usando Quilate como app: la abres desde su ícono en la pantalla de inicio, aunque no tengas señal.</p>'];
-  if (pedido) return ['Instala Quilate en tu celular', intro + '<div class="pills"><button class="pill pri" type="button" id="instalarYa">Instalar</button></div>',
-    () => $('instalarYa').addEventListener('click', () => { const p = pedido; pedido = null; closeSheet(); if (p) p.prompt().catch(() => {}); })];
-  if (IOS) return ['Instala Quilate en tu iPhone', intro + '<ol class="pasos"><li>Abre esta página en Safari.</li><li>Toca Compartir, el cuadro con la flecha hacia arriba. Si no lo ves, está en el botón de los tres puntos.</li><li>Elige «Agregar a inicio» y toca «Agregar».</li></ol>' + (YO ? '<p class="note">En iPhone, la app instalada guarda sus datos aparte de Safari: si al abrirla no ves tu nombre, toca «¿Te inscribiste con Mary?» en el inicio.</p>' : '')];
-  if (ANDROID) return ['Instala Quilate en tu celular', intro + '<ol class="pasos"><li>Abre esta página en Chrome. Si la abriste desde WhatsApp, toca los tres puntos y «Abrir en Chrome».</li><li>Toca el menú de los tres puntos.</li><li>Elige «Instalar app» o «Agregar a la pantalla principal».</li></ol>'];
-  return ['Instala Quilate en tu celular', intro + '<p>Abre <b>quilate.com.co</b> en tu celular:</p><ul class="pasos"><li>En Android, con Chrome: menú de los tres puntos y «Instalar app».</li><li>En iPhone, con Safari: Compartir y «Agregar a inicio».</li></ul>'];
-}
+addEventListener('beforeinstallprompt', e => e.preventDefault());
 
 /* ---------- Hojas que suben desde abajo ---------- */
 const sheet = $('sheet'), sheetBg = $('sheetBg');
@@ -1572,7 +1558,6 @@ function toast(m) {
   clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 3000);
 }
 const SHEETS = {
-  instalar: instalarHTML,
   olvidar: olvidarHTML,
   traer: traerHTML,
   reiniciar: reiniciarHTML,
@@ -1689,7 +1674,7 @@ Cinco propuestas de negocio (estimados del equipo para conversar, con supuestos 
 3) Tarjeta prepagada (meses 18 a 36): Visa o Mastercard emitida por una entidad vigilada o una SEDPE (Ley 1735 de 2014), con Quilate como gestor del programa; para pagar sin efectivo y para que las asociaciones paguen jornales; ingreso por parte de la tasa de intercambio y 1.500 pesos por jornal pagado; 420 millones.
 4) Microcrédito minero (meses 6 a 18): presta una entidad vigilada; Quilate origina con el historial de ventas y recauda la cuota en cada venta; cobra 3 % de originación y 1 % de recaudo; modalidades de crédito popular productivo del Decreto 455 de 2023, siempre bajo la usura; incluye una garantía de primera pérdida de 200 millones; 560 millones.
 5) Microseguros mineros (meses 18 a 36): vida, accidentes, incapacidad y equipos de una aseguradora vigilada, ofrecidos por uso de red o como corresponsal de seguros, con la prima descontada de cada venta; comisión del 25 % de la prima; 200 millones.
-App: Quilate se instala en el celular desde esta página, sin pasar por las tiendas; en Play Store y App Store todavía no está. Quien se registra con Mary, en esta página o por WhatsApp, entra a la app con su nombre y todo en cero para simular ventas, su expediente de crédito y su ahorro. Los datos y las ventas simuladas se quedan solo en su celular. No hay saldo real, porque la cuenta la abre la entidad aliada cuando arranque el piloto.
+Página: Quilate funciona en esta página, quilate.com.co, desde el navegador del celular o del computador, y por WhatsApp con Mary. No hay que descargar ni instalar nada, y no está en Play Store ni en App Store. Si preguntan por una app para descargar, lo explicas así. Quien se registra con Mary, en esta página o por WhatsApp, entra a la app con su nombre y todo en cero para simular ventas, su expediente de crédito y su ahorro. Los datos y las ventas simuladas se quedan solo en su celular. No hay saldo real, porque la cuenta la abre la entidad aliada cuando arranque el piloto.
 La página abre en Nosotros: qué es Quilate, el video de un minuto, la propuesta de valor y lo que ofrece, con dos botones, Regístrate con Mary y Qué hacemos. Qué hacemos presenta las cinco propuestas, cada una con su pantalla: la necesidad que ataca, cómo funcionaría, cómo gana dinero, los requisitos legales, el talento humano y la inversión con su uso. Después del registro aparece la app con cinco pestañas: Inicio (cuenta, crédito, fondo de cierre y ventas), Vender (simulador de una venta con sus controles), Crédito (expediente con puntaje y cupo), Mary (este chat) y Nosotros. Desde el perfil se cambia entre cuatro mineros de ejemplo: Luis Carvajal, minero de oro con título; Rosa Elena Díaz, barequera de oro; Marta Rincón, minera de esmeraldas con título, y Jorge Ruiz, minero de carbón con título. Son casos de ejemplo, sin zona. También se ven las vistas de aliados: comprador, entidad financiera y fondo de cierre.`;
 
 const TOOLS = [{
@@ -1765,9 +1750,8 @@ function cantidadEn(t) {
 }
 
 function welcome() {
-  const app = enApp() ? [] : ['Instalar la app'];
-  if (YO) return bot(`Hola, ${primero(YO.n)}. Soy Mary, asistente virtual de Quilate. ¿En qué te puedo ayudar?`, ['Ir a mi Quilate', 'Simular una venta', FAQL.propuestas, FAQL.credito].concat(app));
-  bot('Hola, soy Mary, asistente virtual de Quilate, soluciones financieras para mineros. ¿En qué te puedo ayudar?', ['Registrarme', NOS, FAQL.propuestas, 'Simular una venta', FAQL.minerales].concat(app));
+  if (YO) return bot(`Hola, ${primero(YO.n)}. Soy Mary, asistente virtual de Quilate. ¿En qué te puedo ayudar?`, ['Ir a mi Quilate', 'Simular una venta', FAQL.propuestas, FAQL.credito]);
+  bot('Hola, soy Mary, asistente virtual de Quilate, soluciones financieras para mineros. ¿En qué te puedo ayudar?', ['Registrarme', NOS, FAQL.propuestas, 'Simular una venta', FAQL.minerales]);
 }
 function aboutUs() {
   bot('Quilate es un proyecto de soluciones financieras para la pequeña y mediana minería de cualquier mineral: oro, plata, esmeraldas, carbón, minerales críticos y materiales de construcción. Nació en el Congreso Nacional de Minería Regenerativa, en Ibagué, en diciembre de 2026. Queremos que cada minero legal cobre lo que vende al instante y con soporte, ahorre para el cierre de su mina y arme el historial que le abre el crédito. Empezamos con un piloto en Colombia y queremos llegar a toda América Latina. Mira Quilate en un minuto:');
@@ -1962,7 +1946,7 @@ const CMD = {
   'simular una venta': startSim,
   'otra simulacion': startSim,
   'registrar esta venta': regSim,
-  'instalar la app': () => openNamed('instalar'),
+  'instalar la app': () => bot('No hace falta descargar nada: Quilate funciona aquí mismo, en el navegador, y por WhatsApp conmigo. Así siempre ves la versión más reciente.', [YO ? 'Ir a mi Quilate' : 'Registrarme', FAQL.propuestas]),
   'ver un expediente de ejemplo': () => { if (!YO) return startReg(); setProfile(C.kind === 'barequero' ? 'rosa' : 'luis'); bot('Te muestro un expediente de ejemplo en la pestaña Crédito.'); go('credito'); }
 };
 Object.keys(FAQL).forEach(k => { CMD[norm(FAQL[k])] = () => faq(k); });
@@ -2118,7 +2102,6 @@ $('eye').addEventListener('click', () => {
 armarPromos();
 // En la portada, el botón fijo de registro aparece cuando ya no se ven los botones del encabezado verde
 if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(x => document.body.classList.toggle('welv', x.isIntersecting))).observe($('welBtns'));
-if (enApp()) document.querySelectorAll('[data-instalar]').forEach(el => el.remove());
 
 $('f').addEventListener('submit', e => {
   e.preventDefault();
@@ -2144,14 +2127,13 @@ welcome();
 aiStatus();
 aiInit();
 show(location.hash.slice(1));
-// Quien llega desde el botón de Mary ve de una vez cómo instalarla
-if (llegada && !enApp()) {
-  let abierto = false;
-  const abrir = () => { if (!abierto) { abierto = true; openNamed('instalar'); } };
-  addEventListener('beforeinstallprompt', () => setTimeout(abrir, 200), {once: true});
-  setTimeout(abrir, 2500);
-}
-if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+// La copia para abrir sin señal solo se guarda en la app instalada a mano. En el navegador no se guarda nada y se
+// borra la que haya quedado de antes: así todos ven siempre la última versión.
+if ('serviceWorker' in navigator) addEventListener('load', () => {
+  if (enApp()) { navigator.serviceWorker.register('sw.js').catch(() => {}); return; }
+  navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())).catch(() => {});
+  if (window.caches) caches.keys().then(ks => ks.filter(k => k.startsWith('quilate-')).forEach(k => caches.delete(k))).catch(() => {});
+});
 }
 </script>
 </body>

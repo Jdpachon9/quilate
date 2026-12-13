@@ -349,8 +349,8 @@ class Inscripcion(unittest.TestCase):
         self.assertEqual(enlace_app("María de los Ángeles Ruiz", "barequero", "oro", "De $2 a 5 millones"),
                          T.PAGINA + "#hola?n=Mar%C3%ADa&p=barequero&m=oro&v=De%20%242%20a%205%20millones")
         self.assertEqual(enlace_app("Ana Lozano", "financiera"), T.PAGINA + "#hola?n=Ana&p=financiera")
-        self.assertEqual(enlace_app(), T.PAGINA + "#instalar")
-        self.assertEqual(enlace_app("", "titular"), T.PAGINA + "#instalar")
+        self.assertEqual(enlace_app(), T.PAGINA)
+        self.assertEqual(enlace_app("", "titular"), T.PAGINA)
 
     def test_minero_que_prefiere_no_decir_cuanto_vende(self):
         a = asistente()
@@ -364,7 +364,7 @@ class Inscripcion(unittest.TestCase):
         txt(a, "hola")
         general = ultima(toca(a, "app"))
         self.assertEqual((general["tipo"], general["boton"], general["url"]),
-                         ("enlace", T.APP_BOTON_GENERAL, T.PAGINA + "#instalar"))
+                         ("enlace", T.APP_BOTON_GENERAL, T.PAGINA))
         self.assertEqual(ultima(txt(a, "Instalar la app"))["tipo"], "enlace")  # escrito, no tocado
         toca(a, "inscribirme"); toca(a, "autorizo"); toca(a, "otro"); txt(a, "Ana Lozano"); txt(a, "Neiva")
         txt(a, "Soy periodista")
@@ -723,11 +723,11 @@ class CanalYServidor(unittest.TestCase):
                 raise urllib.error.HTTPError("https://graph.example", 400, "Bad Request", {}, io.BytesIO(b"{}"))
             return 200
 
-        salida = {"tipo": "enlace", "texto": T.APP_GENERAL, "boton": T.APP_BOTON_GENERAL, "url": T.PAGINA + "#instalar"}
+        salida = {"tipo": "enlace", "texto": T.APP_GENERAL, "boton": T.APP_BOTON_GENERAL, "url": T.PAGINA}
         with contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(enviar_por_whatsapp(TEL, salida, "token", "123", publicar=publicar), 200)
         self.assertEqual([c["type"] for c in enviados], ["interactive", "text"])
-        self.assertTrue(enviados[1]["text"]["body"].endswith("\n" + T.PAGINA + "#instalar"))
+        self.assertTrue(enviados[1]["text"]["body"].endswith("\n" + T.PAGINA))
         with self.assertRaises(urllib.error.HTTPError):  # los demás errores no se esconden
             enviar_por_whatsapp(TEL, {"tipo": "botones", "texto": "x", "botones": T.BOTONES_MENU}, "t", "1",
                                 publicar=publicar)

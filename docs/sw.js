@@ -1,8 +1,9 @@
-// Quilate sin señal: guarda una copia de la app en el celular para que abra aunque no haya internet.
+// Quilate sin señal, solo en la app instalada a mano desde el menú del navegador (la página no ofrece instalarla):
+// guarda una copia en el celular para que abra aunque no haya internet. En el navegador no se registra.
 // La página se pide primero a la red, para tener siempre lo último; si la red no responde en 3,5 segundos
 // o no hay señal, se muestra la copia guardada. Los íconos y las imágenes salen de la copia y se
 // actualizan por detrás. El video no se guarda: pesa mucho y solo se ve con señal.
-const VERSION = 'quilate-2026-12-13';
+const VERSION = 'quilate-2026-12-13b';
 const BASICO = [
   './',
   'privacidad.html',

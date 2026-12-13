@@ -30,7 +30,7 @@ Las regalías y los topes de subsistencia cambian según el mineral; están en [
 ## Qué está construido
 
 - Mary, el chat de WhatsApp. Inscribe al piloto con autorización de datos, hace preguntas según el perfil, simula ventas y responde dudas. Por ahora corre con el número de prueba de Meta.
-- La app, con cuatro mineros de ejemplo. Se instala desde la misma página y abre sin señal.
+- La app, con cuatro mineros de ejemplo, en la misma página: se usa desde el navegador, sin descargar nada.
 - Un video vertical de un minuto.
 - Una hoja de Google donde quedan los inscritos.
 

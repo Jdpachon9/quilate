@@ -57,6 +57,7 @@ def normal(texto):
 
 
 ATAJOS = {normal(titulo): i for i, titulo, _ in T.MENU}
+ATAJOS[normal("Instalar la app")] = "app"  # el nombre que tenía antes la opción
 ATAJOS.update({normal(titulo): i for i, titulo, _ in T.FAQ_LISTA})
 ATAJOS.update({"inscribirme": "inscribirme", "inscribir": "inscribirme", "registrarme": "inscribirme",
                "registro": "inscribirme", "inscripcion": "inscribirme", "quiero inscribirme": "inscribirme",
@@ -152,7 +153,7 @@ def enlace_app(nombre="", perfil="", mineral="", ventas="", pagina=T.PAGINA):
     guarda solo en el celular. Nunca lleva el teléfono, el municipio ni las respuestas libres."""
     primero = primer_nombre(nombre)
     if not (primero and perfil):
-        return pagina + "#instalar"
+        return pagina
     datos = [(k, v) for k, v in (("n", primero), ("p", perfil), ("m", mineral), ("v", ventas)) if v]
     return pagina + "#hola?" + urlencode(datos, quote_via=quote)
 
@@ -370,8 +371,8 @@ class Asistente:
         return self._menu()
 
     def _enlace_app(self, clave):
-        """«Instalar la app»: con su nombre si se inscribió en los últimos días (Mary lo recuerda una semana); si no,
-        la app con los casos de ejemplo."""
+        """«Abrir Quilate en la web»: con su nombre si se inscribió en los últimos días (Mary lo recuerda una semana); si
+        no, la página, donde se registra."""
         perfil = self._perfil(clave)
         with self._candado:
             nombre = self._nombres.get(clave, "") if perfil else ""

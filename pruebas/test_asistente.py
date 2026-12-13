@@ -255,7 +255,7 @@ class Inscripcion(unittest.TestCase):
     def test_el_enlace_del_video_por_defecto_es_github_pages(self):
         a = Asistente(registro=RegistroEnMemoria(), reloj=Reloj(), sal="s")
         a.atender(TEL, {"tipo": "text", "texto": "hola"})
-        self.assertIn("https://jdpachon9.github.io/quilate/video/",
+        self.assertIn("https://quilate.com.co/video/",
                       a.atender(TEL, {"tipo": "interactive", "id_respuesta": "nosotros"})[0]["texto"])
 
     def test_minero_con_titulo_completo_con_botones(self):

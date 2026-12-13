@@ -2,7 +2,7 @@
 // La página se pide primero a la red, para tener siempre lo último; si la red no responde en 3,5 segundos
 // o no hay señal, se muestra la copia guardada. Los íconos y las imágenes salen de la copia y se
 // actualizan por detrás. El video no se guarda: pesa mucho y solo se ve con señal.
-const VERSION = 'quilate-2026-12-07';
+const VERSION = 'quilate-2026-12-13';
 const BASICO = [
   './',
   'privacidad.html',
@@ -27,7 +27,7 @@ self.addEventListener('activate', e => {
   );
 });
 
-// La app vive en una sola página: /quilate/ y /quilate/index.html son la misma.
+// La app vive en una sola página: / y /index.html son la misma.
 function llave(url) {
   const u = new URL(url);
   u.search = ''; u.hash = '';

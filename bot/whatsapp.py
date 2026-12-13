@@ -25,7 +25,7 @@ Variables de entorno (en Cloud Run)
 - MAX_MENSAJES_DIA (opcional): respuestas con IA al día entre todas las personas (300 por defecto).
 - SAL_TELEFONOS (opcional): una frase al azar para disfrazar los teléfonos en la memoria del servidor.
 - VIDEO_PITCH (opcional): el enlace del video de un minuto que manda «Saber más de nosotros». Por defecto, la
-  página del video en GitHub Pages (https://jdpachon9.github.io/quilate/video/).
+  página del video en GitHub Pages (https://quilate.com.co/video/).
 - URL_PUBLICA y POLITICA_URL (opcionales): el servidor las deduce de su propia dirección.
 - WHATSAPP_WABA_ID (opcional): el identificador de la cuenta de WhatsApp Business. Al arrancar, el servidor
   conecta la app con las cuentas que ve su token, porque sin esa conexión Meta comprueba el webhook y manda

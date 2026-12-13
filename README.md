@@ -4,7 +4,7 @@
 
 Soluciones financieras para mineros. Es una fintech colombiana en etapa de piloto para la pequeña y mediana minería: oro, esmeraldas, carbón y cualquier otro mineral. Bancarizamos a los mineros para regenerar sus territorios.
 
-[La app](https://jdpachon9.github.io/quilate/) · [Video de un minuto](https://jdpachon9.github.io/quilate/video/) · [Política de datos](https://jdpachon9.github.io/quilate/privacidad.html)
+[La app](https://quilate.com.co/) · [Video de un minuto](https://quilate.com.co/video/) · [Política de datos](https://quilate.com.co/privacidad.html)
 
 ## El problema, en cifras
 

@@ -656,7 +656,7 @@ div.done .i{width:30px;height:30px;stroke-width:2.4}
 <p class="kick">Qué hacemos</p>
 <h1 class="t1">Lo que Quilate le propone a la minería</h1>
 <p class="lead">Que el minero legal entre al sistema financiero por la puerta que ya conoce: su venta.</p>
-<p>Los bancos le tienen miedo al minero porque no saben de dónde viene su plata. Quilate resuelve eso primero: cada venta queda trazada, con comprador verificado y pago con soporte. Con ese historial, el minero puede ahorrar, pagar sin efectivo, pedir crédito y asegurarse. Son cinco negocios, uno encima del otro:</p>
+<p>Los bancos le tienen miedo al minero porque no pueden verificar el origen de sus ingresos. Quilate resuelve eso primero: cada venta queda trazada, con comprador verificado y pago con soporte. Con ese historial, el minero puede ahorrar, pagar sin efectivo, pedir crédito y asegurarse. Son cinco negocios, uno encima del otro:</p>
 </article>
 <ul class="menu" id="propList"></ul>
 <div class="blk" style="border-top:0">
@@ -823,7 +823,7 @@ div.done .i{width:30px;height:30px;stroke-width:2.4}
 <section id="s-otros-paises" hidden>
 <header class="bar"><a class="ib" href="#nosotros" aria-label="Volver a Nosotros"><svg class="i"><use href="#i-back"/></svg></a></header>
 <article class="art">
-<h1 class="t1">Ya funciona en otros países</h1>
+<h1 class="t1">Modelos similares en otros países</h1>
 <ul class="facts">
 <li><b class="num">US$ 20 millones</b>recibió en 2025 Minexx, que registra, traza, paga y presta a pequeños mineros en Ruanda, Congo y Ghana, y anunció que crecerá en América Latina. En Colombia jugamos en casa: Bre‑B, la trazabilidad de la ANM y los fondos de cierre. <a class="src" href="https://impactalpha.com/minexx-secures-20-million-in-islamic-financing-for-responsible-mining-technology/" target="_blank" rel="noopener">ImpactAlpha</a></li>
 <li><b class="num">990 productores</b>empadronados tiene ENAMI en Chile, que les compra el mineral y les presta para operar: el crédito funciona cuando quien presta también compra. <a class="src" href="https://www.reporteminero.cl/noticia/noticias/2026/04/gobierno-cambios-enami-pequena-mineria-chile" target="_blank" rel="noopener">Reporte Minero</a></li>
@@ -1137,8 +1137,8 @@ function renderCalc() {
 const PROPS = [
   {k: 'pagos', n: 'Pagos trazados por Bre‑B', paso: 'Cobrar', ico: 'key', fase: 0, cuando: 'Meses 0 a 6',
     frase: 'Cada venta, pagada al instante, repartida y con soporte',
-    lead: 'Es la base de todo: el comprador paga una sola vez y el minero recibe su plata al instante, con las regalías, el ahorro y la cuota del crédito ya separados.',
-    nec: 'El minero legal vende y cobra en efectivo o con transferencias sin soporte. Para el banco, esa plata no tiene origen, y ante la duda prefiere no tenerlo de cliente. Mientras tanto, el oro que pasa por canales formales cae y las regalías no se pueden rastrear.',
+    lead: 'Es la base de todo: el comprador paga una sola vez y el minero recibe su dinero al instante, con las regalías, el ahorro y la cuota del crédito ya separados.',
+    nec: 'El minero legal vende y cobra en efectivo o con transferencias sin soporte. Para el banco, ese dinero no tiene un origen demostrable, y ante la duda prefiere no tenerlo de cliente. Mientras tanto, el oro que pasa por canales formales cae y las regalías no se pueden rastrear.',
     facts: [['1 de 4', 'pesos de regalías del oro tiene un origen que se puede rastrear.', 'El Colombiano', 'https://www.elcolombiano.com/negocios/precio-oro-record-historico-colombia-mineria-ilegal-EE29967982'],
       ['36 millones', 'de usuarios y 245 entidades ya están conectados a Bre‑B, los pagos inmediatos del Banco de la República.', 'Banco de la República', 'https://banrep.gov.co/es/noticias/bre-b-cumple-un-anio-en-colombia']],
     como: [['El comprador registra el lote', 'Solo compradores con RUCOM vigente, el registro de comercializadores de minerales. El lote lleva certificado de origen y código de trazabilidad.'],
@@ -1162,14 +1162,14 @@ const PROPS = [
   {k: 'credito', n: 'Microcrédito minero', paso: 'Financiar', ico: 'file', fase: 1, cuando: 'Meses 6 a 18',
     frase: 'Crédito que se paga solo con cada venta',
     lead: 'Con meses de ventas trazadas, el minero llega a la entidad con su expediente listo. La entidad presta, y la cuota se descuenta de cada venta antes de girarle, como una libranza.',
-    nec: 'Sin crédito formal, al minero le quedan el gota a gota o el adelanto del comprador, caros y sin historial. La plata para prestar existe; lo que falta es un cliente que la entidad pueda verificar.',
-    facts: [['21 %', 'de los mineros de subsistencia tenía algún crédito en 2021; entre los titulares, el 59 %, y sobre todo tarjeta, no plata para equipos.', 'Banca de las Oportunidades', 'https://www.portafolio.co/economia/finanzas/mineros-de-subsistencia-44-con-producto-financiero-activo-566038'],
+    nec: 'Sin crédito formal, al minero le quedan el gota a gota o el adelanto del comprador, caros y sin historial. Los recursos para prestar existen; lo que falta es un cliente que la entidad pueda verificar.',
+    facts: [['21 %', 'de los mineros de subsistencia tenía algún crédito en 2021; entre los titulares, el 59 %, y sobre todo tarjeta, no financiación para equipos.', 'Banca de las Oportunidades', 'https://www.portafolio.co/economia/finanzas/mineros-de-subsistencia-44-con-producto-financiero-activo-566038'],
       ['70 %', 'de las operaciones de crédito que respaldó FGA Fondo de Garantías entre enero y julio de 2026 las originaron fintech.', 'Valora Analitik', 'https://www.valoraanalitik.com/?p=613158']],
     como: [['El historial arma el expediente', 'Meses con ventas, volumen, coherencia con la mina y antigüedad dan un puntaje y un cupo sugerido.'],
       ['La entidad aprueba y desembolsa', 'Por Bre‑B, a la cuenta del minero, en días y no en semanas.'],
       ['La cuota sale de cada venta', 'Se descuenta antes de girar, con autorización del minero: no tiene que ir a pagar.'],
       ['El cupo crece', 'Si paga bien, pasa de capital de trabajo, como combustible e insumos, a crédito para equipos y producción más limpia.']],
-    gana: {txt: 'Quilate no presta su plata: origina el crédito y lo recauda. La entidad le paga por cada crédito que le llega listo y por cada cuota que se cobra en la venta. Más adelante, si el volumen lo justifica, se puede crear una cartera propia financiada con capital y deuda, nunca con depósitos del público.',
+    gana: {txt: 'Quilate no presta recursos propios: origina el crédito y lo recauda. La entidad le paga por cada crédito que le llega listo y por cada cuota que se cobra en la venta. Más adelante, si el volumen lo justifica, se puede crear una cartera propia financiada con capital y deuda, nunca con depósitos del público.',
       filas: [['Comisión de originación', '3 %', 'De cada desembolso, a cargo de la entidad'], ['Tarifa de recaudo', '1 %', 'De cada cuota descontada en la venta']],
       v: 246e6, ej: '1.500 créditos al año de 4 millones en promedio son 6.000 millones desembolsados: 180 millones de originación. Recaudar unos 6.600 millones en cuotas deja otros 66 millones.'},
     legal: ['Presta una entidad vigilada o especializada en microcrédito: un banco, una cooperativa de ahorro y crédito o una compañía de financiamiento. Quilate no presta dinero propio ni recibe depósitos (Decreto 1981 de 1988).',
@@ -1184,12 +1184,12 @@ const PROPS = [
     sim: ['#credito', 'Mira cómo se arma el expediente']},
   {k: 'bolsillos', n: 'Bolsillos con rentabilidad', paso: 'Ahorrar', ico: 'pie', fase: 1, cuando: 'Meses 6 a 18',
     frase: 'La plata de la mina, separada por metas y rindiendo',
-    lead: 'De cada venta, el minero separa un porcentaje para el cierre de la mina, la maquinaria o las regalías. Esa plata no se queda quieta: rinde en un fondo de inversión, como los bolsillos de las billeteras digitales, pero pensados para la mina.',
+    lead: 'De cada venta, el minero separa un porcentaje para el cierre de la mina, la maquinaria o las regalías. Ese dinero no se queda quieto: rinde en un fondo de inversión, como los bolsillos de las billeteras digitales, pero pensados para la mina.',
     nec: 'El minero cobra por temporadas y vive en efectivo. Sin dónde separar la plata, no ahorra para la maquinaria ni para cerrar su mina, y cuando una mina se abandona, el cierre lo termina pagando el Estado. Por eso el gremio propuso en Ibagué que el 3 % de la producción vaya a un fondo de cierre.',
     facts: [['4.900 millones', 'le ahorraría al Estado un distrito de 40 títulos con fondo de cierre, al cubrir 7 cierres por abandono en 15 años, según la simulación presentada en el congreso.', 'APMC, Ibagué, diciembre de 2026', '']],
     como: [['El minero arma sus bolsillos', 'Cierre de la mina, maquinaria, regalías e impuestos, o la familia. A cada uno le pone un porcentaje de cada venta.'],
       ['Se llenan solos con cada venta', 'Al repartir el pago, la plataforma manda a cada bolsillo lo suyo.'],
-      ['La plata rinde', 'Queda en la cuenta del minero en la entidad aliada y se invierte en un fondo de inversión colectiva a la vista: lo administra una fiduciaria vigilada y se puede sacar cualquier día. La rentabilidad sube o baja con el mercado; no está garantizada.'],
+      ['El dinero rinde', 'Queda en la cuenta del minero en la entidad aliada y se invierte en un fondo de inversión colectiva a la vista: lo administra una fiduciaria vigilada y se puede sacar cualquier día. La rentabilidad sube o baja con el mercado; no está garantizada.'],
       ['El bolsillo de cierre se cuida', 'Es la subcuenta del fondo de cierre: solo se libera con el cierre certificado de la mina, y lo que sobra vuelve al minero.']],
     gana: {txt: 'La fiduciaria cobra una comisión de administración sobre lo ahorrado y comparte una parte con Quilate, que le trae los ahorradores. El fondo de cierre paga además una tarifa por título. No es el negocio más grande: su valor está en que el minero se queda y la entidad recibe ahorro estable y con origen.',
       filas: [['Parte de la comisión de administración', '0,6 %', 'Al año, sobre lo ahorrado'], ['Tarifa del fondo de cierre', '$ 25.000', 'Al mes, por título']],
@@ -1206,7 +1206,7 @@ const PROPS = [
   {k: 'tarjeta', n: 'Tarjeta prepagada', paso: 'Gastar', ico: 'card', fase: 2, cuando: 'Meses 18 a 36',
     frase: 'Paga en cualquier comercio sin cargar efectivo por la trocha',
     lead: 'Una tarjeta Visa o Mastercard, física y en el celular, que el minero recarga con sus ventas y que la asociación usa para pagar los jornales. Funciona como las tarjetas prepagadas de Estados Unidos: solo se gasta lo que hay.',
-    nec: 'En las zonas mineras casi todo se paga en efectivo. El minero carga la plata de la venta por caminos donde lo pueden robar, y las asociaciones pagan jornales en billetes, sin soporte. En Estados Unidos, las tarjetas prepagadas son una de las formas en que quienes no tienen banco manejan su plata.',
+    nec: 'En las zonas mineras casi todo se paga en efectivo. El minero transporta el efectivo de la venta por caminos donde lo pueden robar, y las asociaciones pagan jornales en billetes, sin soporte. En Estados Unidos, las tarjetas prepagadas son una de las formas en que quienes no tienen banco manejan su dinero.',
     facts: [['33,8 %', 'de los hogares sin banco en Estados Unidos usaba tarjetas prepagadas o pagos digitales no bancarios en 2023; los demás vivían solo con efectivo.', 'FDIC', 'https://www.fdic.gov/news/press-releases/2024/fdic-survey-finds-96-percent-us-households-were-banked-2023']],
     como: [['El minero recibe su tarjeta', 'Física y en el celular, ligada a su depósito en la entidad aliada.'],
       ['La recarga con cada venta', 'O la asociación le consigna el jornal ahí mismo, con soporte.'],

@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/marca/quilate-logo.svg" alt="Quilate" width="220"></p>
 
-<p align="center"><a href="https://github.com/Jdpachon9"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/marca/jd-linea-claro.svg"><img src="docs/marca/jd-linea.svg" alt="Juan David Pachón Moya" height="28"></picture></a></p>
+<p align="center"><a href="https://juandavidpachonmoya.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/marca/jd-linea-claro.svg"><img src="docs/marca/jd-linea.svg" alt="Juan David Pachón Moya" height="28"></picture></a></p>
 
 # Quilate
 

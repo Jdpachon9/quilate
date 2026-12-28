@@ -3,13 +3,16 @@
 // La página se pide primero a la red, para tener siempre lo último; si la red no responde en 3,5 segundos
 // o no hay señal, se muestra la copia guardada. Los íconos y las imágenes salen de la copia y se
 // actualizan por detrás. El video no se guarda: pesa mucho y solo se ve con señal.
-const VERSION = 'quilate-2026-12-13b';
+const VERSION = 'quilate-2026-12-27';
 const BASICO = [
   './',
   'privacidad.html',
   'manifest.webmanifest',
   'portada.jpg',
   'marca/quilate-icono-180.png',
+  'marca/jd-linea.svg',
+  'marca/jd-marca-blanca.svg',
+  'marca/jd-icono-redondo.svg',
   'marca/app/icono-192.png',
   'marca/app/icono-512.png',
   'marca/app/icono-maskable-192.png',

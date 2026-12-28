@@ -16,6 +16,8 @@ body{font-family:Inter,sans-serif;color:var(--ink);-webkit-font-smoothing:antial
 .abs{position:absolute}
 .c{left:0;right:0;text-align:center}
 .src{font-size:30px;color:var(--mut);line-height:1.35}
+/* Marca de agua del autor, fija sobre todas las escenas */
+#firma{position:absolute;top:36px;right:44px;width:54px;height:57px;z-index:9;opacity:.6}
 .bc{transform-box:fill-box;transform-origin:50% 100%}
 /* A */
 #A .lbl{top:220px;left:90px;font-size:42px;font-weight:500;color:var(--mut)}
@@ -231,6 +233,8 @@ body{font-family:Inter,sans-serif;color:var(--ink);-webkit-font-smoothing:antial
 <div class="abs quien" id="fQ">Mineros de cualquier mineral, compradores, bancos, cooperativas e inversionistas<b>Juan David Pachón Moya, fundador</b></div>
 <div class="abs fuentes" id="fF">Cifras: Banca de las Oportunidades (2021), MinEnergía y UNODC (2025), Fenalcarbón (2025) y EAFIT. Los montos del ejemplo son ilustrativos.</div>
 </section>
+
+<svg id="firma" viewBox="-0.5 -0.5 58.143 61" aria-hidden="true"><g transform="translate(28.571 30) scale(0.357)"><path d="M-80 -84H-4V23A15 15 0 0 1 -31.083 31.888A20 20 0 1 0 -61.083 38.937A45 45 0 0 0 26 23V-78.46A84 84 0 0 1 -4 84H-80Z" fill="#0B0B0C"/><circle cx="-49" cy="23" r="15" fill="#0B0B0C"/></g></svg>
 
 <script>
 {

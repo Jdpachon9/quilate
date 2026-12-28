@@ -60,7 +60,9 @@ h1,h2,h3{margin:0;font-weight:600}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* Encabezado verde del inicio */
-.hero{background:var(--g);color:#fff;padding:12px 12px 26px 20px}
+.hero{position:relative;background:var(--g);color:#fff;padding:12px 12px 26px 20px}
+.agua{position:absolute;right:24px;bottom:25px;opacity:.5;pointer-events:none}
+.wel{position:relative}.wel .agua{top:20px;right:20px;bottom:auto}
 .hero-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
 .hero-top>div{justify-self:end}
 .hbrand{display:flex;align-items:center;gap:8px;fill:#fff}
@@ -140,6 +142,8 @@ h1,h2,h3{margin:0;font-weight:600}
 .play{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;color:var(--g)}
 .foot{padding:28px 20px 32px;border-top:2px solid var(--line);font-size:14px;color:var(--mut)}
 .foot p+p{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.firma{display:inline-block;margin-top:22px}
+.firma img{display:block;height:26px;width:auto}
 
 /* Pantallas internas */
 .bar{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:6px 8px 0}
@@ -267,7 +271,9 @@ pre.copy{white-space:pre-wrap;font:14px/1.5 inherit;font-family:inherit;backgrou
 .menu .i.c{color:var(--mut);width:20px;height:20px}
 .fnd{display:flex;align-items:center;gap:14px;margin-top:14px}
 .ph{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none;background:var(--gt)}
-.ph.ini{display:grid;place-items:center;font-weight:600;font-size:24px;color:var(--g)}
+.foto{position:relative;flex:none}
+.foto .sello{position:absolute;right:-5px;bottom:-3px;width:28px;height:28px;border-radius:50%;box-shadow:0 0 0 2.5px #fff}
+.foto.sin .sello{display:none}
 .fnd b{display:block;font-size:18px}
 .fnd span{display:block;color:var(--mut)}
 .fnd+p{margin-top:14px}
@@ -459,6 +465,7 @@ div.done .i{width:30px;height:30px;stroke-width:2.4}
 </div>
 <p class="hola" id="hola">Hola, Luis</p>
 <p class="simtag" id="simtag">Simulación con casos de ejemplo</p>
+<img class="agua" src="marca/jd-marca-blanca.svg" width="25" height="26" alt="">
 </header>
 
 <div class="blk" id="yoHome" hidden>
@@ -510,7 +517,7 @@ div.done .i{width:30px;height:30px;stroke-width:2.4}
 </div>
 </div>
 
-<footer class="foot"><p>Simulación: los compradores, los títulos y los montos son de ejemplo, las personas de ejemplo no son reales y las validaciones y los pagos están simulados. Las cifras del sector tienen su fuente en Nosotros.</p><p><a href="privacidad.html">Política de datos</a><a href="https://github.com/Jdpachon9/quilate" target="_blank" rel="noopener">Código del proyecto</a></p></footer>
+<footer class="foot"><p>Simulación: los compradores, los títulos y los montos son de ejemplo, las personas de ejemplo no son reales y las validaciones y los pagos están simulados. Las cifras del sector tienen su fuente en Nosotros.</p><p><a href="privacidad.html">Política de datos</a><a href="https://github.com/Jdpachon9/quilate" target="_blank" rel="noopener">Código del proyecto</a></p><a class="firma" href="https://github.com/Jdpachon9" target="_blank" rel="noopener"><img src="marca/jd-linea.svg" width="204" height="26" alt="Juan David Pachón Moya" loading="lazy"></a></footer>
 </section>
 
 <!-- ============================== Vender ============================== -->
@@ -595,6 +602,7 @@ div.done .i{width:30px;height:30px;stroke-width:2.4}
 <!-- ============================== Nosotros ============================== -->
 <section id="s-nosotros" hidden>
 <header class="wel">
+<img class="agua" src="marca/jd-marca-blanca.svg" width="29" height="30" alt="">
 <svg class="mk" role="img" aria-label="Logo de Quilate"><use href="#marca-b" width="100%" height="100%"/></svg>
 <svg class="wd" aria-hidden="true"><use href="#palabra" width="100%" height="100%"/></svg>
 <h1>Soluciones financieras para mineros</h1>
@@ -643,11 +651,11 @@ div.done .i{width:30px;height:30px;stroke-width:2.4}
 </ul>
 <div class="blk">
 <h2 class="t2">Quién está detrás</h2>
-<div class="fnd"><img class="ph" src="https://avatars.githubusercontent.com/u/220269138?v=4&amp;s=200" width="72" height="72" alt="Juan David Pachón Moya" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="ph ini" hidden>JP</span><div><b>Juan David Pachón Moya</b><span>Fundador, ingeniero industrial</span></div></div>
+<div class="fnd"><div class="foto"><img class="ph" src="https://avatars.githubusercontent.com/u/220269138?v=4&amp;s=200" width="72" height="72" alt="Juan David Pachón Moya" loading="lazy" onerror="this.onerror=null;this.src='marca/jd-icono-redondo.svg';this.parentNode.classList.add('sin')"><img class="sello" src="marca/jd-icono-redondo.svg" width="28" height="28" alt="" loading="lazy"></div><div><b>Juan David Pachón Moya</b><span>Fundador, ingeniero industrial</span></div></div>
 <p>Cofundó Tecompro.co (2019–2024), una plataforma de pagos digitales para micronegocios, y antes PriceX, un comparador de precios. Fue ingeniero de la Red Nacional de Protección al Consumidor de la Superintendencia de Industria y Comercio, verificando el cumplimiento en campo.</p>
 <div class="pills"><a class="pill" href="https://www.linkedin.com/in/juan-david-pachon-moya-00554417b/" target="_blank" rel="noopener">LinkedIn</a><a class="pill" href="https://github.com/Jdpachon9" target="_blank" rel="noopener">GitHub</a></div>
 </div>
-<footer class="foot"><p>La app de esta página es una simulación con casos de ejemplo: personas, asociaciones, compradores y títulos no son reales, y las validaciones y el pago por Bre‑B están simulados. Las cifras del sector vienen de las fuentes enlazadas.</p><p><a href="privacidad.html">Política de datos</a><a href="https://github.com/Jdpachon9/quilate" target="_blank" rel="noopener">Código del proyecto</a></p></footer>
+<footer class="foot"><p>La app de esta página es una simulación con casos de ejemplo: personas, asociaciones, compradores y títulos no son reales, y las validaciones y el pago por Bre‑B están simulados. Las cifras del sector vienen de las fuentes enlazadas.</p><p><a href="privacidad.html">Política de datos</a><a href="https://github.com/Jdpachon9/quilate" target="_blank" rel="noopener">Código del proyecto</a></p><a class="firma" href="https://github.com/Jdpachon9" target="_blank" rel="noopener"><img src="marca/jd-linea.svg" width="204" height="26" alt="Juan David Pachón Moya" loading="lazy"></a></footer>
 </section>
 
 <section id="s-que-hacemos" hidden>

@@ -55,6 +55,19 @@ RAIZ = Path(__file__).resolve().parents[1]
 API = "https://graph.facebook.com/v25.0"
 PRIVACIDAD = RAIZ / "docs" / "privacidad.html"
 IGNORADOS = {"reaction", "system"}  # una reacción con emoji no necesita respuesta
+MAX_CUERPO = 1_000_000  # lo máximo que se acepta en un aviso, en bytes
+ESPERA = 20  # segundos que una conexión puede pasar callada antes de cerrarla
+
+# Van en todas las respuestas: el navegador no adivina el tipo de archivo, no muestra estas páginas dentro de otra,
+# entra siempre por HTTPS y no carga nada que no sea de este servidor. La política de datos no usa programas.
+CABECERAS = {
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Strict-Transport-Security": "max-age=31536000",
+    "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; "
+                               "base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+}
 
 
 # ---------------------------------------------------------------- lo que llega de Meta
@@ -63,7 +76,8 @@ def firma_valida(cuerpo, firma, secreto):
     if not secreto or not firma or not firma.startswith("sha256="):
         return False
     esperada = hmac.new(secreto.encode(), cuerpo, hashlib.sha256).hexdigest()
-    return hmac.compare_digest(esperada, firma[len("sha256="):])
+    # En bytes: una firma inventada con tildes u otros símbolos se rechaza en vez de causar un error
+    return hmac.compare_digest(esperada.encode(), firma[len("sha256="):].encode("utf-8", "replace"))
 
 
 def mensajes_de(payload):
@@ -271,6 +285,16 @@ class Canal:
 # ---------------------------------------------------------------- el servidor
 def crear_servidor(canal, verify_token, app_secret, puerto, privacidad=PRIVACIDAD):
     class Manejador(BaseHTTPRequestHandler):
+        timeout = ESPERA
+
+        def version_string(self):  # sin decir qué programa ni qué versión corre
+            return "Quilate"
+
+        def end_headers(self):
+            for nombre, valor in CABECERAS.items():
+                self.send_header(nombre, valor)
+            super().end_headers()
+
         def do_HEAD(self):
             self.do_GET(cuerpo=False)
 
@@ -292,20 +316,28 @@ def crear_servidor(canal, verify_token, app_secret, puerto, privacidad=PRIVACIDA
         def do_POST(self):
             if urlparse(self.path).path != "/webhook":
                 return self._responder(404, "")
-            largo = int(self.headers.get("Content-Length") or 0)
-            if largo > 1_000_000:
+            largo = self.headers.get("Content-Length") or "0"
+            if not re.fullmatch(r"[0-9]{1,15}", largo):  # un tamaño negativo haría leer sin límite
+                return self._responder(400, "")
+            if int(largo) > MAX_CUERPO:
                 return self._responder(413, "")
-            datos = self.rfile.read(largo)
+            datos = self.rfile.read(int(largo))
             if not firma_valida(datos, self.headers.get("X-Hub-Signature-256", ""), app_secret):
                 return self._responder(401, "firma inválida")
             try:
                 payload = json.loads(datos)
-            except ValueError:
+            except (ValueError, RecursionError):
+                return self._responder(400, "")
+            if not isinstance(payload, dict):
                 return self._responder(400, "")
             canal.fijar_direccion(self.headers.get("Host", ""))
             # Se atiende antes de contestar a Meta: así Cloud Run no frena el trabajo. Si Meta repite el aviso,
             # el mensaje repetido se reconoce y no se responde dos veces.
-            canal.recibir(payload)
+            try:
+                canal.recibir(payload)
+            except Exception as error:
+                print(f"No se pudo leer un aviso de Meta: {type(error).__name__}")
+                return self._responder(500, "")
             self._responder(200, "ok")
 
         def _archivo(self, ruta, tipo, cuerpo=True):

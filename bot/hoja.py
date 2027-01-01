@@ -16,6 +16,7 @@ Se configura con dos variables de Cloud Run:
 - HOJA_CUENTA: el contenido del archivo JSON de la cuenta de servicio, que debe tener acceso de editor a la hoja.
 """
 import json
+import re
 import threading
 from collections import Counter
 from datetime import datetime, timedelta, timezone
@@ -29,6 +30,15 @@ COLUMNAS = {
 }
 PERFILES_MINEROS = {"Minero con título", "Minero en formalización", "Barequero o subsistencia",
                     "Asociación o cooperativa"}
+
+
+def celda(valor):
+    """El texto de una celda. Si la hoja se descarga y se abre en Excel, lo que empieza por =, +, - o @ se ejecuta como
+    fórmula; con un apóstrofo adelante queda como texto. Los números y los teléfonos no cambian."""
+    texto = "" if valor is None else str(valor)
+    if re.match(r"[=+\-@\t\r]", texto) and not re.fullmatch(r"[+\-]?[\d\s.,()\-]+", texto):
+        return "'" + texto
+    return texto
 
 
 class RegistroEnMemoria:
@@ -90,7 +100,7 @@ class RegistroEnHoja:
         raise RuntimeError(f"No se pudo renombrar la pestaña «{nombre}»")
 
     def agregar(self, pestaña, datos):
-        fila = [str(datos.get(c, "") if datos.get(c) is not None else "") for c in COLUMNAS[pestaña]]
+        fila = [celda(datos.get(c)) for c in COLUMNAS[pestaña]]
         with self._candado:
             self._pestañas[pestaña].append_row(fila, value_input_option="RAW")
 

@@ -3,9 +3,11 @@
 // La página se pide primero a la red, para tener siempre lo último; si la red no responde en 3,5 segundos
 // o no hay señal, se muestra la copia guardada. Los íconos y las imágenes salen de la copia y se
 // actualizan por detrás. El video no se guarda: pesa mucho y solo se ve con señal.
-const VERSION = 'quilate-2026-12-27';
+const VERSION = 'quilate-2027-01-01';
 const BASICO = [
   './',
+  'app.js',
+  'marco.js',
   'privacidad.html',
   'manifest.webmanifest',
   'portada.jpg',
@@ -81,6 +83,7 @@ self.addEventListener('fetch', e => {
   const u = new URL(req.url);
   if (u.origin !== self.location.origin) return;
   if (req.headers.has('range') || u.pathname.endsWith('.mp4')) return;
-  if (req.mode === 'navigate') { e.respondWith(primeroRed(req, e)); return; }
+  // La página y su programa van juntos: los dos se piden primero a la red, para que nunca queden de versiones distintas
+  if (req.mode === 'navigate' || u.pathname.endsWith('.js')) { e.respondWith(primeroRed(req, e)); return; }
   e.respondWith(primeroCopia(req, e));
 });

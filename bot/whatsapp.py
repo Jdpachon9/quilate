@@ -31,6 +31,9 @@ Variables de entorno (en Cloud Run)
   conecta la app con las cuentas que ve su token, porque sin esa conexión Meta comprueba el webhook y manda
   las pruebas del panel, pero no los mensajes reales. Esta variable solo hace falta si el token no muestra la cuenta.
 
+En Cloud Run va con una sola instancia (--max-instances 1): las conversaciones y los topes diarios viven en la memoria del
+servidor. Con varias se mezclarían, y un abuso subiría la cuenta. Las claves van en Secret Manager (--set-secrets).
+
 Uso local: python3 -m bot.whatsapp
 """
 import hashlib

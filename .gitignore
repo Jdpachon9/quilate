@@ -6,3 +6,11 @@ video/escenas/
 video/cuadros/
 video/cuadros_mont.png
 video/musica.wav
+
+# Claves y credenciales: nunca se suben
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+secrets.toml

@@ -394,6 +394,13 @@ class Inscripcion(unittest.TestCase):
         self.assertEqual(s[0]["texto"], T.FAQ["faq_lavado"])
         self.assertEqual(ultima(s)["texto"], "¿Qué mineral explotas?")  # vuelve a la pregunta en curso
 
+    def test_el_contrato_y_la_blockchain_tienen_respuesta(self):
+        for pregunta in ("¿y si el comprador no me paga?", "¿usan blockchain?", "¿quién firma el contrato?",
+                         "¿necesito bitcoin?"):
+            a = asistente()
+            txt(a, "hola")
+            self.assertEqual(txt(a, pregunta)[0]["texto"], T.FAQ["faq_contrato"], pregunta)
+
     def test_quien_esta_detras_da_el_fundador(self):
         a = asistente()
         txt(a, "hola")

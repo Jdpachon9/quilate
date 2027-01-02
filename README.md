@@ -4,9 +4,9 @@
 
 # Quilate
 
-Soluciones financieras para mineros. Es una fintech colombiana en etapa de piloto para la pequeña y mediana minería: oro, esmeraldas, carbón y cualquier otro mineral. Bancarizamos a los mineros para regenerar sus territorios.
+Soluciones financieras para mineros. Es el prototipo funcional de una fintech colombiana para la pequeña y mediana minería, de oro, esmeraldas, carbón y cualquier otro mineral, en búsqueda de aliados para su primer piloto. Bancarizamos a los mineros para regenerar sus territorios.
 
-[La app](https://quilate.com.co/) · [Video de un minuto](https://quilate.com.co/video/) · [Política de datos](https://quilate.com.co/privacidad.html)
+[La app](https://quilate.com.co/) · [Un contrato sellado](https://quilate.com.co/#contratos) · [Video de un minuto](https://quilate.com.co/video/) · [Política de datos](https://quilate.com.co/privacidad.html)
 
 ## El problema, en cifras
 
@@ -21,7 +21,7 @@ Por el riesgo de lavado de activos, muchos bancos prefieren no tener clientes mi
 
 1. El minero se registra por WhatsApp con Mary, la asistente.
 2. Se verifica contra fuentes públicas (RUCOM, catastro minero, listas restrictivas).
-3. Le vende a un comprador con RUCOM, con certificado de origen.
+3. Le vende a un comprador con RUCOM, con certificado de origen y un contrato que firman los dos.
 4. Recibe el pago al instante por Bre-B, ya distribuido: regalías, ahorro para el cierre de la mina, cuota del crédito y saldo disponible.
 5. Con ese historial, una entidad aliada le abre cuenta y le presta.
 
@@ -29,10 +29,17 @@ Quilate no recibe depósitos ni presta dinero propio. La cuenta y el crédito lo
 
 Las regalías y los topes de subsistencia varían según el mineral y están definidos en [`bot/minerales.py`](bot/minerales.py).
 
+## Contratos con sello en blockchain
+
+El peso, la pureza, el precio y el plazo de cada venta quedan en un contrato con firma electrónica. Su huella se registra en Bitcoin, sin nombres ni cifras, de modo que nadie puede modificarlo después, ni siquiera Quilate. La blockchain actúa como notario: el pago sigue en pesos por Bre-B y nadie necesita criptomonedas.
+
+En [la página](https://quilate.com.co/#contratos) hay contratos de ejemplo de oro, esmeraldas y carbón, ya firmados y sellados: al cambiar un dato, el sello se rompe. Para cuando varias entidades deban ver el mismo estado de cada venta hay un contrato inteligente, escrito y probado, que costaría menos de 100 pesos por venta. El diseño, su validez en Colombia y lo que se descartó están en [`contratos/`](contratos/).
+
 ## Qué está construido
 
 - Mary, el chat de WhatsApp. Inscribe al piloto con autorización de datos, hace preguntas según el perfil, simula ventas y responde dudas. Por ahora opera con el número de prueba de Meta.
 - La aplicación web, con cuatro mineros de ejemplo; funciona desde el navegador, sin instalación.
+- Los contratos de compraventa: modelo de cláusulas, firma, sello en Bitcoin y comprobación en el navegador, con datos de ejemplo.
 - Un video vertical de un minuto.
 - Una hoja de Google donde quedan los inscritos.
 
@@ -45,7 +52,7 @@ Con la hoja de inscritos: quiénes se registran, qué mineral explotan, cuántos
 ## Por qué ahora
 
 - Bre-B ya tiene más de 36 millones de usuarios y 245 entidades conectadas ([Banco de la República](https://banrep.gov.co/es/noticias/bre-b-cumple-un-anio-en-colombia)).
-- La ANM habilitó seis operadores de trazabilidad en diciembre de 2025 ([El Colombiano](https://www.elcolombiano.com/negocios/anm-habilita-mintrace-trazabilidad-minera-colombia-HM31864298)).
+- La ANM habilitó seis operadores de trazabilidad en diciembre de 2025 ([El Colombiano](https://www.elcolombiano.com/negocios/anm-habilita-mintrace-trazabilidad-minera-colombia-HM31864298)). Registrar cada compra ya es obligatorio en la gran minería; desde el 15 de enero de 2027 lo será al comprarles a mineros de subsistencia, y desde el 18 de febrero, a la mediana minería ([Resolución 3824 de 2025](https://saportalanm.blob.core.windows.net/public-files/file_resoluciones/2025-12-30-Resolucion-3824-29-12-2025.pdf)).
 - Bancóldex y MinEnergía abrieron en 2025 una línea de 30.000 millones para mipymes mineras ([El Tiempo](https://www.eltiempo.com/economia/sectores/lanzan-linea-de-credito-de-30-000-millones-para-impulsar-mineria-sostenible-y-reconversion-productiva-en-colombia-3472879)).
 - En el Congreso Nacional de Minería Regenerativa (Ibagué, diciembre de 2026), donde nació la idea, la APMC propuso la bancarización minera como línea de acción.
 
@@ -81,4 +88,4 @@ Soy Juan David Pachón Moya, ingeniero industrial. Cofundé Tecompro.co (2019–
 
 ## El código
 
-`bot/` es Mary (Python, sin frameworks), `docs/` la app y las páginas, `video/` el video. Pruebas: `python3 -m unittest discover -s pruebas`. Las variables para desplegar el chat están al inicio de [`bot/whatsapp.py`](bot/whatsapp.py).
+`bot/` es Mary (Python, sin frameworks), `contratos/` la firma y el sello de las compraventas, `docs/` la app y las páginas, `video/` el video. Pruebas: `python3 -m unittest discover -s pruebas`, y las del contrato inteligente con `npm test` en `contratos/red`. Las variables para desplegar el chat están al inicio de [`bot/whatsapp.py`](bot/whatsapp.py).

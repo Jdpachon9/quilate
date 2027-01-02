@@ -3,10 +3,13 @@
 // La página se pide primero a la red, para tener siempre lo último; si la red no responde en 3,5 segundos
 // o no hay señal, se muestra la copia guardada. Los íconos y las imágenes salen de la copia y se
 // actualizan por detrás. El video no se guarda: pesa mucho y solo se ve con señal.
-const VERSION = 'quilate-2027-01-01';
+const VERSION = 'quilate-2027-01-02';
 const BASICO = [
   './',
   'app.js',
+  'contratos.js',
+  'sellos/2027-01-02.json',
+  'sellos/2027-01-02.txt',
   'marco.js',
   'privacidad.html',
   'manifest.webmanifest',

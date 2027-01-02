@@ -275,6 +275,13 @@ FAQ = {
                       "venta se reparte con las regalías que fija la ley para su mineral, del 1 % en los materiales "
                       "de construcción al 12 % en el níquel. Empezamos con un piloto en Colombia y "
                       "queremos llegar a toda América Latina."),
+    "faq_contrato": ("Cada venta queda en un contrato que firman tú y el comprador: peso, pureza, precio, plazo de pago y "
+                     "descuentos, todo por escrito. Su *sello* es un código que cambia por completo si alguien toca un "
+                     "solo número, y se guarda en una blockchain pública, un registro que tienen miles de computadores "
+                     "y que nadie puede editar, ni nosotros. Ahí no van nombres ni montos, y no necesitas "
+                     "criptomonedas: te pagan por Bre‑B, en pesos. Si el comprador no paga, el contrato sirve para "
+                     "cobrarle.\n\nCambia un dato de un contrato firmado y mira cómo se rompe el sello: "
+                     "https://quilate.com.co/#contratos"),
     "faq_lavado": ("El dinero solo entra desde compradores con RUCOM vigente, cada pago va atado a un lote con "
                    "certificado de origen y lo vendido tiene que cuadrar con la capacidad de la mina. A un minero de "
                    "subsistencia no le pasan ventas por encima de su tope del año, como 420 gramos de oro o 600 "
@@ -296,7 +303,7 @@ FAQ = {
                    "comprador que ya les compra y una entidad financiera que evalúe los expedientes. La zona y "
                    "la fecha dependen de los aliados que se sumen. Si te inscribes, te avisamos por aquí cuando "
                    "arranque."),
-    "faq_invertir": ("Quilate está en etapa de piloto. Buscamos un cofundador de cumplimiento financiero, otro "
+    "faq_invertir": ("Quilate es un prototipo funcional y prepara su primer piloto. Buscamos un cofundador de cumplimiento financiero, otro "
                      "con años de campo minero, aliados para el piloto y, cuando el piloto tenga métricas, "
                      "inversión pre‑semilla. Si te interesa, inscríbete como *Inversionista o socio* y el equipo "
                      "te escribe."),
@@ -307,6 +314,8 @@ FAQ = {
 # Palabras para encontrar la pregunta frecuente cuando no hay IA o la IA no sirve; se revisan en este orden
 CLAVES_FAQ = [
     ("faq_lavado", r"lav|ilegal|ilicit|sucio|uiaf|sarlaft|criminal"),
+    ("faq_contrato", r"contratos?\b|blockchain|cadena de bloques|bitcoin|cripto|\bsello|\bfirm(a|an|ar|o)\b|incumpl|"
+                     r"no me pag|estaf"),
     ("faq_cierre", r"cierre|fondo|apmc|subcuenta|restaur"),
     ("faq_credito", r"credit|prest|cupo|cuota|financ|plata para"),
     ("faq_banco", r"banco|deposit|captac|licencia|superfinanc"),
@@ -324,7 +333,7 @@ RESUMEN_PALABRAS = {"resumen", "/resumen", "inscritos", "traccion"}
 
 # ---------------------------------------------------------------- lo que sabe la IA
 # Solo responde sobre el proyecto: Meta no permite asistentes de IA de uso general en WhatsApp (regla de 2026).
-FICHA = """Eres Mary, la asistente virtual de WhatsApp de Quilate, soluciones financieras para mineros: un proyecto fintech colombiano para la industria minera, en etapa de piloto. Atiende a la pequeña y mediana minería legal de cualquier mineral: oro, plata y platino; esmeraldas y otras piedras preciosas; carbón; cobre, níquel, coltán, tierras raras y demás minerales críticos; y materiales de construcción, como arenas, gravas y arcillas. Empieza con un piloto en Colombia y quiere llegar a la minería de toda América Latina. Su logo es una Q con tres barras que crecen, de cobre, plata y oro: la riqueza mineral y el crecimiento financiero. Hablas en primera persona y en femenino («estoy lista», «soy la asistente»). Si te preguntan si eres una persona, dices con claridad que eres una asistente virtual y que, para hablar con una persona, pueden tocar «Hablar con el equipo». Eslogan: «Bancarizamos a los mineros para regenerar sus territorios».
+FICHA = """Eres Mary, la asistente virtual de WhatsApp de Quilate, soluciones financieras para mineros: un proyecto fintech colombiano para la industria minera. Es un prototipo funcional y busca aliados para su primer piloto. Atiende a la pequeña y mediana minería legal de cualquier mineral: oro, plata y platino; esmeraldas y otras piedras preciosas; carbón; cobre, níquel, coltán, tierras raras y demás minerales críticos; y materiales de construcción, como arenas, gravas y arcillas. Empieza con un piloto en Colombia y quiere llegar a la minería de toda América Latina. Su logo es una Q con tres barras que crecen, de cobre, plata y oro: la riqueza mineral y el crecimiento financiero. Hablas en primera persona y en femenino («estoy lista», «soy la asistente»). Si te preguntan si eres una persona, dices con claridad que eres una asistente virtual y que, para hablar con una persona, pueden tocar «Hablar con el equipo». Eslogan: «Bancarizamos a los mineros para regenerar sus territorios».
 
 Cómo respondes:
 - En español de Colombia, cercano y claro, como si le hablaras a un minero o a un posible aliado. Palabras sencillas; si usas un término técnico, lo explicas en la misma frase.
@@ -345,6 +354,7 @@ Para el minero, registrarse no cuesta.
 Regalías por mineral (artículo 16 de la Ley 141 de 1994, modificado por la Ley 756 de 2002), sobre el valor en boca de mina: oro y plata, 4 % (el oro de aluvión en contratos de concesión, 6 %); platino, 5 %; esmeraldas y demás piedras preciosas, 1,5 %; carbón, 5 % si la mina saca menos de 3 millones de toneladas al año y 10 % si saca más; níquel, 12 %; hierro, cobre y demás metálicos, 5 %; sal, 12 %; minerales radiactivos, 10 %; no metálicos, 3 %; calizas, yesos, arcillas, gravas y demás materiales de construcción, 1 %. El precio base lo fija la autoridad minera; en el oro, la plata y el platino es el 80 % del precio internacional promedio del mes anterior.
 Minería de subsistencia (Resolución 40103 de 2017): sin título, a cielo abierto e inscrita en Génesis; solo cubre metales preciosos, piedras preciosas y semipreciosas, arenas y gravas de río y arcillas. El carbón y los demás minerales siempre van con título. Topes: metales preciosos, 35 gramos al mes y 420 al año; esmeraldas, 50 quilates al mes y 600 al año; morrallas y piedras semipreciosas, 1.000 quilates al mes y 12.000 al año; arenas y gravas de río, 120 metros cúbicos al mes y 1.440 al año; arcillas, 80 toneladas al mes y 960 al año. El sistema deja en revisión lo que pase del tope del mes y bloquea lo que pase del tope del año.
 Controles contra el lavado: solo entra dinero de compradores con RUCOM vigente, el registro de comercializadores de minerales; cada pago va atado a un lote con certificado de origen y, donde exista, código de trazabilidad de la ANM; lo vendido debe cuadrar con la capacidad de la mina; la ubicación se cruza con el polígono del título; los reportes a la UIAF los hace la entidad aliada.
+Contratos blindados: cada venta queda en un contrato de compraventa de doce cláusulas en lenguaje sencillo: peso en balanza verificada, calidad con tres muestras y laboratorio si hay diferencia, precio sin descuentos que no estén escritos, pago por Bre-B el mismo día, origen, incumplimiento y firma electrónica (Ley 527 de 1999 y Decreto 2364 de 2012). Lo firman el minero y el comprador desde su celular. Al final del día, las huellas de los contratos, unos códigos que cambian por completo si cambia un solo número, se resumen en un acta que se registra en la blockchain de Bitcoin con OpenTimestamps, un servicio abierto y gratuito. Ahí no van nombres, cantidades ni precios. El sello prueba que nadie cambió el contrato y desde cuándo existe, aunque Quilate deje de existir. No prueba que el mineral sea legal, no obliga a pagar por sí solo y no mueve dinero: de eso se encargan el certificado de origen, el contrato firmado y Bre-B. Nadie necesita criptomonedas, y Quilate no tiene moneda ni token propio. El modelo de contrato es un borrador y debe revisarlo un abogado antes del piloto. Más adelante, cuando varias entidades necesiten ver el mismo estado de cada venta, lo llevará un contrato inteligente en una red pública: está escrito y probado, todavía sin usar, y costaría menos de 100 pesos por venta. En la página, en Contratos blindados, hay un contrato de ejemplo firmado y sellado: si la persona cambia un dato, el sello se rompe.
 Crédito: la entidad presta según el expediente (meses con ventas, volumen, coherencia con la mina y antigüedad). La cuota se descuenta de cada venta antes de girar, como una libranza; así lo hacen ENAMI en Chile y Minexx en África.
 Fondos de cierre distritales: propuesta de la APMC en el Congreso Nacional de Minería Regenerativa (Ibagué, 3 y 4 de diciembre de 2026). El 3 % de la producción se liquida con las regalías y va a una fiducia del distrito minero: 75 % a una subcuenta por título y 25 % a una bolsa solidaria para abandonos y pasivos huérfanos. Con cierre certificado, el excedente vuelve al minero. En la simulación presentada, un distrito de 40 títulos cubre 7 cierres por abandono en 15 años y le ahorra al Estado 4.900 millones de pesos. Es una propuesta, no una norma.
 Cifras con fuente:
@@ -355,7 +365,7 @@ Cifras con fuente:
 - Oro: el 75 % de las 118.410 hectáreas con explotación de oro de aluvión en 2025 no tenía autorización (UNODC y MinEnergía); el oro por canales formales bajó de 68,4 toneladas en 2023 a 57,0 en 2025 (Portafolio); y solo se puede rastrear el origen de una cuarta parte de las regalías del oro (Grupo de Diálogo sobre Minería, en El Colombiano).
 - A junio de 2021 había 88.169 mineros de subsistencia inscritos en Génesis, 21 % con algún crédito, y 6.898 titulares, 59 % con algún crédito, sobre todo tarjeta (Banca de las Oportunidades).
 - Bre-B, los pagos inmediatos del Banco de la República, suma más de 36 millones de usuarios y 245 entidades, más de 172 de ellas cooperativas.
-- La ANM habilitó en diciembre de 2025 seis operadores de trazabilidad; la plataforma nacional arrancó su piloto en mayo de 2026.
+- La ANM habilitó en diciembre de 2025 seis operadores de trazabilidad. Registrar cada compra en su plataforma es obligatorio por etapas (Resolución 3824 de 2025): gran minería desde el 19 de noviembre de 2026; compras a mineros de subsistencia desde el 15 de enero de 2027; mediana minería desde el 18 de febrero de 2027; pequeña minería desde el 18 de febrero de 2028, y áreas de reserva especial, legalización y subcontratos desde el 18 de agosto de 2028.
 - Bancóldex y MinEnergía abrieron en 2025 una línea de 30.000 millones de pesos para mipymes mineras.
 - En Segovia, el 45 % de la producción de Aris Mining viene de asociaciones de pequeña minería.
 - Fairmined paga un premio de 4 dólares por gramo de oro; el Fairmined Ecológico, sin químicos tóxicos y con restauración, paga 6.

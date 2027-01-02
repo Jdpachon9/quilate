@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://avatars.githubusercontent.com; font-src 'self'; media-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- El programa de la página. Al modificar app.js se cambia el número de versión, aquí y al final, para que nadie conserve la copia anterior -->
-<link rel="preload" href="app.js?v=20270101" as="script">
+<link rel="preload" href="app.js?v=20270102" as="script">
 <title>Quilate</title>
 <meta name="author" content="Juan David Pachón Moya">
 <meta name="description" content="Cada venta de oro, esmeraldas, carbón o cualquier mineral, pagada al instante y con soporte. Ahorro para el cierre de la mina e historial para acceder a crédito. Buscamos aliados para el primer piloto en Colombia.">
@@ -313,6 +313,35 @@ pre.copy{white-space:pre-wrap;font:14px/1.5 inherit;font-family:inherit;backgrou
 .tile2 p{margin-top:6px;font-size:15px}
 .bul{margin:12px 0 0;padding-left:20px}
 .bul li{margin:8px 0}
+
+/* Contratos blindados: el contrato firmado, su sello (la Q de Quilate, que se parte si cambia un dato) y las comprobaciones */
+.ct{margin-top:14px;border:1px solid #DADDDB;border-radius:16px;overflow:hidden}
+.ct-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:14px 16px 12px}
+.ct-h b{display:block;font-weight:600}
+.ct-h small{display:block;color:var(--mut);font-size:14px}
+.ct-c{padding:6px 16px 16px}
+.ct .dl{grid-template-columns:auto minmax(0,1fr);margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.ct .field{margin-top:10px}
+.ct .field>span:first-child small{display:block;color:var(--mut);font-size:13px}
+.ct-i{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:14px}
+.ct-i input{width:6.6em;color:var(--ink)}
+.ct-i input.largo{width:10em}
+.ct-i input.otro{background:var(--badt);color:var(--bad);font-weight:600}
+.ct-i>span{width:5.6em}
+.ct-t{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:14px}
+.ct-t b{font-size:22px;letter-spacing:-.01em}
+.ct-s{display:grid;grid-template-columns:60px minmax(0,1fr);gap:14px;align-items:center;padding:14px 16px;background:var(--gt);transition:background .2s}
+.ct-s b{display:block;color:var(--g)}
+.hu{display:block;font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--mut);overflow-wrap:anywhere;margin-top:3px}
+.sel{position:relative;display:block;width:60px;height:60px}
+.sel i{position:absolute;inset:0;border-radius:50%;background:var(--g);display:grid;place-items:center;transition:transform .25s,background .2s}
+.sel svg{width:27px;height:32px}
+.roto .ct-s{background:var(--badt)}
+.roto .ct-s b{color:var(--bad)}
+.roto .sel i{background:var(--bad)}
+.roto .sel i:first-child{clip-path:polygon(0 0,58% 0,44% 34%,56% 62%,42% 100%,0 100%);transform:translate(-4px,1px) rotate(-9deg)}
+.roto .sel i:last-child{clip-path:polygon(58% 0,100% 0,100% 100%,42% 100%,56% 62%,44% 34%);transform:translate(4px,-1px) rotate(9deg)}
+.fecha b.num{font-size:22px}
 
 /* Vistas de aliados */
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--fill);border-radius:12px;padding:4px;margin:18px 20px 0}
@@ -648,6 +677,7 @@ div.done .i{width:30px;height:30px;stroke-width:2.4}
 <li><a href="#problema"><svg class="i"><use href="#i-warn"/></svg><span class="tx"><b>El problema</b><small>Mineros sin banco y minerales sin rastro</small></span><svg class="i c"><use href="#i-chev"/></svg></a></li>
 <li><a href="#minerales"><svg class="i"><use href="#i-gem"/></svg><span class="tx"><b>Para qué minerales</b><small>Oro, esmeraldas, carbón, críticos y los demás</small></span><svg class="i c"><use href="#i-chev"/></svg></a></li>
 <li><a href="#funciona"><svg class="i"><use href="#i-steps"/></svg><span class="tx"><b>Cómo funciona</b><small>De la venta al crédito, en cinco pasos</small></span><svg class="i c"><use href="#i-chev"/></svg></a></li>
+<li><a href="#contratos"><svg class="i"><use href="#i-lock"/></svg><span class="tx"><b>Contratos blindados</b><small>Firma electrónica y sello en blockchain</small></span><svg class="i c"><use href="#i-chev"/></svg></a></li>
 <li><a href="#negocio"><svg class="i"><use href="#i-chart"/></svg><span class="tx"><b>Modelo de negocio</b><small>Quién paga y cuánto deja el flujo</small></span><svg class="i c"><use href="#i-chev"/></svg></a></li>
 <li><a href="#cierre"><svg class="i"><use href="#i-leaf"/></svg><span class="tx"><b>Fondos de cierre</b><small>La propuesta de la APMC en Ibagué</small></span><svg class="i c"><use href="#i-chev"/></svg></a></li>
 <li><a href="#regenerar"><svg class="i"><use href="#i-pie"/></svg><span class="tx"><b>Lo regenerativo</b><small>Se mide en pesos, hectáreas y ventas con origen</small></span><svg class="i c"><use href="#i-chev"/></svg></a></li>
@@ -724,7 +754,7 @@ div.done .i{width:30px;height:30px;stroke-width:2.4}
 <h2 class="t2">Las piezas ya existen</h2>
 <ul class="facts">
 <li><b class="num">36 millones</b>de usuarios y 245 entidades conectadas a Bre‑B, los pagos inmediatos del Banco de la República; más de 172 son cooperativas. Se le puede pagar al minero en la cuenta que ya tiene. <a class="src" href="https://banrep.gov.co/es/noticias/bre-b-cumple-un-anio-en-colombia" target="_blank" rel="noopener">Banco de la República</a></li>
-<li><b class="num">6 operadores</b>de trazabilidad habilitó la ANM en diciembre de 2025, y la plataforma nacional arrancó su piloto en mayo de 2026. <a class="src" href="https://www.elcolombiano.com/negocios/anm-habilita-mintrace-trazabilidad-minera-colombia-HM31864298" target="_blank" rel="noopener">El Colombiano</a>, <a class="src" href="https://www.minenergia.gov.co/es/sala-de-prensa/noticias-index/colombia-activa-plataforma-para-rastrear-el-oro-en-tiempo-real-y-fortalecer-el-control-de-su-comercializacion/" target="_blank" rel="noopener">MinEnergía</a></li>
+<li><b class="num">6 operadores</b>de trazabilidad habilitó la ANM en diciembre de 2025. Registrar cada compra ya es obligatorio en la gran minería desde noviembre de 2026; desde el 15 de enero de 2027 lo será al comprarles a mineros de subsistencia, y desde el 18 de febrero, a la mediana minería. <a class="src" href="https://www.elcolombiano.com/negocios/anm-habilita-mintrace-trazabilidad-minera-colombia-HM31864298" target="_blank" rel="noopener">El Colombiano</a>, <a class="src" href="https://saportalanm.blob.core.windows.net/public-files/file_resoluciones/2025-12-30-Resolucion-3824-29-12-2025.pdf" target="_blank" rel="noopener">Resolución 3824 de 2025 de la ANM</a></li>
 <li><b class="num">30.000 millones</b>en una línea de Bancóldex y MinEnergía para mipymes mineras, abierta en 2025. El dinero para prestar existe; falta el cliente listo. <a class="src" href="https://www.eltiempo.com/economia/sectores/lanzan-linea-de-credito-de-30-000-millones-para-impulsar-mineria-sostenible-y-reconversion-productiva-en-colombia-3472879" target="_blank" rel="noopener">El Tiempo</a></li>
 </ul>
 </article>
@@ -769,12 +799,60 @@ div.done .i{width:30px;height:30px;stroke-width:2.4}
 <h1 class="t1">Cada venta trazada se vuelve ahorro y crédito</h1>
 <ol class="steps">
 <li><b>El minero se registra</b><span>Cédula, título minero o inscripción como minero de subsistencia, el mineral que explota y la ubicación de la mina. Se cruza con RUCOM, el catastro minero y las listas restrictivas.</span></li>
-<li><b>Vende a un comprador verificado</b><span>Oro, esmeraldas, carbón u otro mineral, solo a compradores con RUCOM vigente, el registro de comercializadores de minerales. Cada lote lleva certificado de origen y código de trazabilidad.</span></li>
+<li><b>Vende a un comprador verificado</b><span>Oro, esmeraldas, carbón u otro mineral, solo a compradores con RUCOM vigente, el registro de comercializadores de minerales. Los dos firman un <a href="#contratos">contrato sellado en blockchain</a>, y cada lote lleva certificado de origen y código de trazabilidad.</span></li>
 <li><b>El pago se reparte solo</b><span>Llega al instante por Bre‑B, ya repartido, con las regalías que la ley fija para cada mineral. Mira un ejemplo:</span><div class="seg in" role="group" aria-label="Mineral del ejemplo" id="exSeg"><button type="button" data-m="oro" aria-pressed="true">Oro</button><button type="button" data-m="esmeraldas" aria-pressed="false">Esmeraldas</button><button type="button" data-m="carbon" aria-pressed="false">Carbón</button></div><div class="rc" id="exSplit"></div></li>
 <li><b>El historial abre el crédito</b><span>Con meses de ventas trazadas, el expediente llega listo a la entidad financiera, y la cuota se descuenta de cada venta.</span></li>
 <li><b>La mina cierra bien</b><span>El ahorro para el cierre crece con cada venta. Con cierre certificado, lo que sobra vuelve al minero.</span></li>
 </ol>
 <div class="pills"><a class="pill pri" href="#vender">Simular una venta</a></div>
+</article>
+</section>
+
+<section id="s-contratos" hidden>
+<header class="bar"><a class="ib" href="#nosotros" aria-label="Volver a Nosotros"><svg class="i"><use href="#i-back"/></svg></a><a class="ib" href="#mary" aria-label="Pregúntale a Mary"><svg class="i"><use href="#i-help"/></svg></a></header>
+<article class="art">
+<h1 class="t1">Un contrato que nadie puede cambiar después de firmado</h1>
+<p class="lead">El minero y el comprador firman el peso, la pureza, el precio y el plazo de pago. El sello queda en una blockchain pública, un registro que guardan miles de computadores y que nadie puede editar, ni siquiera Quilate.</p>
+<h2 class="t2">Haz la prueba: cambia un dato</h2>
+<p style="margin-top:8px">Este contrato ya está firmado. Baja el peso o el precio y mira qué le pasa al sello.</p>
+<div class="seg in" role="group" aria-label="Mineral del contrato" id="ctSeg"><button type="button" data-i="0" aria-pressed="true">Oro</button><button type="button" data-i="1" aria-pressed="false">Esmeraldas</button><button type="button" data-i="2" aria-pressed="false">Carbón</button></div>
+<div id="ct"></div>
+<ul class="checks" id="ctChecks" aria-live="polite"></ul>
+<div class="pills" id="ctBtns"></div>
+<p class="note">Las personas y las empresas son de ejemplo; las firmas digitales y el sello son de verdad. El sello es una huella: 64 caracteres que se calculan con el texto del contrato y cambian por completo si cambia un solo número.</p>
+
+<h2 class="t2">Qué protege y qué no</h2>
+<div class="duo">
+<div class="tile2 gr"><b>Lo que garantiza el sello</b><p>Que nadie cambió el peso, la pureza, el precio ni el plazo. Que el contrato existía ese día. Y que puedes probarlo aunque Quilate deje de existir.</p></div>
+<div class="tile2"><b>Lo que no hace el sello</b><p>No prueba que el mineral sea legal: eso lo hacen el certificado de origen y el registro ante la ANM. No obliga a pagar: eso lo hace el contrato firmado, ante un juez si es necesario. Tampoco mueve dinero: el pago va por Bre‑B, en pesos.</p></div>
+</div>
+
+<h2 class="t2">Cómo queda una venta</h2>
+<ol class="steps">
+<li><b>Acuerdan y firman</b><span>Peso, calidad, precio, plazo y descuentos, en <a href="https://github.com/Jdpachon9/quilate/blob/main/contratos/modelo.md" target="_blank" rel="noopener">doce cláusulas</a> de lenguaje sencillo. Cada uno firma desde el celular que registró: como esa firma permite saber quién la hizo, vale lo mismo que la manuscrita (<a href="https://www.cancilleria.gov.co/sites/default/files/Normograma/docs/pdf/ley_0527_1999.pdf" target="_blank" rel="noopener">Ley 527 de 1999</a> y <a href="https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=50583" target="_blank" rel="noopener">Decreto 2364 de 2012</a>).</span></li>
+<li><b>El contrato se sella</b><span>Al final del día, las huellas de todos los contratos se resumen en un acta, y el acta se registra en Bitcoin. Ahí no van nombres, cantidades ni precios.</span></li>
+<li><b>Se entrega y se pesa</b><span>En una balanza verificada, delante de los dos y con tres muestras: si los resultados de pureza no coinciden, decide un laboratorio.</span></li>
+<li><b>Se paga por Bre‑B</b><span>El mismo día y con el reparto que firmaron. Si el comprador no paga, el contrato sirve para cobrarle.</span></li>
+</ol>
+
+<h2 class="t2">Por qué ahora</h2>
+<ul class="facts fecha">
+<li><b class="num">15 de enero de 2027</b>Desde ese día, quien le compre a un minero de subsistencia debe registrar la compra ante la ANM. La mediana minería sigue el 18 de febrero, y la pequeña, en febrero de 2028. El contrato guarda el código que entrega ese registro. <a class="src" href="https://saportalanm.blob.core.windows.net/public-files/file_resoluciones/2025-12-30-Resolucion-3824-29-12-2025.pdf" target="_blank" rel="noopener">Resolución 3824 de 2025 de la ANM</a></li>
+<li><b class="num">Cerca del 10&nbsp;%</b>descuentan las comercializadoras de los centros urbanos frente al precio de las internacionales, según datos de EConcept de 2019. Por eso el contrato no acepta descuentos que no estén escritos. <a class="src" href="https://bffrepositorio.unal.edu.co/server/api/core/bitstreams/00c851ad-0705-4a99-a43f-5168f5ffb163/content" target="_blank" rel="noopener">Universidad Nacional</a></li>
+</ul>
+
+<h2 class="t2">Cuánto cuesta</h2>
+<p>En el piloto, nada: el sello usa <a href="https://opentimestamps.org/" target="_blank" rel="noopener">OpenTimestamps</a>, un servicio abierto y gratuito. Nadie necesita criptomonedas ni una billetera.</p>
+<p style="margin-top:10px">Cuando un comprador, un banco y un gremio necesiten ver el mismo estado de cada venta, lo llevará un contrato inteligente en una red pública, que solo avanza con las firmas de las partes. Ya está <a href="https://github.com/Jdpachon9/quilate/tree/main/contratos/red" target="_blank" rel="noopener">escrito y probado</a>, y costaría menos de 100 pesos por venta.</p>
+<p class="note">Tres operaciones a la tarifa promedio de la red Polygon entre noviembre y diciembre de 2026, de 0,0094 dólares cada una (<a href="https://poltrack.io/polygon/chain" target="_blank" rel="noopener">Poltrack</a>), con el dólar a 3.496.</p>
+
+<h2 class="t2">Lo que decidimos no usar</h2>
+<ul class="bul">
+<li><b>Criptomonedas ni una moneda propia.</b> Colombia todavía no tiene una ley de activos virtuales: el último proyecto se archivó en 2026 (<a href="https://www.colombiafintech.co/wp-content/uploads/2026/10/Fintech-Snapshot-Cripto-y-Blockchain-2026.pdf" target="_blank" rel="noopener">Colombia Fintech</a>) y el nuevo se radicó en diciembre (<a href="https://www.eltiempo.com/economia/sectores/gremio-de-las-apps-apoya-iniciativa-para-regular-el-mercado-de-criptoactivos-proyecto-de-ley-plantea-reglas-para-plataformas-y-usuarios-3609627" target="_blank" rel="noopener">El Tiempo</a>).</li>
+<li><b>Una blockchain privada.</b> Depende de que su dueño siga existiendo. Everledger, que construyó el registro de gemas probado con <a href="https://www.mining.com/fura-promotes-transparency-coloured-gem-industry/" target="_blank" rel="noopener">esmeraldas de Coscuez</a>, <a href="https://www.ledgerinsights.com/everledger-bankruptcy-esg-blockchain-traceability/" target="_blank" rel="noopener">quebró en 2023</a>, y TradeLens, de IBM y Maersk, <a href="https://www.theregister.com/2022/11/30/ibm_and_maersk_tradelens_shutdown" target="_blank" rel="noopener">cerró</a> porque el sector no se sumó.</li>
+</ul>
+<p class="note">El modelo de contrato es un borrador y debe revisarlo un abogado antes del piloto.</p>
+<div class="pills"><a class="pill pri" href="#vender">Simular una venta</a><a class="pill" href="https://github.com/Jdpachon9/quilate/tree/main/contratos" target="_blank" rel="noopener">Ver el código</a></div>
 </article>
 </section>
 
@@ -925,6 +1003,7 @@ div.done .i{width:30px;height:30px;stroke-width:2.4}
 </div>
 
 <script src="marco.js?v=20270101"></script>
-<script src="app.js?v=20270101"></script>
+<script src="contratos.js?v=20270102"></script>
+<script src="app.js?v=20270102"></script>
 </body>
 </html>

@@ -241,6 +241,7 @@ const PROPS = [
     facts: [['1 de 4', 'pesos de regalías del oro tiene un origen que se puede rastrear.', 'El Colombiano', 'https://www.elcolombiano.com/negocios/precio-oro-record-historico-colombia-mineria-ilegal-EE29967982'],
       ['36 millones', 'de usuarios y 245 entidades ya están conectados a Bre‑B, los pagos inmediatos del Banco de la República.', 'Banco de la República', 'https://banrep.gov.co/es/noticias/bre-b-cumple-un-anio-en-colombia']],
     como: [['El comprador registra el lote', 'Solo compradores con RUCOM vigente, el registro de comercializadores de minerales. El lote lleva certificado de origen y código de trazabilidad.'],
+      ['Los dos firman el contrato', 'Peso, calidad, precio y plazo quedan en un contrato con firma electrónica. Su sello va a una blockchain pública, donde nadie puede cambiarlo. <a href="#contratos">Compruébalo</a>.'],
       ['Paga una sola vez por Bre‑B', 'Desde su banco, a la llave del minero, a cualquier hora.'],
       ['La plataforma reparte el pago', 'Separa las regalías del mineral, el aporte al fondo de cierre y la cuota del crédito; al minero le llega el resto.'],
       ['Cada venta arma el historial', 'Queda en el expediente del minero, que después le abre la cuenta, el crédito y el seguro.']],
@@ -249,7 +250,8 @@ const PROPS = [
       v: 10000e6, ej: 'Si pasan 2 billones de pesos al año por la plataforma, de cualquier mineral, la comisión deja unos 10.000 millones. En el piloto, 40 mineros que venden 33 millones al mes mueven 1.320 millones mensuales: unos 6,6 millones de comisión al mes.'},
     legal: ['No necesita licencia financiera mientras Quilate no reciba ni guarde el dinero: el pago va de la cuenta del comprador a la del minero por Bre‑B, a través de una entidad vigilada por la Superintendencia Financiera.',
       'Un contrato con un banco o una cooperativa que participe en Bre‑B, o con un proveedor de pagos que ya esté conectado.',
-      'Solo compradores con RUCOM vigente y lotes con certificado de origen, conectados con uno de los operadores de trazabilidad que habilitó la Agencia Nacional de Minería.',
+      'Solo compradores con RUCOM vigente y lotes con certificado de origen, conectados con uno de los operadores de trazabilidad que habilitó la Agencia Nacional de Minería. Registrar las compras a mineros de subsistencia será obligatorio desde el 15 de enero de 2027 (Resolución 3824 de 2025).',
+      'Contratos con firma electrónica acordada por las partes (Ley 527 de 1999 y Decreto 2364 de 2012), sobre un modelo revisado por un abogado. En la blockchain queda solo la huella, sin datos personales.',
       'Un sistema de prevención del lavado de activos, como el SAGRILAFT que pide la Superintendencia de Sociedades, con oficial de cumplimiento.',
       'Datos personales tratados con autorización del minero, como manda la Ley 1581 de 2012.',
       'Nunca recibir dinero del público: eso es captación ilegal (Decreto 1981 de 1988).'],
@@ -350,8 +352,9 @@ const VP = {
   minero: [['key', 'Cobra al instante y con soporte', 'Cada venta llega por Bre‑B, ya repartida en regalías, ahorro, cuota y lo tuyo.'],
     ['pie', 'Ahorra sin pensarlo', 'Un porcentaje de cada venta va a tus bolsillos y al cierre de tu mina, y rinde.'],
     ['file', 'Accede a crédito', 'Tu historial de ventas es tu respaldo, y la cuota sale de cada venta.'],
-    ['shield', 'Protege a tu familia', 'Seguros pequeños que se pagan solos con lo que vendes.']],
-  aliados: [['store', 'Compradores', 'Lotes con origen probado y pagos con soporte para su cumplimiento.'],
+    ['shield', 'Protege a tu familia', 'Seguros pequeños que se pagan solos con lo que vendes.'],
+    ['lock', 'Firma sin temor a cambios', 'Peso, pureza y precio quedan en un contrato sellado en blockchain: nadie puede cambiarlos después.']],
+  aliados: [['store', 'Compradores', 'Lotes con origen probado, contrato firmado y pagos con soporte para su cumplimiento.'],
     ['file', 'Entidades financieras', 'Clientes verificados, con historial y con la cuota cobrada en cada venta.'],
     ['leaf', 'Gremios y Estado', 'Regalías trazadas y cierres de mina que no termina pagando el Estado.'],
     ['chart', 'Inversionistas', 'Un riel de pagos que cobra por cada venta, con cinco negocios encima.']]
@@ -456,7 +459,104 @@ function ticketHTML(t, p, nuevo) {
   return (nuevo ? `<div class="done">${ico('check')}</div><p class="c">Te llegan</p><p class="big c num">${cop(s.net)}</p>` : '') +
     (t.flag ? '<p class="flag">En revisión por volumen</p>' : '') +
     `<dl class="dl"><dt>Lote</dt><dd>${t.code}</dd><dt>Fecha</dt><dd>${fmtDate(t.date)}</dd><dt>Minero</dt><dd>${esc(p.name)}</dd><dt>Comprador</dt><dd>${buyersOf(p)[t.buyer].name}</dd><dt>${MIN[p.min].n}</dt><dd class="num">${qty(t.g, p.min)} a ${cop(t.price)}</dd><dt>Valor bruto</dt><dd class="num">${cop(s.gross)}</dd><dt>Regalías</dt><dd class="num">− ${cop(s.reg)}</dd>${s.fon ? `<dt>Fondo de cierre</dt><dd class="num">− ${cop(s.fon)}</dd>` : ''}${s.cuo ? `<dt>Cuota del crédito</dt><dd class="num">− ${cop(s.cuo)}</dd>` : ''}<dt class="tot">Neto girado</dt><dd class="num tot">${cop(s.net)}</dd></dl>` +
+    `<button class="row" type="button" data-contrato="${t.code}">${ico('lock')}<span class="t">Ver el contrato de esta venta</span><svg class="i c"><use href="#i-chev"/></svg></button>` +
     `<p class="note">Código de trazabilidad ${trz(t.n)}. Pago simulado a la llave Bre‑B del minero.</p>`;
+}
+
+/* ---------- Contratos blindados ---------- */
+// El contrato de ejemplo está firmado y sellado de verdad (contratos/ejemplos.py y contratos/bitcoin.py). Aquí se recalcula su
+// huella con cada cambio: si no es la que quedó en el acta, el sello se parte. Las cuentas las hace contratos.js en el celular.
+const SELLO_DIA = '2027-01-02';
+const MESL = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const fechaL = iso => { const [a, m, d] = iso.split('-').map(Number); return d + ' de ' + MESL[m - 1] + ' de ' + a; };
+const fechaC = iso => { const [a, m, d] = iso.split('-').map(Number); return d + ' ' + MES[m - 1] + ' ' + a; };
+const grupos = h => h.replace(/(.{4})(?=.)/g, '$1 ');
+const CT = {dia: null, raiz: '', i: 0, v: null, turno: 0};
+async function abrirContratos() {
+  if (!CT.dia) {
+    try {
+      const [d, a] = await Promise.all(['.json', '.txt'].map(x => fetch('sellos/' + SELLO_DIA + x, {cache: 'no-cache'}).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })));
+      CT.raiz = (a.match(/^Raíz: ([0-9a-f]{64})$/m) || [])[1] || '';
+      CT.dia = JSON.parse(d);
+    } catch (e) { $('ct').innerHTML = '<p class="note">No se pudo cargar el contrato de ejemplo. Revisa tu conexión y vuelve a abrir esta pantalla.</p>'; return; }
+    elegirContrato(0);
+  }
+}
+// Lo que se puede alterar: [campo, nombre, ayuda, unidad]. Cada dato viaja en el contrato como texto o número entero.
+const camposCT = c => [['cantidad', 'Peso', '', c.unidad], ['calidad', c.calidad.nombre, c.calidad.nombre === 'Ley' ? 'Pureza del oro' : '', c.calidad.unidad], ['precio', 'Precio', '', 'por ' + c.unidad_precio]];
+const FIRMARON = {Peso: 'un peso de', Ley: 'una ley de', Precio: 'un precio de', 'Clasificación': 'la clasificación', 'Poder calorífico': 'un poder calorífico de'};
+const datoCT = (c, k) => k === 'calidad' ? c.calidad.valor : String(c[k]);
+function elegirContrato(i) {
+  CT.i = i; CT.v = structuredClone(CT.dia.contratos[i].contrato);
+  document.querySelectorAll('#ctSeg button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.i === i)));
+  const c = CT.v, medio = '<span class="sel" aria-hidden="true">' + '<i><svg><use href="#marca-b" width="100%" height="100%"/></svg></i>'.repeat(2) + '</span>';
+  // El sello va junto a los datos que se pueden cambiar, para que en el celular se vea partirse con el teclado abierto
+  $('ct').innerHTML = `<div class="ct"><div class="ct-h"><span><b>Compraventa de ${esc(c.mineral.toLowerCase())}</b><small>${c.codigo}, ${fechaC(c.fecha)}</small></span><span class="st" id="ctSt"></span></div>
+<div class="ct-s">${medio}<div aria-live="polite"><b id="ctMsg"></b><code class="hu" id="ctHu"></code></div></div>
+<div class="ct-c">${camposCT(c).map(([k, n, ayuda, u]) => `<label class="field"><span>${esc(n)}${ayuda ? `<small>${ayuda}</small>` : ''}</span><span class="ct-i"><input data-k="${k}" type="text" maxlength="40" autocomplete="off" value="${esc(k === 'precio' ? c.precio.toLocaleString('es-CO') : datoCT(c, k))}"${/^\d+$/.test(datoCT(c, k)) ? ' inputmode="decimal"' : ' class="largo"'}>${u ? `<span>${esc(u)}</span>` : ''}</span></label>`).join('')}
+<p class="ct-t"><span>Total</span><b class="num" id="ctTot"></b></p>
+<dl class="dl"><dt>Vende</dt><dd>${esc(c.minero.nombre)}</dd><dt>Compra</dt><dd>${esc(c.comprador.nombre)}</dd><dt>Origen</dt><dd>${esc(c.origen)}</dd><dt>Pago</dt><dd>Por Bre‑B, el día de la entrega</dd></dl></div></div>`;
+  $('ct').querySelectorAll('input').forEach(x => x.addEventListener('input', () => alterarContrato(x.dataset.k, x.value)));
+  comprobarContrato();
+}
+function alterarContrato(k, escrito) {
+  const c = CT.v, o = CT.dia.contratos[CT.i].contrato, t = escrito.trim();
+  if (k === 'calidad') c.calidad.valor = t; else if (k === 'precio') c.precio = Math.round(parsePesos(t)); else c.cantidad = t;
+  // Quien cambia el peso o el precio cambia también el total y el reparto, en las mismas proporciones
+  const ley = c.calidad.nombre === 'Ley' ? parseG(c.calidad.valor) / 1000 : 1, r = o.reparto;
+  c.valor = Math.min(Math.round(parseG(c.cantidad) * ley * c.precio), Number.MAX_SAFE_INTEGER);
+  if (igualAlFirmado(c, o)) c.valor = o.valor;
+  Object.keys(r).forEach(x => { c.reparto[x] = Math.round(c.valor * r[x] / o.valor); });
+  comprobarContrato();
+}
+const igualAlFirmado = (a, b) => camposCT(b).every(([k]) => datoCT(a, k) === datoCT(b, k));
+async function comprobarContrato() {
+  const turno = ++CT.turno, f = CT.dia.contratos[CT.i], o = f.contrato, c = CT.v, h = Sello.huella(c), bien = h === f.huella;
+  const cambios = camposCT(o).filter(([k]) => datoCT(c, k) !== datoCT(o, k));
+  $('ct').firstChild.classList.toggle('roto', !bien);
+  $('ct').querySelectorAll('input').forEach(x => x.classList.toggle('otro', cambios.some(y => y[0] === x.dataset.k)));
+  $('ctTot').textContent = cop(c.valor);
+  $('ctSt').className = 'st ' + (bien ? 'a' : 'x'); $('ctSt').textContent = bien ? 'Firmado' : 'Alterado';
+  $('ctMsg').textContent = bien ? 'El sello coincide' : 'El sello se rompió';
+  $('ctHu').textContent = grupos(h);
+  const firmas = await Promise.all(['minero', 'comprador'].map(p => Sello.firmaValida(o[p].clave, f.firmas[p], c)));
+  if (turno !== CT.turno) return;
+  const enActa = Sello.llegaALaRaiz(h, f.camino, CT.raiz), b = CT.dia.bitcoin, n = CT.dia.contratos.length - 1, out = [];
+  if (!bien) out.push(['no', 'Lo que firmaron fue ' + cambios.map(([k, nom]) => (FIRMARON[nom] || 'un dato de') + '\u00a0' + (k === 'precio' ? cop(o.precio) : esc((datoCT(o, k) + '\u00a0' + (k === 'calidad' ? o.calidad.unidad : o.unidad)).trim()))).join(' y ')]);
+  out.push(firmas.includes(null) ? ['info', 'Este navegador no permite comprobar las firmas'] : firmas.every(Boolean) ? ['ok', 'Las dos firmas corresponden a este texto'] : ['no', 'Las firmas no corresponden a este texto: cambió después de firmado']);
+  out.push(enActa ? ['ok', `Su huella está en el acta del ${fechaL(CT.dia.dia)}, junto con las de otros ${n} contratos`] : ['no', 'Su huella no está en el acta del ' + fechaL(CT.dia.dia)]);
+  out.push(b.estado === 'confirmado' ? ['ok', `El acta está en el <a href="https://mempool.space/es/block/${b.id}" target="_blank" rel="noopener">bloque ${b.bloque.toLocaleString('es-CO')} de Bitcoin</a>, del ${new Date(b.hora).toLocaleString('es-CO', {timeZone: 'America/Bogota', day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit'})}. Ya nadie la puede cambiar`]
+    : ['warn', b.estado === 'enviado' ? 'El acta ya se envió a Bitcoin. La confirmación tarda unas horas' : 'El acta está lista para enviarse a Bitcoin']);
+  $('ctChecks').innerHTML = out.map(x => `<li class="${x[0]}"><span class="ck">${ico(x[0] === 'ok' ? 'check' : x[0] === 'no' ? 'nope' : 'alert')}</span><span>${x[1]}</span></li>`).join('');
+  $('ctBtns').innerHTML = (bien ? '' : '<button class="pill pri" type="button" id="ctVuelve">Volver al contrato firmado</button>') + '<button class="pill" type="button" data-sheet="comprobar">Compruébalo sin Quilate</button>';
+  if (!bien) $('ctVuelve').addEventListener('click', () => elegirContrato(CT.i));
+}
+function comprobarHTML() {
+  if (!CT.dia) return null;
+  const b = CT.dia.bitcoin, a = 'sellos/' + SELLO_DIA + '.txt', h = CT.dia.contratos[CT.i].huella;
+  return ['Compruébalo sin Quilate', `<p>Ese es el sentido de usar una blockchain: no tienes que creerle a esta página.</p>
+<ol class="steps"><li><b>El contrato</b><span>Descárgalo y pásalo por cualquier programa que calcule SHA‑256. Debe dar esta huella:<code class="hu">${grupos(h)}</code></span></li>
+<li><b>El acta del día</b><span>La huella y el acta se unen con un cálculo abierto. El <a href="https://github.com/Jdpachon9/quilate/tree/main/contratos" target="_blank" rel="noopener">código y la explicación</a> son públicos.</span></li>
+<li><b>La fecha en Bitcoin</b><span>${b.estado === 'por enviar' ? 'La prueba estará disponible cuando el acta se envíe.' : 'Sube el acta y su prueba a <a href="https://opentimestamps.org/" target="_blank" rel="noopener">opentimestamps.org</a>, y te dirá en qué bloque y en qué fecha quedó.' + (b.estado === 'enviado' ? ' Mientras llega la confirmación, aparece como pendiente.' : '')}</span></li></ol>
+<div class="pills"><button class="pill pri" type="button" id="ctBaja">Descargar contrato</button><a class="pill" href="${a}" download>Acta</a>${b.estado === 'por enviar' ? '' : `<a class="pill" href="${a}.ots" download>Prueba</a>`}</div>`,
+    () => $('ctBaja').addEventListener('click', () => {
+      const c = CT.dia.contratos[CT.i].contrato, u = URL.createObjectURL(new Blob([Sello.texto(c)], {type: 'application/json'})), l = document.createElement('a');
+      l.href = u; l.download = c.codigo + '.json'; l.click(); setTimeout(() => URL.revokeObjectURL(u), 4000);
+    })];
+}
+// El contrato de una venta simulada: trae los mismos puntos, pero nadie lo firma ni se envía a ninguna red
+function contratoVentaHTML(code) {
+  const p = pf(), t = p.sales.find(x => x.code === code);
+  if (!t) return null;
+  const mi = MIN[p.min], s = t.s, fecha = t.date.toISOString().slice(0, 10);
+  const c = {codigo: t.code, fecha, minero: p.name, comprador: buyersOf(p)[t.buyer].name, mineral: mi.n, cantidad: String(t.g), unidad: mi.ul, precio: Math.round(t.price), valor: Math.round(s.gross),
+    reparto: {regalias: Math.round(s.reg), fondo_de_cierre: Math.round(s.fon), cuota_del_credito: Math.round(s.cuo), minero: Math.round(s.net)}};
+  return ['Contrato de la venta', `<p class="sub">Simulación: nadie lo firma y su huella no se envía a ninguna red.</p>
+<dl class="dl"><dt>Vende</dt><dd>${esc(c.minero)}</dd><dt>Compra</dt><dd>${esc(c.comprador)}</dd><dt>${mi.n}</dt><dd class="num">${qty(t.g, p.min)} a ${cop(t.price)}</dd><dt>Total</dt><dd class="num">${cop(s.gross)}</dd><dt class="tot">Recibe el minero</dt><dd class="num tot">${cop(s.net)}</dd></dl>
+<h3 style="margin-top:20px">Lo que firman los dos</h3>
+<ul class="bul"><li>El lote se pesa delante de ambos, en una balanza verificada.</li><li>Se toman tres muestras. Si hay diferencia en la calidad, decide un laboratorio.</li><li>El pago llega por Bre‑B el mismo día en que se acepta el lote.</li><li>No hay descuentos fuera de los escritos: regalías, ahorro para el cierre y cuota del crédito.</li><li>Si el comprador no paga, debe intereses y el contrato sirve para cobrarle ante un juez.</li></ul>
+<p class="sub" style="margin-top:16px">Huella de este contrato<code class="hu">${grupos(Sello.huella(c))}</code></p>
+<div class="pills"><a class="pill pri" href="#contratos" data-close>Ver uno firmado y sellado</a><button class="pill" type="button" data-lote="${t.code}">Volver a la liquidación</button></div>`];
 }
 
 /* ---------- Expediente ---------- */
@@ -663,6 +763,8 @@ const SHEETS = {
   reiniciar: reiniciarHTML,
   movimientos: () => !pf().sales.length ? ['Movimientos', '<p class="sub">Todavía no hay ventas. Cuando simules una, aparece aquí.</p><div class="pills"><a class="pill pri" href="#vender" data-close>Simular una venta</a></div>'] : ['Movimientos', `<p class="sub">Ventas de este mes, con montos de ejemplo. Toca una para ver su liquidación.</p><ul class="mov">${movHTML(pf(), pf().sales)}</ul>`],
   lote: code => { const p = pf(), t = p.sales.find(x => x.code === code); return t ? ['Liquidación ' + code, ticketHTML(t, p, false)] : null; },
+  contrato: contratoVentaHTML,
+  comprobar: comprobarHTML,
   breb: () => { const p = pf(); if (p.yo) return ['Tu llave Bre‑B', '<p>Tu llave se activa cuando abras tu cuenta con la entidad aliada, al arrancar el piloto. Con ella, el comprador te paga al instante desde cualquier banco o billetera, a cualquier hora, y el pago llega ya repartido.</p><p class="note">Bre‑B es el sistema de pagos inmediatos del Banco de la República.</p>']; return ['Tu llave Bre‑B', `<p>Con tu llave, el comprador te paga al instante desde cualquier banco o billetera, a cualquier hora. El pago llega ya repartido: regalías, ${p.kind === 'titular' ? 'fondo de cierre, ' : ''}cuota del crédito y lo tuyo.</p><div class="key">${ico('key')}<span><b>Celular terminado en ${p.tel}</b><small>Llave de ejemplo</small></span></div><p class="note">Bre‑B es el sistema de pagos inmediatos del Banco de la República: más de 36 millones de usuarios y 245 entidades.</p>`]; },
   certificados: () => { const p = pf(); if (!p.sales.length) return ['Certificados de origen', '<p class="sub">Cada venta que simules trae su certificado de origen y su código de trazabilidad. Todavía no hay ventas.</p>']; return ['Certificados de origen', `<p class="sub">Cada lote lleva su certificado de origen y el código de trazabilidad de la ANM. Códigos de ejemplo.</p><ul class="lst">${p.sales.map(t => `<li><span class="mi">${ico('doc')}</span><span><b>${t.code}, ${qty(t.g, p.min)}</b><small>${trz(t.n)}, ${esc(buyersOf(p)[t.buyer].name)}</small></span></li>`).join('')}</ul>`]; },
   reparto: () => ['Cómo se reparte cada venta', `<p>El comprador paga una sola vez y la plataforma reparte el pago antes de girarlo: las regalías del mineral, ahorro para el cierre de la mina, cuota del crédito y lo que le queda al minero.</p><div class="rc">${exampleHTML(pf().min)}</div><p class="note">Ejemplo de un minero con título y crédito activo. En la pestaña Vender puedes cambiar la cantidad y el precio.</p>`],
@@ -688,6 +790,8 @@ document.addEventListener('click', e => {
   const wa = e.target.closest('[data-wago]');
   if (wa) { if (!WHATSAPP) { e.preventDefault(); toast('El WhatsApp de Mary todavía está en pruebas. Por ahora seguimos en la app.'); return; } later(() => bot('Te abrí WhatsApp: allá sigo contigo. Cuando quieras, vuelve a tu Quilate.', ['Ir a mi Quilate']), 600); return; }
   if (e.target.closest('[data-ejemplo]')) { closeSheet(); setProfile(ejemploDe()); toast('Ahora ves la app como ' + pf().first + ', con datos de ejemplo.'); return; }
+  const ct = e.target.closest('[data-contrato]');
+  if (ct) { openNamed('contrato', ct.dataset.contrato); return; }
   const l = e.target.closest('[data-lote]');
   if (l) { openNamed('lote', l.dataset.lote); return; }
   if (e.target.closest('[data-close]')) closeSheet();
@@ -700,11 +804,12 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet()
 const log = $('log');
 const C = {flow: null, step: null, d: {}, hist: [], busy: false, kind: 'titular', sim: null, timers: [], gen: 0, ctl: null, noTools: false};
 const NOS = 'Saber más de nosotros';
-const FAQL = {propuestas: '¿Qué negocios proponen?', minerales: '¿Qué minerales atienden?', credito: '¿Cómo funciona el crédito?', lavado: '¿Y el lavado de activos?', fondo: '¿Qué es el fondo de cierre?', banco: '¿Es un banco?', costo: '¿Cuánto cuesta?', datos: '¿Qué pasa con mis datos?', invertir: '¿Por qué invertir?', quien: '¿Quién está detrás?'};
+const FAQL = {propuestas: '¿Qué negocios proponen?', minerales: '¿Qué minerales atienden?', credito: '¿Cómo funciona el crédito?', contrato: '¿Y el contrato de venta?', lavado: '¿Y el lavado de activos?', fondo: '¿Qué es el fondo de cierre?', banco: '¿Es un banco?', costo: '¿Cuánto cuesta?', datos: '¿Qué pasa con mis datos?', invertir: '¿Por qué invertir?', quien: '¿Quién está detrás?'};
 const FAQ = {
   propuestas: 'Cinco, uno encima del otro: pagos trazados por Bre‑B, que cobran una comisión por cada venta; bolsillos de ahorro que rinden en un fondo de inversión; una tarjeta prepagada para pagar sin efectivo; microcrédito con una entidad aliada, que se paga con cada venta, y microseguros de vida, accidentes y equipos. Juntos piden unos 1.920 millones de pesos en tres fases. Cada uno tiene su pantalla en Qué hacemos: cómo funciona, cómo gana dinero, los requisitos legales, el equipo y la inversión.',
   minerales: 'Todos. Atendemos a la pequeña y mediana minería legal de cualquier mineral: oro, plata y platino; esmeraldas y otras piedras preciosas; carbón; cobre, níquel, coltán, tierras raras y demás minerales críticos; y materiales de construcción, como arenas, gravas y arcillas. Cada venta se reparte con las regalías que fija la ley para su mineral, del 1 % en los materiales de construcción al 12 % en el níquel. Empezamos con un piloto en Colombia y queremos llegar a toda América Latina.',
   credito: 'La entidad aliada presta con base en tu expediente: meses con ventas, volumen, coherencia con tu mina y antigüedad. La cuota se descuenta de cada venta antes de girarte, como una libranza, así que no tienes que ir a pagar. En la simulación, el cupo sugerido es la mitad de lo que vendes en un mes promedio.',
+  contrato: 'Cada venta queda en un contrato que firman tú y el comprador: peso, pureza, precio, plazo de pago y descuentos, todo por escrito. Su sello es un código que cambia por completo si alguien toca un solo número, y se guarda en una blockchain pública, un registro que tienen miles de computadores y que nadie puede editar, ni nosotros. Ahí no van nombres ni montos, y no necesitas criptomonedas: te pagan por Bre‑B, en pesos. Si el comprador no paga, el contrato sirve para cobrarle. En Nosotros, en Contratos blindados, puedes cambiar un dato y ver cómo se rompe el sello.',
   lavado: 'El dinero solo entra desde compradores con RUCOM vigente, cada pago va atado a un lote con certificado de origen y lo vendido tiene que cuadrar con la capacidad de la mina. A un minero de subsistencia no le pasan ventas por encima de su tope del año, como 420 gramos de oro o 600 quilates de esmeralda. Si algo no cuadra, la venta queda en revisión, y los reportes a la UIAF los hace la entidad financiera aliada, como exige la ley.',
   fondo: 'Es la propuesta que la APMC llevó al congreso de Ibagué: el 3 % de la producción se liquida con las regalías; el 75 % va a una subcuenta a nombre de tu título y el 25 % a una bolsa solidaria para minas abandonadas. Si cierras bien tu mina, lo que sobra vuelve a ti. Todavía es una propuesta, no una norma; mientras tanto puede funcionar como ahorro voluntario.',
   banco: 'No. No recibimos depósitos ni prestamos dinero propio. La cuenta y el crédito los pone una entidad vigilada por la Superfinanciera, como un banco o una cooperativa. Nosotros verificamos al minero, registramos cada venta y armamos el expediente.',
@@ -715,6 +820,7 @@ const FAQ = {
 };
 const KEYS = [
   ['lavado', /lav|ilegal|ilicit|sucio|uiaf|sarlaft/],
+  ['contrato', /contratos?\b|blockchain|cadena de bloques|bitcoin|cripto|\bsello|\bfirm(a|an|ar|o)\b|incumpl|no me pag|estaf/],
   ['propuestas', /propuesta|que hacen|que ofrecen|servicios|bolsillo|tarjeta|prepag|seguro|cinco negocios/],
   ['fondo', /cierre|fondo|apmc|subcuenta/],
   ['credito', /credit|prest|cupo|cuota|financ/],
@@ -727,7 +833,7 @@ const KEYS = [
 ];
 const SOBRE = /quienes son|nosotros|video|pitch|de que se trata|conocer el proyecto|que es esto/;
 const asked = new Set();
-const SYS = `Eres Mary, la asistente virtual de la página de Quilate, soluciones financieras para mineros: un proyecto fintech colombiano para la industria minera, en etapa de piloto. Atiende a la pequeña y mediana minería legal de cualquier mineral: oro, plata y platino; esmeraldas y otras piedras preciosas; carbón; cobre, níquel, coltán, tierras raras y demás minerales críticos; y materiales de construcción, como arenas, gravas y arcillas. Empieza con un piloto en Colombia y quiere llegar a la minería de toda América Latina. Su logo es una Q con tres barras que crecen, de cobre, plata y oro: la riqueza mineral y el crecimiento financiero. Lo lidera Juan David Pachón Moya, ingeniero industrial, cofundador de Tecompro.co (pagos digitales para micronegocios) y de PriceX. Hablas en primera persona y en femenino. Si te preguntan si eres una persona, dices con claridad que eres una asistente virtual. Eslogan: «Bancarizamos a los mineros para regenerar sus territorios».
+const SYS = `Eres Mary, la asistente virtual de la página de Quilate, soluciones financieras para mineros: un proyecto fintech colombiano para la industria minera. Es un prototipo funcional y busca aliados para su primer piloto. Atiende a la pequeña y mediana minería legal de cualquier mineral: oro, plata y platino; esmeraldas y otras piedras preciosas; carbón; cobre, níquel, coltán, tierras raras y demás minerales críticos; y materiales de construcción, como arenas, gravas y arcillas. Empieza con un piloto en Colombia y quiere llegar a la minería de toda América Latina. Su logo es una Q con tres barras que crecen, de cobre, plata y oro: la riqueza mineral y el crecimiento financiero. Lo lidera Juan David Pachón Moya, ingeniero industrial, cofundador de Tecompro.co (pagos digitales para micronegocios) y de PriceX. Hablas en primera persona y en femenino. Si te preguntan si eres una persona, dices con claridad que eres una asistente virtual. Eslogan: «Bancarizamos a los mineros para regenerar sus territorios».
 
 Cómo respondes:
 - En español de Colombia, cercano y claro, como si le hablaras a un minero o a un posible aliado. Palabras sencillas; si usas un término técnico, lo explicas en la misma frase.
@@ -746,6 +852,7 @@ Para el minero, registrarse no cuesta.
 Regalías por mineral (Ley 141 de 1994, modificada por la Ley 756 de 2002), sobre el valor en boca de mina: oro y plata, 4 % (el oro de aluvión en contratos de concesión, 6 %); platino, 5 %; esmeraldas y demás piedras preciosas, 1,5 %; carbón, 5 % si la mina saca menos de 3 millones de toneladas al año y 10 % si saca más; níquel, 12 %; hierro, cobre y demás metálicos, 5 %; sal, 12 %; minerales radiactivos, 10 %; no metálicos, 3 %; calizas, yesos, arcillas, gravas y demás materiales de construcción, 1 %.
 Minería de subsistencia (Resolución 40103 de 2017): sin título, a cielo abierto e inscrita en Génesis; solo cubre metales preciosos, piedras preciosas y semipreciosas, arenas y gravas de río y arcillas. El carbón y los demás minerales siempre van con título. Topes: metales preciosos, 35 gramos al mes y 420 al año; esmeraldas, 50 quilates al mes y 600 al año; morrallas y piedras semipreciosas, 1.000 quilates al mes y 12.000 al año; arenas y gravas de río, 120 metros cúbicos al mes y 1.440 al año; arcillas, 80 toneladas al mes y 960 al año.
 Controles contra el lavado: solo entra dinero de compradores con RUCOM vigente, el registro de comercializadores de minerales; cada pago va atado a un lote con certificado de origen y código de trazabilidad; lo vendido debe cuadrar con la capacidad de la mina; los topes de subsistencia se aplican por mineral y el sistema bloquea lo que pase del tope del año; la ubicación se cruza con el polígono del título; hay oficial de cumplimiento y los reportes a la UIAF los hace la entidad aliada.
+Contratos blindados: cada venta queda en un contrato de compraventa de doce cláusulas en lenguaje sencillo: peso en balanza verificada, calidad con tres muestras y laboratorio si hay diferencia, precio sin descuentos que no estén escritos, pago por Bre‑B el mismo día, origen, incumplimiento y firma electrónica (Ley 527 de 1999 y Decreto 2364 de 2012). Lo firman el minero y el comprador desde su celular. Al final del día, las huellas de los contratos, unos códigos que cambian por completo si cambia un solo número, se resumen en un acta que se registra en la blockchain de Bitcoin con OpenTimestamps, un servicio abierto y gratuito. Ahí no van nombres, cantidades ni precios. El sello prueba que nadie cambió el contrato y desde cuándo existe, aunque Quilate deje de existir. No prueba que el mineral sea legal, no obliga a pagar por sí solo y no mueve dinero: de eso se encargan el certificado de origen, el contrato firmado y Bre‑B. Nadie necesita criptomonedas, y Quilate no tiene moneda ni token propio. El modelo de contrato es un borrador y debe revisarlo un abogado antes del piloto. Más adelante, cuando varias entidades necesiten ver el mismo estado de cada venta, lo llevará un contrato inteligente en una red pública: está escrito y probado, todavía sin usar, y costaría menos de 100 pesos por venta. En Nosotros, en Contratos blindados, hay un contrato de ejemplo firmado y sellado: si la persona cambia un dato, el sello se rompe.
 Crédito: la entidad presta según el expediente (meses con ventas, volumen, coherencia con la mina y antigüedad). La cuota se descuenta de cada venta antes de girar, como una libranza; así lo hacen ENAMI en Chile y Minexx en África. En la simulación, el cupo sugerido es la mitad de lo que vende en un mes promedio.
 Fondos de cierre distritales: propuesta de la APMC en el Congreso Nacional de Minería Regenerativa (Ibagué, 3 y 4 de diciembre de 2026). El 3 % de la producción bruta trimestral se liquida con las regalías y entra a un patrimonio del distrito minero administrado por una fiducia: 75 % a una subcuenta por título y 25 % a una bolsa solidaria para abandonos y pasivos huérfanos. Con cierre certificado, el excedente vuelve al minero. En la simulación presentada, un distrito de 40 títulos cubre 7 cierres por abandono en 15 años y le ahorra al Estado 4.900 millones de pesos. Es una propuesta, no una norma; mientras tanto se puede pilotear como ahorro voluntario.
 Cifras con fuente:
@@ -756,7 +863,7 @@ Cifras con fuente:
 - Carbón: la producción bajó de unos 68 millones de toneladas en 2022 a unos 51 millones en 2025, y las exportaciones de carbón y coque, de 12.000 millones de dólares a menos de 5.000 millones (Fenalcarbón). La caída pone en riesgo más de 25.000 empleos directos y unos 100.000 indirectos. Cundinamarca, Boyacá, Norte de Santander y Córdoba tienen cerca de 900 títulos de pequeña y mediana minería de carbón.
 - Minerales críticos: Colombia tiene 17 grupos de minerales estratégicos y en 2026 la ANM propuso ampliarlos a 28, con el litio, el uranio y algunas tierras raras; el DNP y MinEnergía preparan un CONPES de minerales estratégicos y críticos para 2026 a 2032.
 - Bre‑B, los pagos inmediatos del Banco de la República, suma más de 36 millones de usuarios y 245 entidades, más de 172 de ellas cooperativas.
-- La ANM habilitó en diciembre de 2025 seis operadores de trazabilidad; la plataforma nacional arrancó su piloto en mayo de 2026 con registro voluntario.
+- La ANM habilitó en diciembre de 2025 seis operadores de trazabilidad. Registrar cada compra en su plataforma es obligatorio por etapas (Resolución 3824 de 2025): gran minería desde el 19 de noviembre de 2026; compras a mineros de subsistencia desde el 15 de enero de 2027; mediana minería desde el 18 de febrero de 2027; pequeña minería desde el 18 de febrero de 2028, y áreas de reserva especial, legalización y subcontratos desde el 18 de agosto de 2028.
 - Bancóldex y MinEnergía abrieron en 2025 una línea de 30.000 millones para mipymes mineras.
 - Por cliente, un pequeño minero con título puede tener entre 60 y 600 veces el saldo de un usuario promedio de Nequi (supuesto: un saldo de la mitad de lo que vende en el mes, de cualquier mineral). Pero son miles de clientes, no millones: el negocio está en el flujo. Si pasan 2 billones de pesos al año por la plataforma, una comisión de 0,5 % deja unos 10.000 millones al año, antes del crédito.
 - En Segovia, el 45 % de la producción de Aris Mining viene de asociaciones de pequeña minería.
@@ -1145,10 +1252,10 @@ function resetChat() {
 /* ---------- Navegación ---------- */
 // La página abre en Nosotros. La app (inicio, vender, crédito, perfil y vistas de aliados) se abre después de
 // registrarse con Mary; antes, esos enlaces llevan al registro. Instalada como app y con registro, abre en el inicio.
-const SCR = ['inicio', 'vender', 'credito', 'mary', 'nosotros', 'que-hacemos', 'propuesta', 'problema', 'minerales', 'funciona', 'negocio', 'cierre', 'regenerar', 'otros-paises', 'ruta', 'buscamos', 'aliados', 'perfil'];
+const SCR = ['inicio', 'vender', 'credito', 'mary', 'nosotros', 'que-hacemos', 'propuesta', 'problema', 'minerales', 'funciona', 'contratos', 'negocio', 'cierre', 'regenerar', 'otros-paises', 'ruta', 'buscamos', 'aliados', 'perfil'];
 const APP = ['inicio', 'vender', 'credito', 'aliados', 'perfil'];
 const TABS = {inicio: 'inicio', vender: 'vender', credito: 'credito', mary: 'mary', aliados: 'inicio', perfil: 'inicio'};
-const ALIAS = {chat: 'mary', venta: 'vender', expediente: 'credito', tableros: 'aliados', proyecto: 'nosotros', video: 'nosotros', propuestas: 'que-hacemos', ofrecemos: 'que-hacemos'};
+const ALIAS = {chat: 'mary', venta: 'vender', expediente: 'credito', tableros: 'aliados', proyecto: 'nosotros', video: 'nosotros', propuestas: 'que-hacemos', ofrecemos: 'que-hacemos', contrato: 'contratos', blockchain: 'contratos'};
 const portada = () => YO && enApp() ? 'inicio' : 'nosotros';
 function show(raw) {
   let v = (tiene(ALIAS, raw) ? ALIAS[raw] : raw) || portada(), prop = null;
@@ -1170,6 +1277,7 @@ function show(raw) {
   if (scr === 'credito') { renderExp(); marcar('credito'); }
   if (scr === 'aliados') renderPanel();
   if (scr === 'funciona') renderEx();
+  if (scr === 'contratos') abrirContratos();
   if (scr === 'negocio') renderCalc();
   if (scr === 'nosotros') { renderWel(); renderVP(); }
   if (scr === 'que-hacemos') renderQH();
@@ -1190,6 +1298,7 @@ $('loan').addEventListener('change', renderAll);
 $('buyers').addEventListener('change', renderAll);
 ['cT', 'cC'].forEach(id => $(id).addEventListener('input', renderCalc));
 document.querySelectorAll('#panSeg button').forEach(b => b.addEventListener('click', () => { panel = b.dataset.p; renderPanel(); }));
+document.querySelectorAll('#ctSeg button').forEach(b => b.addEventListener('click', () => { if (CT.dia) elegirContrato(+b.dataset.i); }));
 document.querySelectorAll('#exSeg button').forEach(b => b.addEventListener('click', () => { exM = b.dataset.m; renderEx(); }));
 $('hShare').addEventListener('click', copyExp);
 $('copy').addEventListener('click', copyExp);

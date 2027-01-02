@@ -3,7 +3,8 @@
  "acta": "2027-01-02.txt",
  "raiz": "ca82c5f1d59c852d35b463101912fcf043c40003deb7a17542808f458894b36d",
  "bitcoin": {
-  "estado": "por enviar"
+  "estado": "enviado",
+  "hora": "2027-01-02T19:13:17Z"
  },
  "contratos": [
   {

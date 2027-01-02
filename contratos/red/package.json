@@ -1,0 +1,16 @@
+{
+  "name": "registro-quilate",
+  "private": true,
+  "type": "module",
+  "description": "Registro de contratos de Quilate para una red pública: pruebas en una máquina virtual local",
+  "scripts": { "test": "node --test prueba.mjs" },
+  "devDependencies": {
+    "@ethereumjs/block": "10.2.0",
+    "@ethereumjs/common": "10.2.0",
+    "@ethereumjs/tx": "10.2.0",
+    "@ethereumjs/util": "10.2.0",
+    "@ethereumjs/vm": "10.2.0",
+    "ethers": "6.18.0",
+    "solc": "0.8.39"
+  }
+}

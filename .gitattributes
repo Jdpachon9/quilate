@@ -1,0 +1,3 @@
+# Estos archivos están sellados: su huella cambia si Git modifica los finales de línea
+docs/sellos/* -text
+contratos/modelo.md -text

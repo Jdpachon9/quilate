@@ -1,0 +1,202 @@
+{
+ "dia": "2027-01-02",
+ "acta": "2027-01-02.txt",
+ "raiz": "ca82c5f1d59c852d35b463101912fcf043c40003deb7a17542808f458894b36d",
+ "bitcoin": {
+  "estado": "por enviar"
+ },
+ "contratos": [
+  {
+   "contrato": {
+    "modelo": "Compraventa de mineral, versión 1",
+    "modelo_huella": "8b87f0b40183e46248f60cf11a3db82e44083c15d446f6de457fb09830977869",
+    "codigo": "QLT-2027-0001",
+    "fecha": "2027-01-02",
+    "minero": {
+     "nombre": "Luis Carvajal",
+     "calidad": "Titular minero, título HFM-0042",
+     "clave": "048dbfa5ba1be128224f77c94cb5d738dd1899793f04b56c8957aebcf1a3779512ba3b871d064d24b79eb785c773726a831463dec948f7e389488099a94e8afa8a"
+    },
+    "comprador": {
+     "nombre": "Comercializadora Oro Andino",
+     "calidad": "Comercializador con RUCOM vigente",
+     "clave": "041fa2f915a8f35e0fef0fd4f4824ed52d3f73be34378ac358dd733495ccc4370fe90530404f177807dca3f2918ad26745781ee049af77e4634b7f86cf1c675459"
+    },
+    "mineral": "Oro",
+    "origen": "Certificado de origen 0042-001",
+    "cantidad": "32",
+    "unidad": "g",
+    "calidad": {
+     "nombre": "Ley",
+     "valor": "875",
+     "unidad": "milésimas"
+    },
+    "tolerancia": "5 milésimas",
+    "precio": 400000,
+    "unidad_precio": "gramo fino",
+    "valor": 11200000,
+    "pago": "Por Bre-B, el mismo día en que el comprador recibe y acepta el lote",
+    "reparto": {
+     "regalias": 448000,
+     "fondo_de_cierre": 336000,
+     "cuota_del_credito": 1344000,
+     "minero": 9072000
+    },
+    "sal": "84da1caafa88d76d0cfa8584855d2822"
+   },
+   "huella": "3d9b65334adccb75fad205c350b7a1093dc6587845b0828fa75dfc2db0ddbddd",
+   "firmas": {
+    "minero": "3cb35a07f7b7d65ccd09ad19187a4276d74cd009d043b4e3359db2bce3bbca91e8ca4c96dd32376697d195ec1b192adf292fd0f6d19689f91d9f5d48839e5159",
+    "comprador": "a817770ac8aac7ac127185643b81d91d2c4fdc69fd46e176320a8432e52fc9ec6e29d133f6e91743967de516dc75fb9d03d758b88ab6bf9bc4a55750417a938b"
+   },
+   "camino": [
+    "d:6c0fa11123be4b665e0177d46f009a76236edfd67aacded79b9e642d62835de4",
+    "d:99fb69c57eead329f4a7181beea3f32477a7fbb01e56fd60ff36b1490c2542ce"
+   ]
+  },
+  {
+   "contrato": {
+    "modelo": "Compraventa de mineral, versión 1",
+    "modelo_huella": "8b87f0b40183e46248f60cf11a3db82e44083c15d446f6de457fb09830977869",
+    "codigo": "QLT-2027-0002",
+    "fecha": "2027-01-02",
+    "minero": {
+     "nombre": "Marta Rincón",
+     "calidad": "Titular minera, título GLK-0117",
+     "clave": "0450d211d0f41e43a4057357ade04f1b41c4df4f45488666bbb17331b0eea8aa2acb1fb723f28af49fa1d4e2a9ffdce8daba97f707f770ae0c9d239d5fc2506be6"
+    },
+    "comprador": {
+     "nombre": "Comercializadora Piedra Verde",
+     "calidad": "Comercializador con RUCOM vigente",
+     "clave": "04d24f9c4b9c3f6f86ba6d0d41a0fccb5470faa127f99be74968aab9bf2016b1fa5b077a7eb78680e9afd4fbc54627ce96912e5d9b682bb5935d825ed3667aa76c"
+    },
+    "mineral": "Esmeraldas",
+    "origen": "Certificado de origen 0117-001",
+    "cantidad": "60",
+    "unidad": "quilates",
+    "calidad": {
+     "nombre": "Clasificación",
+     "valor": "En bruto, fina",
+     "unidad": ""
+    },
+    "tolerancia": "Se acepta a la vista, con fotografías del lote",
+    "precio": 100000,
+    "unidad_precio": "quilate",
+    "valor": 6000000,
+    "pago": "Por Bre-B, el mismo día en que el comprador recibe y acepta el lote",
+    "reparto": {
+     "regalias": 90000,
+     "fondo_de_cierre": 180000,
+     "cuota_del_credito": 0,
+     "minero": 5730000
+    },
+    "sal": "496024a784b81bfad0d939cebe716f21"
+   },
+   "huella": "5574cb1514f54be59d845dcd48ce65b51c69fb385ca2c0ab160a407d164e6cd7",
+   "firmas": {
+    "minero": "e848fb6d34f9ba80cd1b3d3f8ea4320c0a9fde668f992f17d6ced1de6ef819a190a2ea1b07db00c4fa6e91bb9121b531a0938483708fec91df233f2650170173",
+    "comprador": "29d1cd9e5d9a84465560f70e1ed2b0a9ebe1d3399f236cecb9884967f743be8b0673ee7d3a5fb8222ffc747ad473782fbb577ce99b9b9d1a52b126db0a64d306"
+   },
+   "camino": [
+    "i:16c5eef1a62cef7158c650f5293c72f76853e5f00850112172bccd7a0db3a03d",
+    "d:99fb69c57eead329f4a7181beea3f32477a7fbb01e56fd60ff36b1490c2542ce"
+   ]
+  },
+  {
+   "contrato": {
+    "modelo": "Compraventa de mineral, versión 1",
+    "modelo_huella": "8b87f0b40183e46248f60cf11a3db82e44083c15d446f6de457fb09830977869",
+    "codigo": "QLT-2027-0003",
+    "fecha": "2027-01-02",
+    "minero": {
+     "nombre": "Jorge Ruiz",
+     "calidad": "Titular minero, título JCT-0386",
+     "clave": "04625368e41c584c2bfb4be98d723dc57a97ccf656f530f640d454d9f0920f1016d461c188b358edcda8f71318ca87d8056ad4b38174d225b8d808e737fc5d56f7"
+    },
+    "comprador": {
+     "nombre": "Coquizadora del Altiplano",
+     "calidad": "Comercializador con RUCOM vigente",
+     "clave": "046d72f289a0ab4ae11d8ae0ab70e102b07a1f9ef76e6a8860567909ca2bee5e7db74428ca9dbfa67405b2dd9d3535523ca0944c53255b98caa35eba404b536019"
+    },
+    "mineral": "Carbón",
+    "origen": "Certificado de origen 0386-001",
+    "cantidad": "30",
+    "unidad": "t",
+    "calidad": {
+     "nombre": "Poder calorífico",
+     "valor": "12000",
+     "unidad": "BTU por libra"
+    },
+    "tolerancia": "200 BTU por libra",
+    "precio": 220000,
+    "unidad_precio": "tonelada",
+    "valor": 6600000,
+    "pago": "Por Bre-B, el mismo día en que el comprador recibe y acepta el lote",
+    "reparto": {
+     "regalias": 330000,
+     "fondo_de_cierre": 198000,
+     "cuota_del_credito": 792000,
+     "minero": 5280000
+    },
+    "sal": "20bdda7b9bfd6a1af50946a6317be7d4"
+   },
+   "huella": "252610254e3874e41f6b1171740c2d8727c92d0ef9096148a76f6d5df42e11b8",
+   "firmas": {
+    "minero": "dc31ab46213607fedf5aa5753daec53bb12b17a5a25c214d8228eefcceddc9bca116131f482db5548eadbe7179853a42eb673f8ebc60a3176187f8e75dead09a",
+    "comprador": "ee8b880591671a18dc2468061aeed10fc1f2201152f9c6eb26645b2a91cbc091bae255906a47a495f8625c3872545d8914228db9661030f81b4045a6acdca61f"
+   },
+   "camino": [
+    "d:4890c658c4c1774948f306628229eaad8b2759d65605e81d4031426ddddf4af5",
+    "i:07aaea7d713700adcbf202aedb44f96b6d1d5ce2f64506f8eea2b5d03ccbb5e4"
+   ]
+  },
+  {
+   "contrato": {
+    "modelo": "Compraventa de mineral, versión 1",
+    "modelo_huella": "8b87f0b40183e46248f60cf11a3db82e44083c15d446f6de457fb09830977869",
+    "codigo": "QLT-2027-0004",
+    "fecha": "2027-01-02",
+    "minero": {
+     "nombre": "Rosa Elena Díaz",
+     "calidad": "Minera de subsistencia, inscrita en Génesis",
+     "clave": "04ded381c89dc3873a128cf6566b81b1b3ea5553749068cfd7db28a188fa923ed3d0d51ad248a6c58cdf4a63faedb6cb570152c6a4d60c1de92bb6daee73dc321b"
+    },
+    "comprador": {
+     "nombre": "Planta de beneficio La Esperanza",
+     "calidad": "Comercializador con RUCOM vigente",
+     "clave": "04bb1fd841ba902fd333d45d749d1a1619ce83ebae74ee894a40f5649f6408238c8c9a56e8b09b9d149da4613f1cd45b12318d13906ab909583a212edcb7f8eb63"
+    },
+    "mineral": "Oro",
+    "origen": "Declaración de producción 0311-001",
+    "cantidad": "10",
+    "unidad": "g",
+    "calidad": {
+     "nombre": "Ley",
+     "valor": "900",
+     "unidad": "milésimas"
+    },
+    "tolerancia": "5 milésimas",
+    "precio": 400000,
+    "unidad_precio": "gramo fino",
+    "valor": 3600000,
+    "pago": "Por Bre-B, el mismo día en que el comprador recibe y acepta el lote",
+    "reparto": {
+     "regalias": 144000,
+     "fondo_de_cierre": 0,
+     "cuota_del_credito": 0,
+     "minero": 3456000
+    },
+    "sal": "47e585b5a9052fa94b61d04cad6159c4"
+   },
+   "huella": "e33cbc6993ad4ad6824e1538e7c7394e60b901e092a17414f218d9dddcc9c79d",
+   "firmas": {
+    "minero": "8c81351f5452bc61dec4182214dc5c016b6c81824237d1aae9cde5ecebbbfe75c1c0d18fb02dee8e9fc11e0ae0b6a46a07cb199b3fdc653845aed2a534d6ca6b",
+    "comprador": "94c48b17ac1167918eeddcb42296ff96d7ba228bd5ccddb5017244754fcd2562fd6a19ceda03ae4d94e847707bb000ed5faf38de5cd1e9a23c786d576990d2c3"
+   },
+   "camino": [
+    "i:98aea8379690a2c196d6585f56e7ffe9a2903939ca84e7d2cffb7cfb715f9b83",
+    "i:07aaea7d713700adcbf202aedb44f96b6d1d5ce2f64506f8eea2b5d03ccbb5e4"
+   ]
+  }
+ ]
+}

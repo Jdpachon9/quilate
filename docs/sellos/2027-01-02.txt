@@ -1,0 +1,4 @@
+Quilate. Acta de sellos del 2027-01-02
+Contratos sellados: 4
+Raíz: ca82c5f1d59c852d35b463101912fcf043c40003deb7a17542808f458894b36d
+Cómo comprobarla: https://github.com/Jdpachon9/quilate/tree/main/contratos

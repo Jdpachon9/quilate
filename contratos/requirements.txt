@@ -1,0 +1,4 @@
+# Lo que usa el sellado (bitcoin.py) y la comprobación de firmas. Las versiones exactas, con sus huellas, están en requirements.lock.
+# Para actualizar: pip-compile --generate-hashes -o contratos/requirements.lock contratos/requirements.txt
+opentimestamps-client==0.8.0
+cryptography==51.0.1

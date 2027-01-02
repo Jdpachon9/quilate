@@ -2,6 +2,10 @@ __pycache__/
 *.pyc
 .env
 *.json
+!docs/sellos/*.json
+!contratos/red/package*.json
+contratos/red/node_modules/
+*.ots.bak
 video/escenas/
 video/cuadros/
 video/cuadros_mont.png
